@@ -73,6 +73,7 @@ const HINTS = {
   'Living room': 'Tap the sofa, bookshelf, radio or window, or use the buttons. The names at the top change rooms.',
   Bedroom: 'Tap the bed, mirror or window, or use the buttons. The names at the top change rooms.',
   Kitchen: 'Tap the kettle for a warm drink, or sit at the table. The names at the top change rooms.',
+  'Tester checklist': 'Try one thing at a time. Tap Looks good if it works, or Issue to tell us what went wrong.',
   Menu: 'Settings, saving a copy, feedback and how the game works are all here.',
   Settings: 'Change anything and see it right away. Nothing here can break the game.',
   'Your look': 'Tap anything to try it. It’s saved as you go, and you can change it whenever you like.'
@@ -92,7 +93,8 @@ const HOW = [
   ['Hearing things read aloud', ['Press what someone says to hear only their words. Press again to stop.', 'The letter A with sound waves at the top reads the whole screen. Reading speed is in Settings, under Sound.']],
   ['Making it comfortable', ['Settings has text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
   ['Saving', ['The game saves by itself after every step, on this phone only.', 'Clearing your browser’s data erases it, so save a copy now and then: Menu, then Backup.']],
-  ['Privacy', ['Your game, name, look, pins and journal stay on this phone. There are no accounts, ads or tracking.', 'Only feedback is ever sent, and only when you tap Send: your stars, your comment, the app’s version, and a random number for this phone so a new rating replaces your old one. No name or email.', 'Other apps from the same web address share this browser’s storage. Set a journal PIN if you want your entries scrambled.', 'To erase your name and look, your journal, or everything, go to Menu, then Backup.']]
+  ['Testing the game', ['ND Life is still being tested. Open the Menu, then Tester checklist, to see what’s new or changed in each version.', 'Try something, then tap Looks good. If it isn’t right, tap Issue and say what happened. Only issues are sent. Your marks stay on this phone.']],
+  ['Privacy', ['Your game, name, look, pins and journal stay on this phone. There are no accounts, ads or tracking.', 'Only feedback and test issues are ever sent, and only when you tap Send: your stars, your comment, the test you were trying, the app’s version, and a random number for this phone so a new rating replaces your old one. No name or email.', 'Other apps from the same web address share this browser’s storage. Set a journal PIN if you want your entries scrambled.', 'To erase your name and look, your journal, or everything, go to Menu, then Backup.']]
 ];
 const TOUR = [
   ['You live here now', 'This is a small street with seven places. There’s no score, no clock and no wrong way to spend the day.', () => person(st.look, { happy: 1 })],

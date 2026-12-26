@@ -2,7 +2,9 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.4.0',
+  version: '0.5.0',
+  // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
+  testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
   // The address of the App Feedback script. It can only add feedback, never show it.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -11,6 +13,11 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.5.0', date: 'December 26, 2026', main: 'A checklist for testers, with everything to try in each version.', items: [
+      'Tester checklist is at the top of the menu. It lists what was added or changed in every version so far.',
+      'Tap Looks good when something works. Tap Issue to say what went wrong, and it’s sent straight to us.',
+      'After an update, What to test takes you to the newest list.'
+    ] },
     { version: '0.4.0', date: 'December 26, 2026', main: 'A corner café, four new neighbors, and many more ways to look like you.', items: [
       'The corner café is open at the bottom of the street. Order by speaking, pointing, showing a card, or asking your helper, then pick a seat. The quiet corner is always quiet.',
       'My usual gets you the same order in one tap. If you’re short of coins, it’s on the house.',

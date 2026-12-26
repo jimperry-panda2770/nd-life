@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .ideas{display:flex;flex-wrap:wrap;gap:.4rem}.ideas p{width:100%}.idea{display:flex;background:var(--tint);border-radius:99px}#sheet .idea button{background:none;display:flex;align-items:center;gap:.3rem;padding:.4rem .2rem .4rem .7rem;text-align:left}#sheet .idea .x{padding:.4rem .8rem;font-size:1.3rem}.idea .ico{width:1.1rem!important;height:1.1rem!important}
 #sheet input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=file]),#sheet select{width:100%;min-height:3rem;padding:.5rem .8rem;border:2px solid var(--e);border-radius:1rem;background:var(--p);color:inherit;font:inherit;font-size:max(1em,16px)}#sheet textarea{border-radius:1rem}
 .check{display:flex;align-items:center;gap:.7rem;font-weight:600;min-height:3rem}.check input{width:1.5rem;height:1.5rem;accent-color:var(--hot)}#bp{display:grid;gap:.6rem}
-#sheet .menu{display:grid}#sheet .menu .line{min-height:2.45rem}
+#sheet .menu{display:grid}#sheet .menu .line{min-height:2.4rem}
 #sheet ::placeholder{color:var(--soft);opacity:1}
 /* the help panel */
 #ask{width:min(100%,34rem);max-width:none;max-height:94dvh;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--deep);color:var(--ink);overflow:hidden}#ask[open]{display:flex;flex-direction:column}#ask::backdrop{background:#0008}@media(min-width:36rem){#ask{margin:auto;border-radius:20px}}
