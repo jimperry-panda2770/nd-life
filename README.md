@@ -2,7 +2,7 @@
 
 A calm little street to live on, at your own pace. Walk around, sit by the pond, grow a garden, talk to people, or take wheat all the way to bread. Nothing is graded, timed or required, and help is there on every screen.
 
-This is an early test piece made for one household.
+This is an early test version. It's on the [app list](https://jimperry-panda2770.github.io/app-list/) with a TESTING label.
 
 ## Install it
 
@@ -27,6 +27,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `data.js`: people, places and everything they say
 - `art.js`: all the pictures, drawn in code
 - `kit.js`, `kit.css`: parts shared with Jim's other apps
+- `qr.svg`: the code people scan to open the game
 - `sw.js`, `manifest.webmanifest`, `icon-` files: installing, updates and playing without a signal
 - `phaser.min.js`: Phaser 4.3.0
 
