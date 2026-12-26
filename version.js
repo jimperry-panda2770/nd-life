@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.5.0',
+  version: '0.6.0',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,17 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.6.0', date: 'December 26, 2026', main: 'Real conversations. Ask people about their lives, and tell them about yours.', items: [
+      'Start a conversation with anyone. There are 26 topics, from sleep and family to trains and space, or type your own words.',
+      'Everyone has a story of their own, with a new part each day. Tap What’s new with you?',
+      'People may ask about you. You can always pass, or just sit together.',
+      'They remember what you like to talk about, and what to leave out. You can see it, change it or erase it.',
+      'Talk your own way: say it, point to a picture, show a card, or let your helper start.',
+      'Tell your helper how today feels, and choose how they talk: warm, short and clear, or cheerful.',
+      'Make more at a time. Batch sizes, in Settings, lets growing, milling, baking and selling each have a size up to 48, or ask you each time. The number of taps stays the same.',
+      'Your stores hold twice as much: 48 wheat, 24 bags of flour and 48 loaves. If a harvest doesn’t all fit, the rest waits on its plot.',
+      'At the farm, one button does the next step on every plot.'
+    ] },
     { version: '0.5.0', date: 'December 26, 2026', main: 'A checklist for testers, with everything to try in each version.', items: [
       'Tester checklist is at the top of the menu. It lists what was added or changed in every version so far.',
       'Tap Looks good when something works. Tap Issue to say what went wrong, and it’s sent straight to us.',

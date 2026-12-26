@@ -1,6 +1,33 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.6.0': [
+    ['talk', 'Tap a person, then <b>Talk about something</b>. Choose a topic, then <b>Tell me more</b>.', 'What they say fits the topic and sounds like them.'],
+    ['everyone', 'Talk to at least three different people about the same topic.', 'Each one has their own answer.'],
+    ['reply', 'When someone asks you a question, pick an answer.', 'They say something kind that fits what you picked.'],
+    ['pass', 'Next time, pick <b>I’d rather not say</b>. Another time, pick <b>Can we just sit?</b>', 'Nobody minds, and you can leave whenever you like.'],
+    ['type', 'In <b>Talk about something</b>, type your own words, like “do you like cats”, and tap <b>Say it</b>.', 'They answer about that topic, or kindly offer others.'],
+    ['surprise', 'Tap <b>Surprise me</b> a few times.', 'You get different topics.'],
+    ['story', 'Tap <b>What’s new with you?</b> Go to bed until morning, then ask the same person again.', 'Their story moves on, one part a day.'],
+    ['remember', 'Open <b>What people remember</b>. Add a topic you like, and one to leave out.', 'The one you left out is gone from the topics.'],
+    ['forget', 'Tap <b>Forget all of this</b> twice.', 'The lists are empty, and stories start from the beginning.'],
+    ['way', 'In <b>Settings</b>, under <b>Talking with people</b>, try each way to talk.', 'The line at the top of a chat changes to match.'],
+    ['noask', 'In the same place, set <b>People can ask me things</b> to <b>No thanks</b>, then chat.', 'Nobody asks you anything.'],
+    ['today', 'Tap the hand, then tell your helper how today feels. Try a few.', 'Each answer is kind, and the buttons under it work.'],
+    ['style', 'In <b>Settings</b>, under <b>Your helper</b>, try each choice in <b>How they talk</b>. Tell them how today feels again.', 'The same feeling gets a different style of answer.'],
+    ['bread', 'Get at least 8 wheat, then make flour at the mill.', 'It asks how much to make. The steps are the same for any amount.'],
+    ['plots', 'At the farm, tap <b>Do the next step on every plot</b>.', 'All six plots move on together.'],
+    ['read', 'Press what someone says during a chat.', 'Only their words are read aloud, and Kofi’s sound right.'],
+    ['find', 'Open <b>Settings</b>, then <b>Batch sizes</b>. Choose a different size for each job, close the game and come back.', 'All four choices are still there.'],
+    ['short', 'At the farm plots, tap <b>Batch size</b>, or go into the mill, bakery or market and tap it there.', 'It opens the same choices.'],
+    ['grow', 'Set growing to 48, then dig, plant and water a plot. Pick it when it’s ripe.', 'You get 48 wheat, if your store has room.'],
+    ['full', 'With growing at 48, pick two ripe plots without using any wheat.', 'It says your store is full, and the rest waits on the plot.'],
+    ['mill', 'Set milling to 48 and use 48 wheat at the mill.', 'You get 24 bags of flour, with the same number of taps.'],
+    ['bake', 'Set baking to 48 and bake with 24 bags of flour.', 'You get 48 loaves.'],
+    ['sell', 'Set selling to 48 and sell 48 loaves at the small market.', 'They sell for 240 coins, minus 2 for each small batch of work someone else did.'],
+    ['less', 'Set baking to 48, but bake with less than 24 bags of flour.', 'It bakes what it can. Nothing is lost.'],
+    ['small', 'Set milling, baking and selling to <b>Ask me each time</b>.', 'Each job asks again when you have enough for more than one small batch.']
+  ],
   '0.5.0': [
     ['open', 'Open the <b>Menu</b> and tap <b>Tester checklist</b>.', 'Each version has its own list, with the newest first.'],
     ['mark', 'Tap <b>Looks good</b> on one item, then tap it again.', 'It’s marked, then unmarked. The number left to try changes.'],
