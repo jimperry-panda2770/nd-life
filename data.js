@@ -3,7 +3,7 @@ const PLACES = {
   farm: { name: 'Farm plots', who: 'odell', spot: [300, 462], about: 'Six plots of wheat. Wheat stays ripe until you pick it.' },
   park: { name: 'Quiet park', who: 'june', spot: [640, 452], about: 'A pond, a bench and a swing. There’s nothing you have to do here.' },
   mill: { name: 'Small mill', who: 'wren', spot: [190, 832], about: 'Turns wheat into flour.' },
-  home: { name: 'Your front step', who: 'helper', spot: [710, 836], about: 'Home. Garden, decorate, or just be here.' },
+  home: { name: 'Your front step', who: 'helper', spot: [710, 836], about: 'Home. Go inside, garden, decorate, or just be here.' },
   bakery: { name: 'Bakery', who: 'roz', spot: [190, 1318], about: 'Turns flour into bread.' },
   market: { name: 'Small market', who: 'teo', spot: [710, 1318], about: 'Sell what you’ve made, or find something nice.' }
 };
@@ -60,6 +60,9 @@ const HINTS = {
   'Farm plots': 'Tap a plot. Each tap does the next thing it needs: dig, plant, water, then pick when it’s ripe.',
   'Your day': 'Choose what comes next, or change nothing. There’s no right time to sleep.',
   'My pins': 'Drop a pin with a few words, then come back to it any time. Go here walks you to it.',
+  'Living room': 'Tap the sofa, bookshelf, radio or window, or use the buttons. The names at the top change rooms.',
+  Bedroom: 'Tap the bed, mirror or window, or use the buttons. The names at the top change rooms.',
+  Kitchen: 'Tap the kettle for a warm drink, or sit at the table. The names at the top change rooms.',
   Menu: 'Settings, saving a copy, feedback and how the game works are all here.',
   Settings: 'Change anything and see it right away. Nothing here can break the game.',
   'Your look': 'Tap anything to try it. It’s saved as you go, and you can change it whenever you like.'
@@ -72,6 +75,7 @@ const HOW = [
   ['Handing a job over', ['Once you’ve done a job one time, with or without help, you can hand it over. Open the Menu, then Who does each job.', 'Each job someone else does takes 2 coins out of that batch when it sells. They’re paid only from sales, so your savings never go down.', 'While you play, they finish about one batch every 2 minutes.']],
   ['When you’re away', ['Nothing spoils, dies or disappears, however long you’re gone.', 'Jobs you’ve handed over carry on: about one batch every 30 minutes, for up to 8 hours.', 'They stop sooner if a store is full, or if the next job is yours or paused.']],
   ['Morning, night and naps', ['The day moves on only when you say so. Open the Menu and tap Your day, or do it from your front step.', 'Take a nap to move to the next part of the day, or just rest and stay where you are. Go to bed at any time and wake up to a new morning.', 'Nobody gets tired and staying up is fine. The shop, the jobs and Help are always open.', 'In Settings, under Light, movement and people, you can match your real clock instead, or keep it always daytime.', 'Plants and jobs keep their usual pace. Sleeping doesn’t hurry them.']],
+  ['Your home', ['Tap your front step, then Go inside. There’s a living room, a bedroom and a kitchen. Tap things in the picture, or use the buttons below it.', 'Nothing gets dirty, breaks or needs paying for.', 'To decorate, choose a room and tap Decorate this room. Colors are free. Furnishings cost coins once, work in every room, and can go back for a full refund.']],
   ['Your garden', ['The beds by your front step are just for enjoyment. Grow flowers or vegetables, and leave them or pick them whenever you like.']],
   ['My Journal', ['Write about anything. The game may suggest something, and you can ignore it.', 'A PIN locks and scrambles your journal. If you forget it, nobody can get the entries back, so choose one you’ll remember.']],
   ['Hearing things read aloud', ['Press what someone says to hear only their words. Press again to stop.', 'The letter A with sound waves at the top reads the whole screen. Reading speed is in Settings, under Sound.']],
