@@ -2,8 +2,8 @@
 const PINC = { berry: ['Red', '#c2405f'], leaf: ['Green', '#2f8a57'], sky: ['Blue', '#2f74b8'], plum: ['Purple', '#7a4fa3'] }, PINMAX = 40;
 const okPin = p => p && typeof p === 'object' && typeof p.text === 'string' && p.text.trim() && Number.isFinite(p.x) && Number.isFinite(p.y) ? { id: String(p.id || newId()).slice(0, 60), x: Math.min(W - 20, Math.max(20, p.x)), y: Math.min(H - 20, Math.max(40, p.y)), text: p.text.trim().slice(0, 200), c: p.c in PINC ? p.c : 'berry', done: !!p.done } : null;
 const pinArt = c => svg(44, 58, `<ellipse cx="22" cy="54" rx="9" ry="3" fill="#1b2a22" opacity=".25"/><path d="M22 53C14 40 5 32 5 20a17 17 0 0 1 34 0c0 12-9 20-17 33z" fill="${PINC[c][1]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="20" r="7" fill="#fff"/>`);
-const PINAREA = { farm: [190, 300], park: [716, 250], mill: [190, 690], home: [730, 760], bakery: [190, 1190], market: [710, 1190] };
-const pinWhere = p => { const [k, d] = Object.entries(PINAREA).map(([k, a]) => [k, Math.hypot(a[0] - p.x, a[1] - p.y)]).sort((a, b) => a[1] - b[1])[0]; return d < 260 ? { farm: 'By the farm plots', park: 'In the quiet park', mill: 'By the small mill', home: 'By your front step', bakery: 'By the bakery', market: 'By the small market' }[k] : 'On the street'; };
+const PINAREA = { farm: [190, 300], park: [716, 250], mill: [190, 690], home: [730, 760], bakery: [190, 1190], market: [710, 1190], cafe: [190, 1660] };
+const pinWhere = p => { const [k, d] = Object.entries(PINAREA).map(([k, a]) => [k, Math.hypot(a[0] - p.x, a[1] - p.y)]).sort((a, b) => a[1] - b[1])[0]; return d < 260 ? { farm: 'By the farm plots', park: 'In the quiet park', mill: 'By the small mill', home: 'By your front step', bakery: 'By the bakery', market: 'By the small market', cafe: 'By the corner café' }[k] : 'On the street'; };
 let pinQ = '', placing = null;
 ACTIONS.pins = () => { pinQ = ''; pinList(); };
 function pinList() {
