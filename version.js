@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.6.0',
+  version: '0.6.1',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,15 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.6.1', date: 'December 26, 2026', main: 'Work at your own pace: fewer steps, faster plants, and workers who follow your priorities.', items: [
+      'Work and pace is new in Settings. Nothing changes until you choose something.',
+      'Steps in a job can be all of them, fewer, or just one tap. You earn the same.',
+      'Plants can take about a minute, about 10 minutes, or no time at all.',
+      'Work priorities lets you pick a job to come first, and keep some wheat, flour or loaves back from being used or sold.',
+      'People you hand jobs to can make the same size batches as you while you’re playing.',
+      'With replanting on, your helper plants a farm plot again after it’s picked.',
+      'Batch sizes is now inside Work and pace.'
+    ] },
     { version: '0.6.0', date: 'December 26, 2026', main: 'Real conversations. Ask people about their lives, and tell them about yours.', items: [
       'Start a conversation with anyone. There are 26 topics, from sleep and family to trains and space, or type your own words.',
       'Everyone has a story of their own, with a new part each day. Tap What’s new with you?',

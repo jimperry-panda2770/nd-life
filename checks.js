@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.6.1': [
+    ['find', 'Open <b>Settings</b>, then <b>Work and pace</b>. Change a few things, close the game and come back.', 'Your choices are still there.'],
+    ['few', 'Set <b>Steps in a job</b> to <b>Fewer steps</b>, then bake bread.', 'Each step takes one tap.'],
+    ['one', 'Set it to <b>One tap</b>, then do any job.', 'One tap finishes it, and you get the same amount as before.'],
+    ['help', 'With <b>Fewer steps</b> on, tap the hand during a job. Try <b>Give me a hint</b> and <b>Show me</b>.', 'Both still make sense.'],
+    ['grow', 'Try each <b>Growing time</b>, at the farm and in <b>Your garden</b>.', 'Plants take as long as you chose. Anything already ripe stays ripe.'],
+    ['replant', 'Turn <b>Replanting</b> on, then pick a ripe plot.', 'It’s growing again by itself.'],
+    ['keep', 'Hand selling to Teo. In <b>Work priorities</b>, set <b>Loaves to keep</b> to 8, and make 16 loaves. Play for a few minutes.', 'Teo stops when 8 are left. You can still sell them yourself.'],
+    ['first', 'Hand two jobs over, and choose one under <b>What comes first</b>. Play for a few minutes.', 'That job gets more done than the other, if it has what it needs.'],
+    ['same', 'Set <b>How much workers make</b> to <b>Same size as mine</b>, and choose a big batch size.', 'While you play, workers make bigger batches.'],
+    ['away', 'Leave those on, and close the game for more than 30 minutes.', 'Workers did small batches while you were out, about one every half hour.'],
+    ['short', 'Open <b>Who does each job</b> and tap <b>Work priorities</b>, then <b>Done</b>.', 'You’re back where you started.']
+  ],
   '0.6.0': [
     ['talk', 'Tap a person, then <b>Talk about something</b>. Choose a topic, then <b>Tell me more</b>.', 'What they say fits the topic and sounds like them.'],
     ['everyone', 'Talk to at least three different people about the same topic.', 'Each one has their own answer.'],
@@ -18,7 +31,7 @@ APP.checks = {
     ['bread', 'Get at least 8 wheat, then make flour at the mill.', 'It asks how much to make. The steps are the same for any amount.'],
     ['plots', 'At the farm, tap <b>Do the next step on every plot</b>.', 'All six plots move on together.'],
     ['read', 'Press what someone says during a chat.', 'Only their words are read aloud, and Kofi’s sound right.'],
-    ['find', 'Open <b>Settings</b>, then <b>Batch sizes</b>. Choose a different size for each job, close the game and come back.', 'All four choices are still there.'],
+    ['find', 'Open <b>Settings</b>, then <b>Work and pace</b>, then <b>Batch sizes</b>. Choose a different size for each job, close the game and come back.', 'All four choices are still there.'],
     ['short', 'At the farm plots, tap <b>Batch size</b>, or go into the mill, bakery or market and tap it there.', 'It opens the same choices.'],
     ['grow', 'Set growing to 48, then dig, plant and water a plot. Pick it when it’s ripe.', 'You get 48 wheat, if your store has room.'],
     ['full', 'With growing at 48, pick two ripe plots without using any wheat.', 'It says your store is full, and the rest waits on the plot.'],

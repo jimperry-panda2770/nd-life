@@ -77,7 +77,7 @@ class Town extends Phaser.Scene {
   look(x, y) { const c = this.cameras.main, [bx, by] = this.bound(x, y); c.scrollX = bx - c.width / 2; c.scrollY = by - c.height / 2; }
   drag(dx, dy) { const c = this.cameras.main; this.roam = true; this.look(c.scrollX + c.width / 2 - dx / this.z, c.scrollY + c.height / 2 - dy / this.z); }
   dress() { // show the farm, garden and front step as they are now
-    this.plots.forEach((p, i) => p.setTexture('plot-' + stage(st.plots[i], GROW)).setDisplaySize(88, 112)); this.beds.forEach((p, i) => { const s = stage(st.beds[i], GROW); p.setTexture(s === 'ripe' ? 'bed-ripe-' + st.beds[i].k : `bed-${s === 'dug' ? 'empty' : s}-`).setDisplaySize(52, 52); });
+    this.plots.forEach((p, i) => p.setTexture('plot-' + stage(st.plots[i], growMs())).setDisplaySize(88, 112)); this.beds.forEach((p, i) => { const s = stage(st.beds[i], growMs()); p.setTexture(s === 'ripe' ? 'bed-ripe-' + st.beds[i].k : `bed-${s === 'dug' ? 'empty' : s}-`).setDisplaySize(52, 52); });
     for (const k in this.decor) this.decor[k].setVisible(!!st.out[k]);
   }
   walk(b, to, then) { b.path = route([b.x, b.y], to); b.then = then || null; if (!b.path.length && then) { b.then = null; then(); } }
