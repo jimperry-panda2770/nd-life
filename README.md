@@ -1,2 +1,35 @@
-# nd-life
-A calm little town to live in, at your own pace.
+# ND Life
+
+A calm little street to live on, at your own pace. Walk around, sit by the pond, grow a garden, talk to people, or take wheat all the way to bread. Nothing is graded, timed or required, and help is there on every screen.
+
+This is an early test piece made for one household.
+
+## Install it
+
+- **Android:** open https://jimperry-panda2770.github.io/nd-life/ in Chrome, tap the three dots, then **Add to Home screen** or **Install app**.
+- **iPhone or iPad:** open it in Safari, tap Share, then **Add to Home Screen**.
+
+## Privacy
+
+The game, name, look and journal stay on each phone. There are no accounts, ads or tracking. Feedback is sent only when someone taps Send: stars, a comment, the app's version and a random number for that phone. Never put backup files or anyone's name in this repository.
+
+## Updating it
+
+Raise `version` and add a note at the top of the list in `version.js`, and upload it together with every changed file. Phones then offer the update, and nothing installs without a yes.
+
+## Files
+
+- `index.html`, `style.css`: the page and its looks
+- `version.js`: the version number, What's new notes and the feedback address
+- `game.js`: saving, jobs, help and every screen
+- `world.js`: the street, drawn with Phaser
+- `journal.js`: My Journal and its PIN
+- `data.js`: people, places and everything they say
+- `art.js`: all the pictures, drawn in code
+- `kit.js`, `kit.css`: parts shared with Jim's other apps
+- `sw.js`, `manifest.webmanifest`, `icon-` files: installing, updates and playing without a signal
+- `phaser.min.js`: Phaser 4.3.0
+
+## Credits
+
+Made by Jim Perry and Claude, an AI made by Anthropic. Phaser by Phaser Studio, MIT License (`phaser-license.txt`). Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts, SIL Open Font License (`fonts-license.txt`). Read aloud icon from Fluent System Icons by Microsoft, MIT License.

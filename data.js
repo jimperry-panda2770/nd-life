@@ -1,0 +1,84 @@
+// The words, people and places. No live AI: everything anyone says is written here.
+const PLACES = {
+  farm: { name: 'Farm plots', who: 'odell', spot: [300, 462], about: 'Six plots of wheat. Wheat stays ripe until you pick it.' },
+  park: { name: 'Quiet park', who: 'june', spot: [640, 452], about: 'A pond, a bench and a swing. There’s nothing you have to do here.' },
+  mill: { name: 'Small mill', who: 'wren', spot: [190, 832], about: 'Turns wheat into flour.' },
+  home: { name: 'Your front step', who: 'helper', spot: [710, 836], about: 'Home. Garden, decorate, or just be here.' },
+  bakery: { name: 'Bakery', who: 'roz', spot: [190, 1318], about: 'Turns flour into bread.' },
+  market: { name: 'Small market', who: 'teo', spot: [710, 1318], about: 'Sell what you’ve made, or find something nice.' }
+};
+const PEOPLE = {
+  odell: { name: 'Odell', job: 'Farmer', look: { skin: 'f', hair: 'short', hairColor: 'gray', shape: 'round', top: 'overalls', topColor: 'clay', legs: 'trousers', legColor: 'navy', beard: 'beard', hat: 'sunhat' } },
+  wren: { name: 'Wren', job: 'Miller', look: { skin: 'b', hair: 'tousled', hairColor: 'teal', shape: 'slim', top: 'hoodie', topColor: 'plum', legs: 'trousers', legColor: 'slate', glasses: 'clear' } },
+  roz: { name: 'Roz', job: 'Baker', look: { skin: 'c', hair: 'bun', hairColor: 'auburn', shape: 'round', top: 'tee', topColor: 'berry', legs: 'skirt', legColor: 'navy', apron: true } },
+  teo: { name: 'Teo', job: 'Shopkeeper', look: { skin: 'd', hair: 'curls', hairColor: 'brown', shape: 'medium', top: 'shirt', topColor: 'teal', legs: 'trousers', legColor: 'black', neck: 'bow' } },
+  june: { name: 'June', job: 'Neighbor', look: { skin: 'h', hair: 'locs', hairColor: 'black', shape: 'medium', top: 'dress', topColor: 'sun', legs: 'trousers', legColor: 'cream', phones: true } }
+};
+const HELPER = { skin: 'e', hair: 'bun', hairColor: 'black', shape: 'medium', top: 'hoodie', topColor: 'sky', legs: 'trousers', legColor: 'slate' };
+// {n} becomes ", Name" when the player has chosen a name, or nothing at all.
+const TALK = {
+  odell: ['Morning{n}. Or afternoon. The wheat doesn’t mind which.', 'That’s ripe wheat over there. It’ll wait as long as you like. Mine has waited all week.', 'I dig one row, then I look at the sky for a bit. That’s the whole method.', 'My back says sit down, so I sit down. Good advice, usually.', 'I grew one enormous carrot once. Told nobody. Now I’ve told you.', 'If you want company digging, say so. If you want quiet, I’m good at that too.', 'Some days I plant six plots. Some days I plant one. Both are farming.'],
+  wren: ['Hi{n}. The mill hums at one steady note. I find it restful.', 'I like doing the same thing in the same order. Fill, turn, bag. Fill, turn, bag.', 'I’m not always one for eye contact, but I am listening.', 'If I go quiet it’s only because I’m thinking about gears.', 'You can lean on the wall and watch the sails. People do.', 'I wrote the steps on a card when I started. I still use the card.', 'I took this morning slowly. It was a good morning.'],
+  roz: ['Hello{n}! Smell that? That’s the first loaf talking.', 'I burned a whole tray in my first week. Then I had toast. Then I tried again.', 'Dough needs a rest before it can do anything clever. So do I.', 'If the oven noise is too much, tell me. I’ll never ask why.', 'I always save the wonky loaf for myself. It tastes the same, and it’s mine.', 'I can do this with my eyes shut, and I still like company while I do it.', 'You don’t have to buy anything to stand here in the warm.'],
+  teo: ['Welcome in{n}. Look as long as you like. Looking is free.', 'I can turn the music down or soften the lights. You only have to say.', 'You can point at things if words are far away today. Pointing works perfectly well.', 'Bring me wheat, flour or bread. I’m pleased with any of them.', 'I count the coins twice. Everybody should get to count twice.', 'If you change your mind about something, that’s just shopping.', 'It’s quietest right after lunch, if quiet is what you’re after.'],
+  june: ['Hey{n}. I wear these headphones even with nothing playing. They’re cozy.', 'I came out for some air and stayed for the ducks. There are no ducks yet. I’m hopeful.', 'Want to know my big plan for today? Bench.', 'If you’d rather not chat, a wave counts. So does no wave.', 'I like the pond best when it’s doing nothing at all.', 'I got through a long week. I’m calling that a win.', 'I swing until my thoughts settle down. Then I swing a bit more.'],
+  helper: ['I’m here{n}. No rush at all.', 'We can do something, or we can do nothing. I’m happy with either.', 'You can ask me the same thing as many times as you like.', 'Knowing how to do a thing doesn’t mean you have to do it alone.', 'If today is a small day, we’ll have a small day.', 'I’ll only step in when you ask me to.', 'You did something just now. You came outside. That counts.']
+};
+// Used only when the player has picked pronouns.
+const ABOUT_YOU = { 'she/her': 'I was telling Wren about you. I said {name} is new on the street, and she has kind eyes.', 'he/him': 'I was telling Wren about you. I said {name} is new on the street, and he has kind eyes.', 'they/them': 'I was telling Wren about you. I said {name} is new on the street, and they have kind eyes.' };
+
+const JOBS = {
+  farm: { name: 'Farm', who: 'odell', makes: 'wheat', verb: 'Grow wheat' },
+  mill: { name: 'Mill', who: 'wren', uses: 'wheat', makes: 'flour', verb: 'Make flour', steps: [
+    { t: 'Fill the mill', say: 'Tap to pour in each bundle of wheat.', tap: 4, word: 'Pour' }, { t: 'Turn the stone', say: 'Hold to turn it, or tap a few times.', hold: 1, word: 'Turn' }, { t: 'Bag the flour', say: 'Tap to fill two bags.', tap: 2, word: 'Fill a bag' }] },
+  bakery: { name: 'Bakery', who: 'roz', uses: 'flour', makes: 'loaf', verb: 'Bake bread', steps: [
+    { t: 'Mix the dough', say: 'Hold to stir, or tap a few times.', hold: 1, word: 'Stir' }, { t: 'Shape the loaves', say: 'Tap to shape each loaf.', tap: 4, word: 'Shape' }, { t: 'Bake', say: 'Hold to watch them turn golden, or tap a few times. They can’t burn.', hold: 1, word: 'Bake' }, { t: 'Let them cool', say: 'Tap to move each loaf to the rack.', tap: 4, word: 'Move a loaf' }] },
+  market: { name: 'Market', who: 'teo', uses: 'loaf', makes: 'coins', verb: 'Sell bread', steps: [
+    { t: 'Stock the shelf', say: 'Tap to put out each loaf.', tap: 4, word: 'Put out a loaf' }, { t: 'Greet the customer', say: 'Pick any way you like. They’re all good.', pick: ['Say hello', 'Smile and wave', 'Nod and get started'] }, { t: 'Pack the bag', say: 'Tap to pack each loaf.', tap: 4, word: 'Pack a loaf' }] }
+};
+const GOODS = { wheat: { one: 'wheat', many: 'wheat', per: 4, coins: 8 }, flour: { one: 'bag of flour', many: 'bags of flour', per: 2, coins: 10 }, loaf: { one: 'loaf', many: 'loaves', per: 4, coins: 20 } };
+const CAP = 6, WAGE = 2, GROW = 60e3, AWAY = 30 * 60e3, AWAY_MAX = 16, LIVE = 2 * 60e3;
+
+const FEELS = ['Something I learned', 'Something I can do myself', 'Something I practiced', 'Something I did with help', 'A milestone', 'A proud moment', 'An everyday win'];
+
+// What each screen is for, shown when someone asks for help there.
+const HINTS = {
+  street: 'Tap the ground to walk there. Tap a place to go in, or a person to talk. The Map takes you straight to any place.',
+  Bag: 'Your bag shows your coins, what you’ve made, and things to wear. Nothing in it can spoil.',
+  Map: 'Tap any place to go straight there. It costs nothing. You can also find people here.',
+  'My Journal': 'Write anything you like, or nothing. Tap New entry to start. Only you can see it.',
+  'Who does each job': 'For each job, choose yourself, a helper from the street, or nobody. You can change it any time.',
+  'Your garden': 'Tap an empty bed and pick something to grow. Nothing here is for selling, and nothing dies.',
+  'Farm plots': 'Tap a plot. Each tap does the next thing it needs: dig, plant, water, then pick when it’s ripe.',
+  Menu: 'Settings, saving a copy, feedback and how the game works are all here.',
+  Settings: 'Change anything and see it right away. Nothing here can break the game.',
+  'Your look': 'Tap anything to try it. It’s saved as you go, and you can change it whenever you like.'
+};
+const HOW = [
+  ['Getting around', ['Tap the ground to walk. Tap a place to go in, or a person to talk to them.', 'The Map button takes you straight to any place, for free.', 'Arrow keys work too. You can turn on a joystick in Settings.']],
+  ['Asking for help', ['The hand button is on every screen. You never have to give a reason.', 'Choose company, a hint, a demonstration, one part done for you, or the whole thing. You get the same result however much help you use.', 'Your helper’s name, look and how often they offer are in Settings.']],
+  ['From wheat to bread', ['Farm: dig, plant, water and pick. One plot gives 4 wheat. It’s ripe after about a minute and then waits for you.', 'Mill: 4 wheat make 2 bags of flour.', 'Bakery: 2 bags of flour make 4 loaves.', 'Market: 4 loaves sell for 20 coins. You can also sell wheat for 8 coins or flour for 10.']],
+  ['Handing a job over', ['Once you’ve done a job one time, with or without help, you can hand it over. Open the Menu, then Who does each job.', 'Each job someone else does takes 2 coins out of that batch when it sells. They’re paid only from sales, so your savings never go down.', 'While you play, they finish about one batch every 2 minutes.']],
+  ['When you’re away', ['Nothing spoils, dies or disappears, however long you’re gone.', 'Jobs you’ve handed over carry on: about one batch every 30 minutes, for up to 8 hours.', 'They stop sooner if a store is full, or if the next job is yours or paused.']],
+  ['Your garden', ['The beds by your front step are just for enjoyment. Grow flowers or vegetables, and leave them or pick them whenever you like.']],
+  ['My Journal', ['Write about anything. The game may suggest something, and you can ignore it.', 'A PIN locks and scrambles your journal. If you forget it, nobody can get the entries back, so choose one you’ll remember.']],
+  ['Making it comfortable', ['Settings has text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
+  ['Saving', ['The game saves by itself after every step, on this phone only.', 'Clearing your browser’s data erases it, so save a copy now and then: Menu, then Backup.']],
+  ['Privacy', ['Your game, name, look and journal stay on this phone. There are no accounts, ads or tracking.', 'Only feedback is ever sent, and only when you tap Send: your stars, your comment, the app’s version, and a random number for this phone so a new rating replaces your old one. No name or email.', 'Other apps from the same web address share this browser’s storage. Set a journal PIN if you want your entries scrambled.', 'To erase your name and look, your journal, or everything, go to Menu, then Backup.']]
+];
+const TOUR = [
+  ['You live here now', 'This is a small street with six places. There’s no score, no clock and no wrong way to spend the day.', () => person(st.look, { happy: 1 })],
+  ['Walk by tapping', 'Tap the ground to walk there. Tap a place to go in. The Map button takes you anywhere right away.', () => BUILD.home(OUT.meadow)],
+  ['Help is always there', 'Tap the hand on any screen. Ask for company, a hint, a demonstration, or for someone to do it. It never costs anything.', () => person(st.helper.look, { happy: 1 })],
+  ['Make bread, if you like', 'Grow wheat, mill it, bake it and sell it. Or skip all of that and sit by the pond.', () => svg(120, 90, loaf(60, 55, 1, 1.6))],
+  ['Everything waits for you', 'Take a break whenever you want. Nothing spoils and nobody minds. The game saves itself.', () => bed('ripe', 'sunflower')]
+];
+const THEMES = { meadow: 'Meadow', seaside: 'Seaside', blossom: 'Blossom', evening: 'Evening', fantastic: 'Fantastic' };
+const base = { grass: '#a9cf8d', grass2: '#b7d99b', blade: '#8dbb70', bloom: ['#f3a7bd', '#ffffff', '#f6cf57'], path: '#ecdcb8', edge: '#d6c294', stone: '#dfcca2', water: '#8fcfdd', soil: '#9a7150', soil2: '#b98a5c', tree: ['#6aa85c', '#5d9f63', '#86c06d', '#7cb876'], fruit: '#e0705f', roof: ['#a85a42', '#5f8f9c', '#c8604a', '#4f8f7c', '#7d6aa8'] };
+const OUT = {
+  meadow: base,
+  seaside: { ...base, grass: '#b9d8a4', grass2: '#e6dcae', blade: '#9cc087', path: '#f4e9cf', edge: '#dccba0', stone: '#e6d7b4', water: '#6fc3e0', bloom: ['#ffffff', '#8fb8ea', '#f6cf57'], tree: ['#5ca88e', '#4f9d8d', '#7cc3a6', '#70b8a3'], roof: ['#4c86a8', '#3f7fa8', '#d9795a', '#3a8f93', '#5a7fc0'] },
+  blossom: { ...base, grass: '#bcd9a2', grass2: '#cfe4b4', path: '#f5e4dc', edge: '#e0c2b8', stone: '#ecd3ca', tree: ['#e79ab0', '#e08fab', '#f5b9c9', '#f0aec1'], bloom: ['#e87f9f', '#ffffff', '#c9a4e0'], roof: ['#b56a7c', '#a3759e', '#cf6a78', '#6f9c8a', '#a86a96'] },
+  evening: { ...base, grass: '#5f8a78', grass2: '#6b9682', blade: '#4f7868', path: '#b9ad9c', edge: '#978b80', stone: '#a99d8e', water: '#4f86a8', soil: '#6d5045', soil2: '#8a6858', tree: ['#3f7468', '#386a63', '#528877', '#4a7f72'], bloom: ['#d99ab8', '#e8e6f2', '#e8c66a'], roof: ['#7a4a4c', '#4a6880', '#94504c', '#41706c', '#5f5488'] },
+  fantastic: { ...base, grass: '#a6dcb0', grass2: '#c3ecc4', path: '#efdcf5', edge: '#cfa9dc', stone: '#e2c6ec', water: '#74d7ee', tree: ['#8258b5', '#d9629a', '#a37fd0', '#f08fbb'], bloom: ['#ff7ab0', '#ffed6b', '#8f6adf'], fruit: '#ffed00', roof: ['#e0567a', '#4a86e0', '#e07a2c', '#2f9c6a', '#8258b5'] }
+};

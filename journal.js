@@ -1,0 +1,46 @@
+// My Journal: kept apart from the game, private, and scrambled with a PIN if the player wants one.
+const b64 = a => { let s = ''; for (const b of new Uint8Array(a)) s += String.fromCharCode(b); return btoa(s); }, un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function lockKey(pin, salt) { return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pin.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function scramble(key, salt, data) { const iv = crypto.getRandomValues(new Uint8Array(12)); return { salt: b64(salt), iv: b64(iv), data: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)))) }; }
+async function unscramble(key, box) { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(box.iv) }, key, un64(box.data)))); }
+const okEntry = e => e && typeof e === 'object' && typeof e.text === 'string' ? { id: String(e.id || newId()).slice(0, 60), at: Number.isFinite(e.at) ? e.at : Date.now(), kind: FEELS.includes(e.kind) ? e.kind : FEELS[6], title: String(e.title || '').slice(0, 120), text: e.text.slice(0, 5000) } : null;
+const J = { list: null, key: null, salt: null, hid: 0 };
+const jBox = () => store.get('journal') || { open: [] };
+async function jSave() { const box = J.key ? await scramble(J.key, J.salt, J.list) : { open: J.list }; if (!store.set('journal', box)) { toast('This phone wouldn’t save it. It may be out of space.'); return false; } return true; }
+const jLock = () => { if (J.key) { J.list = J.key = J.salt = null; } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) J.hid = Date.now(); else if (J.key && !$('#jf') && Date.now() - J.hid > 60e3) { jLock(); if (sheet.open && sheet.dataset.at === 'journal') journal(); } });
+
+function journal() {
+  const box = jBox(); if (box.data && !J.key) return askPin(); if (!box.data) J.list = (Array.isArray(box.open) ? box.open : []).map(okEntry).filter(Boolean);
+  if (!store.get('pinoffer')) return offerPin();
+  const today = new Date().toDateString(); if (st.seen.day !== today) { st.seen.day = today; st.wins = ['Got through today', ...st.wins.filter(w => w !== 'Got through today')].slice(0, 12); save(); }
+  const wins = st.wins.slice(0, 3);
+  open('My Journal', `<button class="btn main" type="button" data-do="jnew">New entry</button>
+    ${wins.length ? `<div class="ideas"><p class="soft">Only if you’d like to:</p>${wins.map((w, i) => `<span class="idea"><button type="button" data-do="jidea" data-i="${i}">${icon('plus')}<span>${esc(w)}</span></button><button type="button" class="x" data-do="jnot" data-i="${i}" aria-label="No thanks: ${esc(w)}">&times;</button></span>`).join('')}</div>` : ''}
+    ${J.list.length > 4 ? '<label class="field"><span class="sr">Search your journal</span><input id="jq" type="search" placeholder="Search your journal" autocomplete="off"></label>' : ''}<div id="jl"></div>
+    ${row('lock', J.key ? 'Change or remove your PIN' : 'Set a PIN', 'jpin', J.key ? 'On' : 'Off')}`); at('journal'); jList('');
+  const q = $('#jq'); if (q) q.oninput = () => jList(q.value.trim().toLowerCase());
+}
+const day = t => new Date(t).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+function jList(q) { const L = [...J.list].sort((a, b) => b.at - a.at).filter(e => !q || (e.title + ' ' + e.text + ' ' + e.kind).toLowerCase().includes(q)); $('#jl').innerHTML = L.length ? L.map(e => `<button class="entry" type="button" data-do="jedit" data-id="${esc(e.id)}"><small>${day(e.at)}. ${esc(e.kind)}</small><b>${esc(e.title || e.text.split('\n')[0].slice(0, 80) || 'Untitled')}</b>${e.title && e.text ? `<span>${esc(e.text.slice(0, 110))}</span>` : ''}</button>`).join('') : `<p class="soft">${q ? 'Nothing found. Try a different word.' : 'Nothing here yet. Getting through the day is worth writing down, if you want to.'}</p>`; if (q) say(L.length + ' found'); }
+function jForm(e, fresh) {
+  open(fresh ? 'New entry' : 'Your entry', `<form id="jf"><label class="field">What happened?<input name="title" maxlength="120" value="${esc(e.title)}" autocomplete="off"></label><label class="field">Anything more <span class="soft">(optional)</span><textarea name="text" rows="5" maxlength="5000">${esc(e.text)}</textarea></label><label class="field">Kind<select name="kind">${FEELS.map(k => `<option ${k === e.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></label><p class="err" role="alert"></p><button class="btn main" type="submit">Save</button>${fresh ? '' : '<button class="btn" type="button" data-do="jdel">Delete this entry</button>'}</form>`, fresh ? 'Don’t save' : 'Back'); at('journal');
+  onClose = () => setTimeout(journal); jForm.now = e;
+  $('#jf').onsubmit = async ev => { ev.preventDefault(); const d = new FormData(ev.target), v = okEntry({ ...e, title: d.get('title').trim(), text: d.get('text').trim(), kind: d.get('kind') }); if (!v.title && !v.text) { $('.err', ev.target).textContent = 'Write a word or two first, or go back.'; return; } if (!J.list) return journal(); const i = J.list.findIndex(x => x.id === v.id); if (i < 0) J.list.push(v); else J.list[i] = v; if (e.win) { st.wins = st.wins.filter(w => w !== e.win); save(); } if (await jSave()) { onClose = null; journal(); toast('Saved in your journal.'); } };
+}
+ACTIONS.journal = journal; ACTIONS.jnew = () => jForm({ id: newId(), at: Date.now(), kind: FEELS[6], title: '', text: '' }, true);
+ACTIONS.jidea = b => { const w = st.wins[+b.dataset.i]; jForm({ id: newId(), at: Date.now(), kind: /help/i.test(w) ? FEELS[3] : /^Learned/.test(w) ? FEELS[0] : FEELS[6], title: w, text: '', win: w }, true); };
+ACTIONS.jnot = b => { st.wins.splice(+b.dataset.i, 1); save(); journal(); };
+ACTIONS.jedit = b => { const e = J.list.find(x => x.id === b.dataset.id); if (e) jForm(e, false); };
+ACTIONS.jdel = async b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete it for good'; return; } J.list = J.list.filter(x => x.id !== jForm.now.id); if (await jSave()) { onClose = null; journal(); toast('Deleted.'); } };
+
+/* ---------- The PIN ---------- */
+const pinBox = (name, label) => `<label class="field">${label}<input name="${name}" type="password" autocomplete="off" minlength="6" maxlength="64"></label>`;
+const PINWARN = '<p><b>If you forget it, nobody can open your journal again.</b> There’s no way to reset it.</p>';
+function offerPin() { open('A private place', `<p>My Journal is just for you. The game never sends it anywhere.</p><p>You can add a PIN. It scrambles your entries, so nobody else using this phone can read them.</p><button class="btn main" type="button" data-do="jpin">Set a PIN</button><button class="btn" type="button" data-do="jnopin">Not now</button><p class="soft small">You can add one later. Without a PIN, someone who knows how could read entries from this phone.</p>`, 'Back to the street'); at('journal'); }
+ACTIONS.jnopin = () => { store.set('pinoffer', 1); journal(); };
+ACTIONS.jpin = () => { open(J.key ? 'Change your PIN' : 'Set a PIN', `<form id="pf"><p>Use at least 6 numbers, or a word or phrase. Longer is safer.</p>${PINWARN}${pinBox('a', 'New PIN')}${pinBox('b', 'Type it again')}<p class="err" role="alert"></p><button class="btn main" type="submit">Turn on the PIN</button>${J.key ? '<button class="btn" type="button" data-do="junpin">Remove the PIN</button>' : ''}</form>`, 'Back'); at('journal'); onClose = () => setTimeout(journal);
+  $('#pf').onsubmit = async e => { e.preventDefault(); const f = e.target, a = f.a.value, er = $('.err', f), btn = $('.main', f); if (a.length < 6) { er.textContent = 'Use at least 6 characters.'; return; } if (a !== f.b.value) { er.textContent = 'Those don’t match. Try typing them again.'; return; } btn.disabled = true; btn.textContent = 'Locking…'; const old = [J.key, J.salt]; J.salt = crypto.getRandomValues(new Uint8Array(16)); J.key = await lockKey(a, J.salt); J.list ||= []; if (await jSave()) { store.set('pinoffer', 1); onClose = null; journal(); toast('Your journal has a PIN now.'); } else { [J.key, J.salt] = old; btn.disabled = false; btn.textContent = 'Turn on the PIN'; } }; };
+ACTIONS.junpin = async () => { J.key = J.salt = null; if (await jSave()) { onClose = null; journal(); toast('PIN removed.'); } };
+function askPin() { open('My Journal', `<form id="uf">${pinBox('a', 'Your PIN')}<p class="err" role="alert"></p><button class="btn main" type="submit">Open</button><p class="soft small">Forgot it? The entries can’t be recovered. You can erase the journal and start again from Menu, then Backup.</p></form>`); at('journal'); $('#uf input').focus();
+  $('#uf').onsubmit = async e => { e.preventDefault(); const f = e.target, btn = $('.main', f), box = jBox(); btn.disabled = true; btn.textContent = 'Opening…'; try { const salt = un64(box.salt), key = await lockKey(f.a.value, salt), list = await unscramble(key, box); Object.assign(J, { key, salt, list: list.map(okEntry).filter(Boolean) }); journal(); } catch { btn.disabled = false; btn.textContent = 'Open'; $('.err', f).textContent = 'That’s not it. Take your time and try again.'; f.a.select(); } }; }
