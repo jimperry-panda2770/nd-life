@@ -24,6 +24,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser
 - `journal.js`: My Journal and its PIN
+- `pins.js`: pins and their list
 - `data.js`: people, places and everything they say
 - `art.js`: all the pictures, drawn in code
 - `kit.js`, `kit.css`: parts shared with Jim's other apps
