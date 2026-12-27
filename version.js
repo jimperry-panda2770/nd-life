@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.6.2',
+  version: '0.7.0',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,15 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.7.0', date: 'December 26, 2026', main: 'Many more ways to look like you, with faces, any color you like, and saved looks.', items: [
+      'Your look has new Face, Makeup and Support sections: eyes, eyebrows, noses, mouths, eye colors, lipstick and more.',
+      'There are 16 skin tones, plus vitiligo, birthmarks, moles and scars, and 24 hairstyles with streaks or tips in a second color.',
+      'Support has a walker, crutches, a leg brace, limb differences, prosthetics, an eye patch and a glucose sensor.',
+      'Tap the color wheel to choose any color at all.',
+      'Save up to 8 looks and change in one tap. Undo and Surprise me are there too.',
+      'Look closer with Face, or turn around with Back.',
+      'Tell people what to call you, and add your gender in your own words if you want to.'
+    ] },
     { version: '0.6.2', date: 'December 26, 2026', main: 'My days keeps a short record of each day, and you can start a new game.', items: [
       'My days is in My Journal. It shows what you made, sold and earned each day, who you talked to, and when you took a break.',
       'Keep this day turns it into a journal entry. You can erase any day, or turn the record off.',

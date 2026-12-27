@@ -1,6 +1,21 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.7.0': [
+    ['same', 'Look at yourself on the street before changing anything.', 'You look just as you did before the update.'],
+    ['face', 'Open <b>Your look</b>, then <b>Face</b>. Try eyes, eyebrows, noses and mouths.', 'The big picture shows your face close up and changes right away.'],
+    ['makeup', 'In <b>Makeup</b>, put on lipstick, blush and eyeliner, then take them off.', 'Each one shows, and comes off again.'],
+    ['skin', 'In <b>Skin</b>, try the tones and each of the marks.', 'They look right with the skin tone you picked.'],
+    ['hair', 'In <b>Hair</b>, try some new styles. Then try <b>Streaks</b> and <b>Tips</b> with a second color.', 'The second color shows on the hair.'],
+    ['color', 'Tap the color wheel at the end of any row of colors, and choose your own.', 'It’s used right away.'],
+    ['body', 'In <b>Body</b>, try the shoulders and hips.', 'Clothes still fit.'],
+    ['support', 'In <b>Support</b>, try the walker, crutches, arms and legs. Tap <b>Done</b> and walk around.', 'Your person on the street matches.'],
+    ['turn', 'Tap <b>Front</b>, <b>Back</b> and <b>Face</b> above the choices.', 'You can see your look from each side.'],
+    ['undo', 'Tap <b>Surprise me</b>, then <b>Undo</b>.', 'Skin, body and support stay as they were. Undo brings your old look back.'],
+    ['save', 'In <b>Saved looks</b>, save this look with a name. Change something, then tap <b>Wear</b>.', 'The saved look is back.'],
+    ['call', 'In <b>Name</b>, pick what people should call you. Then talk to June or go into a shop.', 'They sometimes use the word you picked.'],
+    ['helper', 'In <b>Settings</b>, under <b>Your helper</b>, tap <b>Change their look</b>.', 'Your helper can have all the same things.']
+  ],
   '0.6.2': [
     ['see', 'Do a job, talk to someone and sit down. Then open <b>My Journal</b> and tap <b>My days</b>.', 'Today lists what you did, and the numbers are right.'],
     ['next', 'Play again tomorrow, then open <b>My days</b>.', 'There are two days, with the newest first.'],
