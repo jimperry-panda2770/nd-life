@@ -24,6 +24,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `beta.js`: the tester checklist screen. It shows while `testing` is on in `version.js`
 - `chats.js`: everything people say in conversation. Add a sentence to any line, after a `|`
 - `chat.js`: the conversation screens, and how typed words are understood
+- `days.js`: My days, and starting a new game
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser

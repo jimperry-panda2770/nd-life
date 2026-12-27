@@ -1,6 +1,18 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.6.2': [
+    ['see', 'Do a job, talk to someone and sit down. Then open <b>My Journal</b> and tap <b>My days</b>.', 'Today lists what you did, and the numbers are right.'],
+    ['next', 'Play again tomorrow, then open <b>My days</b>.', 'There are two days, with the newest first.'],
+    ['keep', 'Tap <b>Keep this day</b>, change a few words and save.', 'It’s in your journal with your changes.'],
+    ['erase', 'Tap <b>Erase it</b> twice on a day.', 'That day is gone. The others are still there.'],
+    ['off', 'Set <b>Keep a record of my days</b> to <b>Off</b>, then do something else.', 'Nothing new is added.'],
+    ['pin', 'If your journal has a PIN, close the game and open <b>My days</b> again.', 'It asks for your PIN first.'],
+    ['backup', 'Open <b>Backup</b> and <b>Save a backup</b> with <b>Include My Journal and My days</b> on. You’ll need that file next.', 'A file is saved.'],
+    ['new', 'In <b>Backup</b>, tap <b>Start a new game</b>. Keep everything on the list.', 'You have 100 coins and an empty farm, and you still look like you.'],
+    ['undo', 'Go back to <b>Backup</b> and put your old game back.', 'Your coins, farm and home are just as they were.'],
+    ['file', 'Bring back the file you saved.', 'Everything is there, with your journal and days.']
+  ],
   '0.6.1': [
     ['find', 'Open <b>Settings</b>, then <b>Work and pace</b>. Change a few things, close the game and come back.', 'Your choices are still there.'],
     ['few', 'Set <b>Steps in a job</b> to <b>Fewer steps</b>, then bake bread.', 'Each step takes one tap.'],

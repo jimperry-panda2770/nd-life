@@ -91,6 +91,8 @@ const HINTS = {
   'How is today?': 'Tap whichever is closest. There’s no wrong one.',
   'Work priorities': 'This is for people you’ve handed jobs to. It’s fine to leave it all as it is.',
   'Batch sizes': 'Bigger batches take the same number of taps. Pick any size, or be asked each time.',
+  'My days': 'Tap a day to see it. You can keep it in your journal, or erase it.',
+  'Start a new game': 'Choose what to keep. Your old game can be put back from Backup.',
   Menu: 'Settings, saving a copy, feedback and how the game works are all here.',
   Settings: 'Change anything and see it right away. Nothing here can break the game.',
   'Your look': 'Tap anything to try it. It’s saved as you go, and you can change it whenever you like.'
@@ -109,12 +111,14 @@ const HOW = [
   ['The café', ['The corner café is at the bottom of the street. Choose something, order in the way that suits you, and pick a seat. The quiet corner is always quiet.', 'Things cost a few coins. If you’re short, it’s on the house.', 'After your first order, My usual gets you the same thing in one tap.']],
   ['Your home', ['Tap your front step, then Go inside. There’s a living room, a bedroom and a kitchen. Tap things in the picture, or use the buttons below it.', 'Nothing gets dirty, breaks or needs paying for.', 'To decorate, choose a room and tap Decorate this room. Colors are free. Furnishings cost coins once, work in every room, and can go back for a full refund.']],
   ['Your garden', ['The beds by your front step are just for enjoyment. Grow flowers or vegetables, and leave them or pick them whenever you like.']],
+  ['My days', ['Open My Journal, then My days, for a short record of each day you played: what you made and sold, who you talked to, and when you took a break. There are no scores or streaks, and nothing is said about days away.', 'Keep this day puts it in your journal, where you can change it. You can erase any day, or turn the record off.', 'If your journal has a PIN, it covers your days too.']],
+  ['Starting a new game', ['Open the Menu, then Backup, then Start a new game. You can save a backup first, and choose whether to keep your look, settings and journal.', 'If you change your mind, Backup can put your old game back. To remove everything for good, use Erase things.', 'Your game stays when the app updates, and it will stay when testing is over.']],
   ['My Journal', ['Write about anything. The game may suggest something, and you can ignore it.', 'A PIN locks and scrambles your journal. If you forget it, nobody can get the entries back, so choose one you’ll remember.']],
   ['Hearing things read aloud', ['Press what someone says to hear only their words. Press again to stop.', 'The letter A with sound waves at the top reads the whole screen. Reading speed is in Settings, under Sound.']],
   ['Making it comfortable', ['Settings has text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
   ['Saving', ['The game saves by itself after every step, on this phone only.', 'Clearing your browser’s data erases it, so save a copy now and then: Menu, then Backup.']],
   ['Testing the game', ['ND Life is still being tested. Open the Menu, then Tester checklist, to see what’s new or changed in each version.', 'Try something, then tap Looks good. If it isn’t right, tap Issue and say what happened. Only issues are sent. Your marks stay on this phone.']],
-  ['Privacy', ['Your game, name, look, pins and journal stay on this phone. There are no accounts, ads or tracking.', 'Only feedback and test issues are ever sent, and only when you tap Send: your stars, your comment, the test you were trying, the app’s version, and a random number for this phone so a new rating replaces your old one. No name or email.', 'Other apps from the same web address share this browser’s storage. Set a journal PIN if you want your entries scrambled.', 'To erase your name and look, your journal, or everything, go to Menu, then Backup.']]
+  ['Privacy', ['Your game, name, look, pins, days and journal stay on this phone. There are no accounts, ads or tracking.', 'Only feedback and test issues are ever sent, and only when you tap Send: your stars, your comment, the test you were trying, the app’s version, and a random number for this phone so a new rating replaces your old one. No name or email.', 'Other apps from the same web address share this browser’s storage. Set a journal PIN if you want your entries scrambled.', 'To erase your name and look, your journal, or everything, go to Menu, then Backup.']]
 ];
 const TOUR = [
   ['You live here now', 'This is a small street with seven places. There’s no score, no clock and no wrong way to spend the day.', () => person(st.look, { happy: 1 })],

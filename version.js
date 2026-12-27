@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.6.1',
+  version: '0.6.2',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,12 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.6.2', date: 'December 26, 2026', main: 'My days keeps a short record of each day, and you can start a new game.', items: [
+      'My days is in My Journal. It shows what you made, sold and earned each day, who you talked to, and when you took a break.',
+      'Keep this day turns it into a journal entry. You can erase any day, or turn the record off.',
+      'Start a new game is in Backup. Choose whether to keep your look, settings and journal.',
+      'Changed your mind? Your old game can be put back.'
+    ] },
     { version: '0.6.1', date: 'December 26, 2026', main: 'Work at your own pace: fewer steps, faster plants, and workers who follow your priorities.', items: [
       'Work and pace is new in Settings. Nothing changes until you choose something.',
       'Steps in a job can be all of them, fewer, or just one tap. You earn the same.',
