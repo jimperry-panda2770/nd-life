@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.8.1': [
+    ['offer', 'Look for a dot on the menu button, then open <b>Friends</b>.', 'It asks once if you’d like a family guide, and either answer is easy.'],
+    ['add', 'Open <b>Your guides</b> from Friends. Add a family guide with any word you like.', 'You can choose a word, or type your own.'],
+    ['change', 'Give your guide a name and a new look.', 'The name and look show on the street and on the help screen.'],
+    ['hours', 'Set <b>When are they around?</b> to a time that isn’t now, then find them.', 'It says kindly when they’re here, and that your helper is here now.'],
+    ['ask', 'Tap the hand, choose your guide, then tap the big button at the top.', 'It matches what they’re best at, and it’s clear who is helping.'],
+    ['walk', 'Ask your guide to <b>Come with me</b>. Walk around, visit home and the café.', 'They come along, and your helper stays behind.'],
+    ['talk', 'Talk with your guide about a few things.', 'It sounds like a kind person, and nothing feels odd for the word you chose.'],
+    ['second', 'Tap <b>Add another guide</b>.', 'You can have two guides and your helper, and tell them apart.'],
+    ['remove', 'Take a guide out of the game.', 'They’re gone, nothing else changed, and it doesn’t ask you again.']
+  ],
   '0.8.0': [
     ['friends', 'Open <b>Friends</b> from the menu, and tap a person.', 'You see what they like, and how well you know each other.'],
     ['together', 'Tap <b>Do something together</b> and pick something.', 'You both do it, and it’s clear what to tap next.'],

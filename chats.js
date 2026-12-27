@@ -366,5 +366,5 @@ const freshChat = () => ({ likes: [], avoid: [], last: {}, part: {}, heard: {}, 
 function cleanChat(o) {
   const f = freshChat(); if (!o || typeof o !== 'object') return f; const T = L => [...new Set((Array.isArray(L) ? L : []).filter(k => typeof k === 'string' && Object.hasOwn(TOPICS, k)))];
   f.likes = T(o.likes); f.avoid = T(o.avoid).filter(k => !f.likes.includes(k)); f.ask = o.ask !== false; if (typeof o.way === 'string' && Object.hasOwn(WAYS, o.way)) f.way = o.way;
-  for (const id in SAYS) { if (typeof o.last?.[id] === 'string' && Object.hasOwn(TOPICS, o.last[id])) f.last[id] = o.last[id]; const p = o.part?.[id], h = o.heard?.[id]; if (Number.isInteger(p) && p > 0 && p <= 6) f.part[id] = p; if (Number.isInteger(h) && h >= 0) f.heard[id] = h; } return f;
+  for (const id in { ...SAYS, ...GSAYS }) { if (typeof o.last?.[id] === 'string' && Object.hasOwn(TOPICS, o.last[id])) f.last[id] = o.last[id]; const p = o.part?.[id], h = o.heard?.[id]; if (Number.isInteger(p) && p > 0 && p <= 6) f.part[id] = p; if (Number.isInteger(h) && h >= 0) f.heard[id] = h; } return f;
 }

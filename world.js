@@ -22,7 +22,7 @@ function route(from, to) { // a short, direct walk around whatever is in the way
 // Where each person likes to be: spots they visit, and whether they go indoors at their own door.
 const ROUTINE = {
   odell: { spots: [[250, 470], [365, 300], [430, 560]], inside: 0 }, wren: { spots: [[250, 850], [420, 760], [420, 960]], inside: 1 }, roz: { spots: [[250, 1340], [430, 1220]], inside: 1 },
-  teo: { spots: [[640, 1340], [470, 1420]], inside: 1 }, june: { spots: [[660, 440], [740, 430], [850, 400], [470, 420]], inside: 0 }, marisol: { spots: [[260, 1810], [420, 1740]], inside: 1 }, kofi: { spots: [[480, 1500], [430, 1640], [600, 1760]], inside: 1 }, bea: { spots: [[430, 1360], [470, 1560], [460, 980]], inside: 1 }, ellis: { spots: [[840, 1770], [640, 1760], [700, 1580]], inside: 0 }, helper: { spots: [[650, 860], [600, 850]], inside: 0 }
+  teo: { spots: [[640, 1340], [470, 1420]], inside: 1 }, june: { spots: [[660, 440], [740, 430], [850, 400], [470, 420]], inside: 0 }, marisol: { spots: [[260, 1810], [420, 1740]], inside: 1 }, kofi: { spots: [[480, 1500], [430, 1640], [600, 1760]], inside: 1 }, bea: { spots: [[430, 1360], [470, 1560], [460, 980]], inside: 1 }, ellis: { spots: [[840, 1770], [640, 1760], [700, 1580]], inside: 0 }, helper: { spots: [[650, 860], [600, 850]], inside: 0 }, family: { spots: [[520, 860], [450, 900], [440, 760]], inside: 0 }, second: { spots: [[460, 600], [650, 450], [440, 1000]], inside: 0 }
 };
 const EVENING = { teo: [470, 480], roz: [560, 462], wren: [420, 470] };
 const raster = (s, w, h, k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c); }; i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace(/viewBox="0 0 (\S+) (\S+)"/, `$& width="${w * k}" height="${h * k}"`)); });
@@ -45,7 +45,7 @@ class Town extends Phaser.Scene {
     const D = { mat: [682, 800, 2], lantern: [640, 770, 815], planter: [736, 772, 816], birdbath: [560, 850, 902], owl: [640, 900, 952], lights: [650, 606, 799], flag: [530, 780, 838], bell: [776, 676, 799] };
     this.decor = Object.fromEntries(Object.entries(D).map(([k, v]) => [k, put('decor-' + k, v[0], v[1], k === 'lights' ? 120 : 56, k === 'lights' ? 90 : 56, v[2])]));
     this.labels = Object.entries({ farm: [190, 452], mill: [190, 548], bakery: [190, 1000], market: [710, 1000], home: [710, 520], park: [665, 74], cafe: [190, 1472] }).map(([k, p]) => this.add.text(p[0], p[1], PLACES[k].name, this.type(21)).setOrigin(.5).setDepth(3000).setPadding(10, 5, 10, 5).setResolution(DPR * 1.3));
-    for (const id of [...Object.keys(PEOPLE), 'helper']) this.join(id);
+    for (const id of [...Object.keys(PEOPLE), ...myGuides()]) this.join(id);
     this.me = this.body('me', ...st.pos); this.me.speed = 155;
     this.dot = this.add.ellipse(0, 0, 34, 18, 0xffffff, .75).setDepth(0).setVisible(false);
     this.you = this.add.text(0, 0, st.name || 'You', this.type(19)).setOrigin(.5).setDepth(3001).setPadding(8, 4, 8, 4).setResolution(DPR * 1.3); this.fitView(); this.look(this.me.x, this.me.y); this.pinUp(); this.night(); this.dress(); this.style(); this.lit(partNow(), true);
@@ -64,7 +64,7 @@ class Town extends Phaser.Scene {
   type(size) { const cs = getComputedStyle(document.documentElement); return { fontFamily: cs.getPropertyValue('--font').trim() + ', sans-serif', fontStyle: '600', fontSize: size * ({ normal: 1, large: 1.12, xl: 1.24, xxl: 1.36 }[st.set.text]) + 'px', color: cs.getPropertyValue('--ink').trim(), backgroundColor: cs.getPropertyValue('--deep').trim() }; }
   style() { [...this.labels, ...Object.values(this.people).map(p => p.tag)].forEach((l, i) => l.setStyle(this.type(i < this.labels.length ? 21 : 17))); this.you.setStyle(this.type(19)).setText(st.name || 'You'); this.zoomed(); this.sails.setAngle(0); }
   body(key, x, y) { const b = { key, x, y, path: [], speed: 105, step: 0, face: 'front', pose: 0, wait: 0 }; b.pic = this.add.image(x, y, key + '-front0').setOrigin(.5, .945).setDisplaySize(72, 117); return b; }
-  join(id) { const r = ROUTINE[id], b = this.body(id, ...r.spots[0]); b.id = id; b.i = 0; b.wait = 8000 + Math.random() * 16000; b.inn = !!r.inside; b.tag = this.add.text(0, 0, id === 'helper' ? st.helper.name : PEOPLE[id].name, this.type(17)).setOrigin(.5).setDepth(2999).setPadding(7, 3, 7, 3).setResolution(DPR * 1.3); if (b.inn) { [b.x, b.y] = PLACES[id2place(id)].spot; b.y -= 14; } this.people[id] = b; }
+  join(id) { const r = ROUTINE[id], b = this.body(id, ...r.spots[0]); b.id = id; b.i = 0; b.wait = 8000 + Math.random() * 16000; b.inn = !!r.inside; b.tag = this.add.text(0, 0, person4(id).name, this.type(17)).setOrigin(.5).setDepth(2999).setPadding(7, 3, 7, 3).setResolution(DPR * 1.3); if (b.inn) { [b.x, b.y] = PLACES[id2place(id)].spot; b.y -= 14; } this.people[id] = b; }
   // Four steps: the whole street, far, normal and close. Pinching can stop anywhere between.
   steps() { const w = innerWidth, h = innerHeight, whole = Math.min(w / W, (h - 170) / H), normal = Math.max(whole, w / W, Math.min(w / 400, h / 660)); return [whole, Math.max(whole * 1.25, normal * .66), normal, normal * 1.4]; }
   fitView() { const c = this.cameras.main; c.setSize(innerWidth * DPR, innerHeight * DPR); this.zoomTo(this.steps()[st.set.zoom], true); }
@@ -83,7 +83,7 @@ class Town extends Phaser.Scene {
   }
   walk(b, to, then) { b.path = route([b.x, b.y], to); b.then = then || null; if (!b.path.length && then) { b.then = null; then(); } }
   go(x, y, then) { const t = nearest(x, y); stand(); this.roam = false; this.walk(this.me, t, then); let L = 0, p = [this.me.x, this.me.y]; for (const q of this.me.path) { L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } this.me.speed = Math.min(480, Math.max(155, L / 3)); this.dot.setPosition(...t).setVisible(true); }
-  jump(x, y) { stand(); this.roam = false; this.me.speed = 155; Object.assign(this.me, { x, y, path: [], then: null }); st.pos = [x, y]; const h = this.people.helper; if (st.company) { [h.x, h.y] = nearest(x + 50, y + 16); h.path = []; } this.dot.setVisible(false); this.place(this.me, 0); this.look(x, y - 30); }
+  jump(x, y) { stand(); this.roam = false; this.me.speed = 155; Object.assign(this.me, { x, y, path: [], then: null }); st.pos = [x, y]; const h = this.people[st.pal]; if (st.company && h) { h.inn = false; [h.x, h.y] = nearest(x + 50, y + 16); h.path = []; } this.dot.setVisible(false); this.place(this.me, 0); this.look(x, y - 30); }
   meet(id) { const b = this.people[id]; b.path = []; b.wait = 30000; const side = this.me.x < b.x ? -52 : 52; this.go(b.x + side, b.y + 6, () => { b.face = 'front'; talk(id); }); }
   place(b, dt) {
     let vx = 0, vy = 0; if (b.path.length) { const t = b.path[0], dx = t[0] - b.x, dy = t[1] - b.y, d = Math.hypot(dx, dy), m = b.speed * dt / 1000; if (d <= m || d < 1) { [b.x, b.y] = t; b.path.shift(); if (!b.path.length) { const f = b.then; b.then = null; f?.(); } } else { vx = dx / d; vy = dy / d; b.x += vx * m; b.y += vy * m; } }
@@ -97,8 +97,8 @@ class Town extends Phaser.Scene {
     this.place(me, dt); if (!me.path.length) this.dot.setVisible(false); st.pos = [Math.round(me.x), Math.round(me.y)];
     if (me.swing && !still()) { me.lift = Math.sin(t / 700) * -6 - 6; me.pic.setAngle(Math.sin(t / 700) * (calm() ? 3 : 7)); } else me.pic.setAngle(0);
     for (const id in this.people) {
-      const b = this.people[id], r = ROUTINE[id], quiet = st.set.people === 'few' || shown === 'night'; if (st.set.people === 'none' && id !== 'helper') { b.inn = true; b.path = []; b.then = null; }
-      if (id === 'helper' && st.company) { if (Math.hypot(b.x - me.x, b.y - me.y) > 95 && (!b.path.length || Math.hypot(b.path.at(-1)[0] - me.x, b.path.at(-1)[1] - me.y) > 110)) { b.speed = Math.max(165, me.speed + 15); this.walk(b, [me.x + (b.x < me.x ? -56 : 56), me.y + 12]); } }
+      const b = this.people[id], r = ROUTINE[id], quiet = st.set.people === 'few' || shown === 'night'; if (GUIDES.includes(id)) { const on = around(id) && (st.set.people !== 'none' || (st.company && st.pal === id)); if (on && b.inn) { b.inn = false; [b.x, b.y] = st.company && st.pal === id ? nearest(me.x + 50, me.y + 16) : nearest(...r.spots[b.i]); } else if (!on) { b.inn = true; b.path = []; b.then = null; b.pic.setVisible(false); b.tag.setVisible(false); continue; } } else if (st.set.people === 'none' && id !== 'helper') { b.inn = true; b.path = []; b.then = null; }
+      if (id === st.pal && st.company) { if (Math.hypot(b.x - me.x, b.y - me.y) > 95 && (!b.path.length || Math.hypot(b.path.at(-1)[0] - me.x, b.path.at(-1)[1] - me.y) > 110)) { b.speed = Math.max(165, me.speed + 15); this.walk(b, [me.x + (b.x < me.x ? -56 : 56), me.y + 12]); } }
       else if (!b.path.length && (b.wait -= dt) < 0) {
         b.speed = 90; b.wait = 26000 + Math.random() * 26000;
         if (quiet) { if (r.inside && !b.inn) this.walk(b, PLACES[id2place(id)].spot, () => { b.inn = true; }); }
@@ -124,7 +124,7 @@ class Town extends Phaser.Scene {
   }
   near() { // what's within reach, for people walking with the joystick or keys
     const m = this.me; if (m.sit || m.path.length || this.whole || placing) return null; const d = p => Math.hypot(p[0] - m.x, p[1] - m.y); let best = null, bd = 74; for (const p of st.pins) if (!p.done && d([p.x, p.y]) < 34) return { say: 'Read your pin', full: 'Read your pin: ' + p.text, run: () => pinCard(p) };
-    for (const id in this.people) { const b = this.people[id]; if (id === 'helper' && st.company) continue; if (!b.inn && d([b.x, b.y]) < bd) { bd = d([b.x, b.y]); best = { say: `Talk to ${b.tag.text}`, run: () => talk(id) }; } }
+    for (const id in this.people) { const b = this.people[id]; if (id === st.pal && st.company) continue; if (!b.inn && d([b.x, b.y]) < bd) { bd = d([b.x, b.y]); best = { say: `Talk to ${b.tag.text}`, run: () => talk(id) }; } }
     for (const [s, p, run, full] of [['Open the farm plots', PLACES.farm.spot, () => visit('farm')], ['Go inside', PLACES.mill.spot, () => visit('mill'), 'Go into the small mill'], ['Go inside', PLACES.bakery.spot, () => visit('bakery'), 'Go into the bakery'], ['Go inside', PLACES.market.spot, () => visit('market'), 'Go into the small market'], ['Your front step', PLACES.home.spot, home], ['Your garden', [730, 900], () => ACTIONS.garden()], ['Go inside', PLACES.cafe.spot, () => visit('cafe'), 'Go into the corner café'], ['Sit at the table', [730, 1744], () => sit('picnic')], ['Sit on the bench', [750, 384], () => sit('bench')], ['Use the swing', [630, 436], () => sit('swing')]]) if (d(p) < bd) { bd = d(p); best = { say: s, full, run }; } return best;
   }
 }
@@ -141,7 +141,7 @@ async function pictures() {
   await add('glow', svg(100, 100, '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".35" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/>'), 100, 100, 2); for (const k in PINC) await add('pin-' + k, pinArt(k), 44, 58, 3); await add('tree0', tree(P, 0), 110, 140); await add('tree1', tree(P, 1), 110, 140);
   for (const s of ['empty', 'dug', 'seeded', 'growing', 'ripe']) await add('plot-' + s, plot(s), 90, 110); await add('plot-blight', blighted(), 90, 110); for (const s of ['empty', 'seeded', 'growing']) await add(`bed-${s}-`, bed(s), 100, 100, 1.5); for (const k in CROPS) await add('bed-ripe-' + k, bed('ripe', k), 100, 100, 1.5);
   for (const k in DECOR) await add('decor-' + k, decor(k, st.flag), 100, 100, 1.5); await streetPics(add);
-  await figure(set, 'me', st.look); await figure(set, 'helper', st.helper.look); await Promise.all(Object.keys(PEOPLE).map(id => figure(set, id, PEOPLE[id].look))); return set;
+  await figure(set, 'me', st.look); await Promise.all(myGuides().map(g => figure(set, g, guideOf(g).look))); await Promise.all(Object.keys(PEOPLE).map(id => figure(set, id, PEOPLE[id].look))); return set;
 }
 const load = set => { for (const k in set) { if (game.textures.exists(k)) game.textures.remove(k); game.textures.addCanvas(k, set[k]); } };
 async function startTown() {
@@ -156,9 +156,9 @@ async function startTown() {
   c.addEventListener('wheel', e => { e.preventDefault(); town?.zoomTo(town.z * Math.exp(-e.deltaY * .0015), true); keepZoom(); }, { passive: false });
 }
 let painting = Promise.resolve(); // redraw after a change of colors, clothes or front step
-const repaint = only => painting = painting.then(async () => { if (!town) return; const set = {}; if (only === 'me') await figure(set, 'me', st.look); else if (only === 'helper') await figure(set, 'helper', st.helper.look); else if (only === 'street') await streetPics(async (k, s, w, h) => { set[k] = await raster(s, w, h, 2); }); else if (only === 'flag') set['decor-flag'] = await raster(decor('flag', st.flag), 100, 100, 1.5); else Object.assign(set, await pictures());
+const repaint = only => painting = painting.then(async () => { if (!town) return; const set = {}; if (only === 'me') await figure(set, 'me', st.look); else if (guideOf(only)) await figure(set, only, guideOf(only).look); else if (only === 'street') await streetPics(async (k, s, w, h) => { set[k] = await raster(s, w, h, 2); }); else if (only === 'flag') set['decor-flag'] = await raster(decor('flag', st.flag), 100, 100, 1.5); else Object.assign(set, await pictures());
   if (only === 'street') { town.trims.forEach(i => i.destroy()); town.trims = []; load(set); trimStreet(town); }
-  else if (only) { const wasP = town.me, b = only === 'helper' ? town.people.helper : wasP; if (only !== 'flag') { b.pic.setVisible(false); load(set); b.tex = null; b.pic.setTexture(b.key + '-front0').setVisible(true); if (b.tag) b.tag.setText(st.helper.name); } else { const f = town.decor.flag; load(set); f.setTexture('decor-flag'); } }
+  else if (only) { const wasP = town.me, b = only === 'me' ? wasP : town.people[only]; if (only !== 'flag') { if (!b) return; b.pic.setVisible(false); load(set); b.tex = null; b.pic.setTexture(b.key + '-front0').setVisible(true); if (b.tag) b.tag.setText(nameOf(only)); } else { const f = town.decor.flag; load(set); f.setTexture('decor-flag'); } }
   else { game.scene.stop('town'); load(set); game.scene.start('town'); } }).catch(e => console.error(e));
 const rest = on => { if (!game?.loop) return; if (on) game.loop.sleep(); else if (!document.hidden) game.loop.wake(); };
 

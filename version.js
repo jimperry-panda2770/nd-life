@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.8.0',
+  version: '0.8.1',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.8.1', date: 'December 27, 2026', main: 'Your guides: add someone from your family and one more person to help you, if you’d like.', items: [
+      'Add a family guide, such as a mom, grandpa, aunt or foster parent, or use your own word. Skip it if you’d rather.',
+      'Add a second guide too, such as a friend, coach or support worker.',
+      'Choose each guide’s name, look, way of talking, and when they’re around. Your first helper is always here.',
+      'Each guide is best at something: first times, feelings, quiet company or getting started.',
+      'When you tap the hand for help, you can choose who to ask.'
+    ] },
     { version: '0.8.0', date: 'December 26, 2026', main: 'Friends: get to know people, do things together, and get invitations that wait for you.', items: [
       'Get to know nine people, at your own speed. Sitting quietly counts as much as talking, and friendship never goes back.',
       'Seven things to do together, such as sitting by the pond, painting with Ellis or doing a puzzle. None of them can go wrong.',

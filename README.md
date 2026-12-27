@@ -31,6 +31,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `street.js`: street colors, the line at the market, and food for home
 - `snags.js`: Reality check, the optional setbacks
 - `friends.js`: friendship, invitations, things to do together and introductions
+- `guides.js`: the family guide and second guide, their hours, and what they say
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser

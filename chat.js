@@ -1,12 +1,12 @@
 // Conversations: choosing what to talk about, what they say back, and what they remember. The words are in chats.js.
 let conv = null; const lineAt = {}, askedToday = {};
 const smart = t => t.replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’'), said4 = (id, t) => id === 'kofi' ? `(tap, tap) “${t}”` : t;
-const linesOf = {}; for (const [id, all] of Object.entries(SAYS)) { linesOf[id] = {}; for (const l of all.split('\n')) { const [k, ...L] = l.split('|'); linesOf[id][k] = L.map(smart); } }
+const linesOf = {}; for (const [id, all] of Object.entries({ ...SAYS, ...GSAYS })) { linesOf[id] = {}; for (const l of all.split('\n')) { const [k, ...L] = l.split('|'); linesOf[id][k] = L.map(smart); } }
 const topicName = k => TOPICS[k][0], anyOf = L => L[Math.floor(Math.random() * L.length)];
 const words4 = (id, t) => esc(said4(id, smart(t).replace('{who}', person4(id).name)));
 
 /* ---------- One screen of a conversation ---------- */
-const ASKING = { say: k => `You ask: “${topicName(k)}?”`, point: k => `You point to the picture for “${topicName(k)}”.`, card: k => `Your card says: “${topicName(k)}?”`, help: k => `${st.helper.name} asks for you: “${topicName(k)}?”` };
+const ASKING = { say: k => `You ask: “${topicName(k)}?”`, point: k => `You point to the picture for “${topicName(k)}”.`, card: k => `Your card says: “${topicName(k)}?”`, help: k => `${buddy().name} asks for you: “${topicName(k)}?”` };
 function chatScreen(id, you, line, more, close4 = 'Bye for now') {
   const p = person4(id); open(esc(p.name), `<div class="pic who">${person(p.look, { happy: 1 })}</div>${you ? `<p class="you">${esc(you)}</p>` : ''}${bubble(words4(id, line))}${more}`, close4); at('chat');
 }
@@ -27,7 +27,7 @@ function about(id, k, you) { log('met', person4(id).name); conv = { id, k, step:
 function tell(you) {
   const { id, k, step } = conv, key = id + k, L = linesOf[id][k], i = lineAt[key] = ((lineAt[key] ?? -1) + 1) % L.length, line = L[i];
   if (step === 1 && st.chat.ask && askedToday[key] !== st.day && !st.chat.avoid.includes(k)) { askedToday[key] = st.day; const [q, ...R] = ASKS[k]; return chatScreen(id, '', `${line} ${q}`, `<div class="replies" role="group" aria-label="What you could say">${R.map((r, n) => `<button class="btn" type="button" data-do="reply" data-n="${n}">${esc(smart(r[0].replace(/^[+-]/, '')))}</button>`).join('')}<button class="btn" type="button" data-do="nosay">I’d rather not say</button><button class="btn" type="button" data-do="justsit">Can we just sit?</button></div>`); }
-  const last = step >= 2, whoElse = last ? Object.keys(LOVES).filter(x => x !== id && x !== 'helper' && LOVES[x].includes(k)) : [], w = whoElse.length ? anyOf(whoElse) : null;
+  const last = step >= 2, whoElse = last ? Object.keys(LOVES).filter(x => x !== id && PEOPLE[x] && LOVES[x].includes(k)) : [], w = whoElse.length ? anyOf(whoElse) : null;
   chatScreen(id, you, w ? `${line} ${anyOf(SEND).replace('{who}', PEOPLE[w].name)}` : line, `${w ? `<button class="btn" type="button" data-do="chat" data-who="${w}">Go and find ${PEOPLE[w].name}</button>` : ''}<div class="two">${last ? '' : '<button class="btn main" type="button" data-do="moreof">Tell me more</button>'}${other(id)}${last ? `<button class="btn" type="button" data-do="justsit">Can we just sit?</button>` : ''}</div>`);
 }
 ACTIONS.moreof = () => { conv.step++; tell('You ask to hear more.'); };
@@ -70,7 +70,7 @@ function understand(id, raw) {
   const small = r => chatScreen(id, you, r[1], `<div class="two"><button class="btn main" type="button" data-do="topics" data-who="${id}">Talk about something</button><button class="btn" type="button" data-do="justsit">Can we just sit?</button></div>`);
   for (const r of SMALL.slice(0, 2)) if (r[0].test(t)) return small(r);
   if (/\b(how('s| is| are) (you|it|things|life)|how (do|have) you|what'?s up|how was your)\b/.test(t) && !/\b(feel about|like)\b/.test(t)) return about(id, 'day', you);
-  const f = findFeeling(t), k = findTopic(t); if (f && !(k && k !== 'good' && f === 'happy')) return chatScreen(id, you, anyOf(FEELING[f].slice(1)), `<div class="two"><button class="btn main" type="button" data-do="${f === 'happy' ? 'jnew' : 'justsit'}">${f === 'happy' ? 'Write it in My Journal' : 'Can we just sit?'}</button><button class="btn" type="button" data-do="calmer">Make it calmer</button></div>${id === 'helper' ? '' : row('hand', `Ask ${esc(st.helper.name)} for help`, 'today')}${other(id)}`);
+  const f = findFeeling(t), k = findTopic(t); if (f && !(k && k !== 'good' && f === 'happy')) return chatScreen(id, you, anyOf(FEELING[f].slice(1)), `<div class="two"><button class="btn main" type="button" data-do="${f === 'happy' ? 'jnew' : 'justsit'}">${f === 'happy' ? 'Write it in My Journal' : 'Can we just sit?'}</button><button class="btn" type="button" data-do="calmer">Make it calmer</button></div>${guideOf(id) ? '' : row('hand', `Ask ${esc(buddy().name)} for help`, 'today')}${other(id)}`);
   const isSmall = SMALL.slice(2).find(r => r[0].test(t)); if (isSmall && (!k || t.split(' ').length <= 3)) return small(isSmall); if (k) return about(id, k, you);
   const L = Object.keys(TOPICS).filter(x => !st.chat.avoid.includes(x)), pick4 = [...new Set([anyOf(LOVES[id].filter(x => L.includes(x)).concat('day')), ...L.sort(() => Math.random() - .5)])].slice(0, 4);
   chatScreen(id, you, MANNERS[id][2], `<div class="topics">${pick4.map(x => topicTile(id, x)).join('')}</div>${other(id)}`);
@@ -84,15 +84,15 @@ function stepOut() {
 
 /* ---------- Telling your helper how today feels ---------- */
 let backTo = null;
-ACTIONS['h-today'] = () => { const job = doing; askClose(); today(job); }; ACTIONS.today = () => today(null);
+ACTIONS['h-today'] = () => { const job = doing; askClose(); today(job); }; ACTIONS.today = b => { askWho = b?.dataset?.who || buddy().id; today(null); };
 const comeBack = () => { const job = backTo; onClose = () => { if (job) setTimeout(() => work(job)); }; };
-function today(job) { backTo = job; open('How is today?', `<p>Tell ${esc(st.helper.name)} as much or as little as you like. It isn’t saved anywhere.</p><div class="feels">${Object.entries(TODAY).map(([k, T]) => `<button class="btn" type="button" data-do="feel" data-k="${k}">${T[0]}</button>`).join('')}</div>`, job ? 'Back to what I was doing' : 'Never mind'); at('today'); comeBack(); }
+function today(job) { backTo = job; open('How is today?', `<p>Tell ${esc(aide().name)} as much or as little as you like. It isn’t saved anywhere.</p><div class="feels">${Object.entries(TODAY).map(([k, T]) => `<button class="btn" type="button" data-do="feel" data-k="${k}">${T[0]}</button>`).join('')}</div>`, job ? 'Back to what I was doing' : 'Never mind'); at('today'); comeBack(); }
 ACTIONS.feel = b => {
-  const k = b.dataset.k, T = TODAY[k], line = T[1 + Object.keys(STYLES).indexOf(st.helper.style)], B = (t, act, main) => `<button class="btn ${main ? 'main' : ''}" type="button" data-do="${act}">${t}</button>`, sit = '<button class="btn" type="button" data-do="justsit" data-who="helper">Sit with me</button>';
+  const k = b.dataset.k, T = TODAY[k], line = T[1 + Object.keys(STYLES).indexOf(aide().style)], B = (t, act, main) => `<button class="btn ${main ? 'main' : ''}" type="button" data-do="${act}">${t}</button>`, sit = '<button class="btn" type="button" data-do="justsit" data-who="' + aide().id + '">Sit with me</button>';
   const more = { over: B('Make it calmer', 'calmer', 1) + B('Go somewhere quiet', 'break') + sit, alone: B('Come with me', 'withme', 1) + sit, company: B('Come with me', 'withme', 1) + sit, explain: B('Show me around', 'tour', 1) + B('How the game works', 'how'), talk: `<div class="folk">${Object.keys(PEOPLE).map(x => `<button type="button" data-do="startfor" data-who="${x}"><span aria-hidden="true">${person(PEOPLE[x].look)}</span>${PEOPLE[x].name}</button>`).join('')}</div>`, energy: B('Let others do the jobs', 'jobs', 1) + B('Go home and rest', 'inside') + sit, good: B('Write it in My Journal', 'jnew', 1) + B('Go for a walk together', 'withme'), unsure: sit + B('Make it calmer', 'calmer') }[k];
-  open(esc(st.helper.name), `<div class="pic who">${person(st.helper.look, { happy: 1 })}</div><p class="you">You: “${T[0]}”</p>${bubble(esc(line))}<div class="feels">${more}</div>`, backTo ? 'Back to what I was doing' : 'Thank you'); at('chat'); comeBack();
+  open(esc(aide().name), `<div class="pic who">${person(aide().look, { happy: 1 })}</div><p class="you">You: “${T[0]}”</p>${bubble(esc(line))}<div class="feels">${more}</div>`, backTo ? 'Back to what I was doing' : 'Thank you'); at('chat'); comeBack();
 };
-ACTIONS.withme = () => { const n = st.helper.name; st.company = true; save(); close(); toast(`${n} is walking with you.`); };
+ACTIONS.withme = () => { const a = aide(), n = a.name; st.company = true; st.pal = a.id; save(); close(); toast(`${n} is walking with you.`); };
 ACTIONS.startfor = b => { const id = b.dataset.who; st.chat.way = 'help'; save(); topics(id); };
 
 /* ---------- What people remember. The player can see it, change it, or erase it ---------- */
