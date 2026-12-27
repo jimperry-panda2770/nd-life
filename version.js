@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.7.3',
+  version: '0.7.4',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.7.4', date: 'December 26, 2026', main: 'Reality check, if you want it: now and then something goes wrong with your work, and you choose what to do.', items: [
+      'Reality check is off unless you turn it on, in Settings under Work and pace. Choose a little, or more realistic.',
+      'Wheat can get blight, flour can get weed seeds in it, and bread can burn. Each time, you have three ways to handle it.',
+      'The market can have a slow day, or someone can ask for a big order that pays more.',
+      'Checking first, or asking for help, makes trouble less likely.',
+      'Nothing goes wrong while you’re away, the first time you do a job, or twice in a row. Turning it off puts everything right.'
+    ] },
     { version: '0.7.3', date: 'December 26, 2026', main: 'Four tester requests: a more colorful street, bags, bigger café orders with more food, and a line at the market.', items: [
       'The street has pride flags on the trees and flowers by the path. Choose plain, some color or lots of color, and which flags, from your front step under Street colors.',
       'Bags to wear: a tote, shoulder bag, backpack or belt bag. Also a flag pin, lanyard, watch and hair clips. All are free in Your look.',

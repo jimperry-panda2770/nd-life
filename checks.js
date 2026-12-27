@@ -1,6 +1,18 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.7.4': [
+    ['off', 'Before changing anything, make and sell some bread.', 'Nothing goes wrong, just like before.'],
+    ['on', 'In <b>Settings</b>, under <b>Work and pace</b>, set <b>Reality check</b> to <b>More realistic</b>. Then work for a while.', 'Now and then something goes wrong, but not every time.'],
+    ['farm', 'If a plot has blight, tap it and choose what to do.', 'The amounts are right, and the plot looks right afterward.'],
+    ['flour', 'If flour gets weed seeds in it, try <b>Sift it</b>.', 'You save the amount it said.'],
+    ['bread', 'If bread burns, pick any choice.', 'It does what it said.'],
+    ['market', 'If there’s a slow day or a big order at the market, choose what to do.', 'The coins you get match what it said.'],
+    ['later', 'When something goes wrong, tap <b>Decide later</b>. Then go back to that place.', 'It waits for you there.'],
+    ['check', 'Before you finish baking, tap <b>Check the oven</b>.', 'It says it’s checked, and bread burns less often.'],
+    ['putright', 'With something waiting to be sorted out, turn <b>Reality check</b> off.', 'It’s put right, and you have all your goods.'],
+    ['feel', 'Think about how it felt when something went wrong.', 'It felt interesting, not upsetting. If not, tell us with Issue.']
+  ],
   '0.7.3': [
     ['color', 'Look around the street, then open <b>Street colors</b> from your front step. Try <b>Plain</b>, <b>Some color</b> and <b>Lots of color</b>.', 'The street changes each time, and plain has no flags or flower beds.'],
     ['flags', 'In <b>Street colors</b>, pick one flag, then <b>All the flags</b>.', 'The trees and flowers match what you picked.'],
