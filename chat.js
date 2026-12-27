@@ -23,7 +23,7 @@ function topics(id) {
 ACTIONS.topics = b => topics(b.dataset.who); ACTIONS.talkset = () => settings(5);
 ACTIONS.topic = b => about(b.dataset.who, b.dataset.k);
 ACTIONS.surprise = b => { const id = b.dataset.who, L = Object.keys(TOPICS).filter(k => !st.chat.avoid.includes(k) && k !== conv?.k), mine = L.filter(k => LOVES[id].includes(k) || st.chat.likes.includes(k)); about(id, anyOf(Math.random() < .4 && mine.length ? mine : L), `You say: “Surprise me.”`); };
-function about(id, k, you) { log('met', person4(id).name); conv = { id, k, step: 0 }; st.chat.last[id] = k; if (!st.seen.chatted) { st.seen.chatted = true; cheer('Started a conversation'); } save(); tell(you || ASKING[st.chat.way](k)); }
+function about(id, k, you) { log('met', person4(id).name); conv = { id, k, step: 0 }; st.chat.last[id] = k; warm(id, 'talk'); if (!st.seen.chatted) { st.seen.chatted = true; cheer('Started a conversation'); } save(); tell(you || ASKING[st.chat.way](k)); }
 function tell(you) {
   const { id, k, step } = conv, key = id + k, L = linesOf[id][k], i = lineAt[key] = ((lineAt[key] ?? -1) + 1) % L.length, line = L[i];
   if (step === 1 && st.chat.ask && askedToday[key] !== st.day && !st.chat.avoid.includes(k)) { askedToday[key] = st.day; const [q, ...R] = ASKS[k]; return chatScreen(id, '', `${line} ${q}`, `<div class="replies" role="group" aria-label="What you could say">${R.map((r, n) => `<button class="btn" type="button" data-do="reply" data-n="${n}">${esc(smart(r[0].replace(/^[+-]/, '')))}</button>`).join('')}<button class="btn" type="button" data-do="nosay">I’d rather not say</button><button class="btn" type="button" data-do="justsit">Can we just sit?</button></div>`); }
@@ -37,13 +37,13 @@ ACTIONS.reply = b => {
   sfx('tap'); chatScreen(id, `You: “${smart(t.replace(/^[+-]/, ''))}”`, back + (like && LOVES[id].includes(k) ? ' ' + anyOf(SHARED) : ''), `<div class="two">${t[0] === '-' ? '' : '<button class="btn main" type="button" data-do="moreof">Tell me more</button>'}${other(id)}</div>`);
 };
 ACTIONS.nosay = () => { const { id } = conv; chatScreen(id, 'You: “I’d rather not say.”', MANNERS[id][0], `<div class="two"><button class="btn main" type="button" data-do="moreof">Tell me more</button>${other(id)}</div>`); };
-ACTIONS.justsit = b => { log('rests'); const id = b.dataset.who || conv.id; if (!st.seen.rest) { st.seen.rest = true; cheer('Took a break when I wanted one'); save(); } open('Sitting together', `${skyPicture(partNow())}<div class="pic pair">${person(person4(id).look, { happy: 1 })}${person(st.look, { happy: 1 })}</div>${bubble(words4(id, MANNERS[id][1]))}<p class="soft">Neither of you needs to say anything.</p>`, 'I’m ready to go'); at('chat'); };
+ACTIONS.justsit = b => { log('rests'); const id = b.dataset.who || conv.id; warm(id, 'sit'); if (!st.seen.rest) { st.seen.rest = true; cheer('Took a break when I wanted one'); save(); } open('Sitting together', `${skyPicture(partNow())}<div class="pic pair">${person(person4(id).look, { happy: 1 })}${person(st.look, { happy: 1 })}</div>${bubble(words4(id, MANNERS[id][1]))}<p class="soft">Neither of you needs to say anything.</p>`, 'I’m ready to go'); at('chat'); };
 
 /* ---------- Their own news: one small story each, a part a day ---------- */
 const storyOf = id => { const [t, ...L] = STORY[id].split('|'); return [smart(t), L.map(smart)]; };
 const newsFrom = id => (st.chat.part[id] || 0) < storyOf(id)[1].length && st.chat.heard[id] !== st.day;
 ACTIONS.whatsnew = b => {
-  const id = b.dataset.who, c = st.chat, [, L] = storyOf(id), fresh4 = newsFrom(id); let line; conv = { id, k: 'day', step: 0 };
+  const id = b.dataset.who, c = st.chat, [, L] = storyOf(id), fresh4 = newsFrom(id); warm(id, 'talk'); let line; conv = { id, k: 'day', step: 0 };
   if (fresh4) { line = L[c.part[id] || 0]; c.part[id] = (c.part[id] || 0) + 1; c.heard[id] = st.day; save(); } else line = (c.part[id] || 0) >= L.length ? STORYEND : anyOf(NONEWS);
   chatScreen(id, 'You ask what’s new.', line, `${c.part[id] > 1 ? `<button class="btn" type="button" data-do="sofar" data-who="${id}">The story so far</button>` : ''}<div class="two"><button class="btn main" type="button" data-do="topics" data-who="${id}">Talk about something</button><button class="btn" type="button" data-do="justsit">Can we just sit?</button></div>`);
 };

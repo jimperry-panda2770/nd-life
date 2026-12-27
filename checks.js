@@ -1,6 +1,20 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.8.0': [
+    ['friends', 'Open <b>Friends</b> from the menu, and tap a person.', 'You see what they like, and how well you know each other.'],
+    ['together', 'Tap <b>Do something together</b> and pick something.', 'You both do it, and it’s clear what to tap next.'],
+    ['all', 'Try a few more: the pond, a walk, the café, baking with Roz, painting with Ellis, a song from Kofi, a puzzle with Bea.', 'The pictures and words make sense, and nothing feels like a test.'],
+    ['hush', 'While doing something, tap <b>Less talking</b>.', 'The words get fewer, and it’s still nice.'],
+    ['leave', 'Leave partway through.', 'Nobody minds.'],
+    ['invite', 'Play for a few game days. When there’s a dot on the menu button, open <b>Friends</b>.', 'An invitation is waiting. It says who, how it feels and how long.'],
+    ['no', 'Tap <b>Not today</b> on one, and <b>Ask me less often</b> on another.', 'Everyone stays friendly.'],
+    ['meet', 'If someone offers to introduce you to a new person, say yes.', 'They stay with you, and you don’t have to talk.'],
+    ['bread', 'With some bread in your bag, open a person from Friends and tap <b>Share a loaf of your bread</b>.', 'They thank you, and you have one loaf less.'],
+    ['neighbors', 'Turn on <b>Stay just neighbors</b> for someone.', 'They stop inviting you, and still talk with you.'],
+    ['painting', 'Paint with Ellis and tap <b>Take it home</b>. Then decorate a room and look under Picture.', 'Your own painting is there to hang.'],
+    ['hide', 'In <b>Settings</b>, under <b>Talking with people</b>, turn <b>Show how well I know people</b> off.', 'The words about friendship are gone everywhere.']
+  ],
   '0.7.4': [
     ['off', 'Before changing anything, make and sell some bread.', 'Nothing goes wrong, just like before.'],
     ['on', 'In <b>Settings</b>, under <b>Work and pace</b>, set <b>Reality check</b> to <b>More realistic</b>. Then work for a while.', 'Now and then something goes wrong, but not every time.'],

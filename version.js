@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.7.4',
+  version: '0.8.0',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.8.0', date: 'December 26, 2026', main: 'Friends: get to know people, do things together, and get invitations that wait for you.', items: [
+      'Get to know nine people, at your own speed. Sitting quietly counts as much as talking, and friendship never goes back.',
+      'Seven things to do together, such as sitting by the pond, painting with Ellis or doing a puzzle. None of them can go wrong.',
+      'Invitations wait in Friends, in the menu, until you’re ready. Say yes, not today, or ask me less often.',
+      'Someone you know may offer to introduce you to someone new, and stay while you meet.',
+      'You can stay just neighbors with anyone, hide how well you know people, or turn invitations off. Your chats so far already count.'
+    ] },
     { version: '0.7.4', date: 'December 26, 2026', main: 'Reality check, if you want it: now and then something goes wrong with your work, and you choose what to do.', items: [
       'Reality check is off unless you turn it on, in Settings under Work and pace. Choose a little, or more realistic.',
       'Wheat can get blight, flour can get weed seeds in it, and bread can burn. Each time, you have three ways to handle it.',
