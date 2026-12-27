@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.7.3': [
+    ['color', 'Look around the street, then open <b>Street colors</b> from your front step. Try <b>Plain</b>, <b>Some color</b> and <b>Lots of color</b>.', 'The street changes each time, and plain has no flags or flower beds.'],
+    ['flags', 'In <b>Street colors</b>, pick one flag, then <b>All the flags</b>.', 'The trees and flowers match what you picked.'],
+    ['walk', 'With <b>Lots of color</b> on, walk the whole street.', 'You can walk everywhere, and always see yourself and the place names.'],
+    ['bags', 'In <b>Your look</b>, open <b>Bags and more</b>. Try each bag and a few colors, front and back.', 'Each bag looks right, and shows on the street too.'],
+    ['small', 'Try the <b>Flag pin</b>, <b>Lanyard</b>, <b>Watch</b> and <b>Hair clips</b>.', 'You can see each one, and wear them together.'],
+    ['order', 'At the café, tap <b>Order something</b>. Add lemonade and tomato soup, then order.', 'You get both, and see both on the table.'],
+    ['change', 'Add a few things to your order, then take one off.', 'The list and the price are right.'],
+    ['fave', 'Tap <b>Add a favorite from real life</b>. Type something you like and pick a picture.', 'It’s on the menu under My favorites, and you can order it.'],
+    ['line', 'Sell bread at the small market.', 'Customers wait in a line, and each one steps up in turn.'],
+    ['oneline', 'In <b>Settings</b>, set <b>Customers at the market</b> to <b>One at a time</b>, then sell bread again.', 'There’s just one customer.'],
+    ['food', 'At the small market, open the shop and buy something from <b>Food</b>. At home, go to the kitchen and tap <b>Have something to eat</b>.', 'You can eat what you bought, and there’s one less in the cupboard.']
+  ],
   '0.7.2': [
     ['tune', 'Turn sound on. In <b>Settings</b>, under <b>Sound</b>, try each <b>Kind of music</b>.', 'They sound clearly different, and none is harsh.'],
     ['town', 'Slide <b>Town sounds</b> up and down for a minute.', 'You hear footsteps and a door bell now and then. All the way down is silent.'],

@@ -39,6 +39,7 @@ class Town extends Phaser.Scene {
     put('bakery', 40, 1020, 300, 280, 1290); put('market', 560, 1020, 300, 280, 1290); put('home', 565, 526, 290, 280, 798); put('cafe', 40, 1490, 300, 280, 1760); put('picnic', 655, 1636, 150, 90, 1716);
     put('bench', 690, 300, 120, 70, 356); put('swing', 560, 270, 140, 150, 412); LAMPS.forEach(l => put('lamp', l[0] - 25, l[1] - 114, 50, 120, l[1]));
     TREES.forEach(t => put('tree' + t[2], t[0] - 55, t[1] - 128, 110, 140, t[1]));
+    this.trims = []; trimStreet(this);
     this.plots = Array.from({ length: 6 }, (_, i) => put('plot-empty', 46 + (i % 3) * 96, 166 + Math.floor(i / 3) * 124, 88, 112, 1));
     this.beds = [[760, 846], [816, 846], [760, 902], [816, 902]].map(p => put('bed-empty-', p[0], p[1], 52, 52, 1));
     const D = { mat: [682, 800, 2], lantern: [640, 770, 815], planter: [736, 772, 816], birdbath: [560, 850, 902], owl: [640, 900, 952], lights: [650, 606, 799], flag: [530, 780, 838], bell: [776, 676, 799] };
@@ -139,7 +140,7 @@ async function pictures() {
   await add('ground', ground(P), W, H, 1.7); for (const [k, w, h] of [['shed', 150, 116], ['mill', 260, 290], ['bakery', 300, 280], ['market', 300, 280], ['home', 290, 280], ['bench', 120, 70], ['swing', 140, 150], ['cafe', 300, 280], ['picnic', 150, 90], ['lamp', 50, 120], ['sails', 200, 200]]) await add(k, BUILD[k](P), w, h);
   await add('glow', svg(100, 100, '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".35" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/>'), 100, 100, 2); for (const k in PINC) await add('pin-' + k, pinArt(k), 44, 58, 3); await add('tree0', tree(P, 0), 110, 140); await add('tree1', tree(P, 1), 110, 140);
   for (const s of ['empty', 'dug', 'seeded', 'growing', 'ripe']) await add('plot-' + s, plot(s), 90, 110); for (const s of ['empty', 'seeded', 'growing']) await add(`bed-${s}-`, bed(s), 100, 100, 1.5); for (const k in CROPS) await add('bed-ripe-' + k, bed('ripe', k), 100, 100, 1.5);
-  for (const k in DECOR) await add('decor-' + k, decor(k, st.flag), 100, 100, 1.5);
+  for (const k in DECOR) await add('decor-' + k, decor(k, st.flag), 100, 100, 1.5); await streetPics(add);
   await figure(set, 'me', st.look); await figure(set, 'helper', st.helper.look); await Promise.all(Object.keys(PEOPLE).map(id => figure(set, id, PEOPLE[id].look))); return set;
 }
 const load = set => { for (const k in set) { if (game.textures.exists(k)) game.textures.remove(k); game.textures.addCanvas(k, set[k]); } };
@@ -155,8 +156,9 @@ async function startTown() {
   c.addEventListener('wheel', e => { e.preventDefault(); town?.zoomTo(town.z * Math.exp(-e.deltaY * .0015), true); keepZoom(); }, { passive: false });
 }
 let painting = Promise.resolve(); // redraw after a change of colors, clothes or front step
-const repaint = only => painting = painting.then(async () => { if (!town) return; const set = {}; if (only === 'me') await figure(set, 'me', st.look); else if (only === 'helper') await figure(set, 'helper', st.helper.look); else if (only === 'flag') set['decor-flag'] = await raster(decor('flag', st.flag), 100, 100, 1.5); else Object.assign(set, await pictures());
-  if (only) { const wasP = town.me, b = only === 'helper' ? town.people.helper : wasP; if (only !== 'flag') { b.pic.setVisible(false); load(set); b.tex = null; b.pic.setTexture(b.key + '-front0').setVisible(true); if (b.tag) b.tag.setText(st.helper.name); } else { const f = town.decor.flag; load(set); f.setTexture('decor-flag'); } }
+const repaint = only => painting = painting.then(async () => { if (!town) return; const set = {}; if (only === 'me') await figure(set, 'me', st.look); else if (only === 'helper') await figure(set, 'helper', st.helper.look); else if (only === 'street') await streetPics(async (k, s, w, h) => { set[k] = await raster(s, w, h, 2); }); else if (only === 'flag') set['decor-flag'] = await raster(decor('flag', st.flag), 100, 100, 1.5); else Object.assign(set, await pictures());
+  if (only === 'street') { town.trims.forEach(i => i.destroy()); town.trims = []; load(set); trimStreet(town); }
+  else if (only) { const wasP = town.me, b = only === 'helper' ? town.people.helper : wasP; if (only !== 'flag') { b.pic.setVisible(false); load(set); b.tex = null; b.pic.setTexture(b.key + '-front0').setVisible(true); if (b.tag) b.tag.setText(st.helper.name); } else { const f = town.decor.flag; load(set); f.setTexture('decor-flag'); } }
   else { game.scene.stop('town'); load(set); game.scene.start('town'); } }).catch(e => console.error(e));
 const rest = on => { if (!game?.loop) return; if (on) game.loop.sleep(); else if (!document.hidden) game.loop.wake(); };
 

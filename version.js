@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.7.2',
+  version: '0.7.3',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.7.3', date: 'December 26, 2026', main: 'Four tester requests: a more colorful street, bags, bigger café orders with more food, and a line at the market.', items: [
+      'The street has pride flags on the trees and flowers by the path. Choose plain, some color or lots of color, and which flags, from your front step under Street colors.',
+      'Bags to wear: a tote, shoulder bag, backpack or belt bag. Also a flag pin, lanyard, watch and hair clips. All are free in Your look.',
+      'Order up to 6 things at once at the café, from 20 choices. You can add your own favorite foods and drinks to the menu.',
+      'When you sell bread, customers wait in a line and step up one at a time. Nobody gets impatient, and Settings can change it to one customer.',
+      'The small market sells food for your kitchen. Have some whenever you like. It never goes bad.'
+    ] },
     { version: '0.7.2', date: 'December 26, 2026', main: 'More ways to make the game feel right: music, quiet places, softer light, a list and gentle reminders.', items: [
       'Choose from four kinds of music, and set town sounds on their own slider.',
       'Ask for it calmer in a shop, and that place remembers softer light or quieter sound. The small market has a quiet shopping time.',

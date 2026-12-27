@@ -37,19 +37,31 @@ function drawJewels(L, back, ab, armY, side) {
   if (!back && L.nosering) s += `<path d="M41.500 41.500a1.700 1.700 0 1 1-1 2.200" fill="none" stroke="${c}" stroke-width="1.200" stroke-linecap="round"/>`; return s;
 }
 const drawChain = L => { const c = tint(L.jewel, METAL, 'gold'), arc = 'M31 56.500q9 12 18 0'; return { chain: `<path d="${arc}" fill="none" stroke="${c}" stroke-width="1.700"/>`, pearls: `<path d="${arc}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 3.600"/>`, pendant: `<path d="${arc}" fill="none" stroke="${c}" stroke-width="1.300"/><path d="M40 62l3 3.500-3 4-3-4z" fill="${c}"/>` }[L.chain] || ''; };
+const BAGS = { none: 'None', tote: 'Tote bag', cross: 'Shoulder bag', pack: 'Backpack', belt: 'Belt bag' };
+function drawBag(L, m, back) {
+  const { w, q, wh, ab, side, a1, armS } = m, d = back ? 1 : -1, g = 'bg' + (++uid), p = PRIDE[L.bagColor], c = p ? `url(#${g})` : tint(L.bagColor, CLOTH, 'sun'), dk = p ? '#33343c' : shade(c, -.26), x = 40 + d * (wh + 5); let s = p ? `<defs>${stripes(g, L.bagColor)}</defs>` : '';
+  s += { tote: `<path d="M${40 + d * (q - 3)} 57L${x - 5} 84M${40 + d * (q - 1)} 57L${x + 5} 84" stroke="${dk}" stroke-width="2.200" stroke-linecap="round"/><path d="M${x - 10} 83h20l-1.500 21h-17z" fill="${c}" stroke="${dk}" stroke-width="1"/><path d="M${x} 90c-2-3.500-7-.7-4 2.800l4 3.600 4-3.600c3-3.500-2-6.300-4-2.800z" fill="#fff" opacity=".9"/>`,
+    cross: `<path d="M${40 - d * (q - 4)} 57L${x - d * 2} 84" stroke="${dk}" stroke-width="2.800" stroke-linecap="round"/><rect x="${x - 8}" y="82" width="16" height="13" rx="4" fill="${c}" stroke="${dk}" stroke-width="1"/><path d="M${x - 8} 87h16" stroke="${dk}" stroke-width="1.600"/><circle cx="${x}" cy="88.500" r="1.600" fill="#fff8e6"/>`,
+    pack: back ? `<rect x="27" y="56" width="26" height="36" rx="9" fill="${c}" stroke="${dk}" stroke-width="1.200"/><rect x="31" y="74" width="18" height="13" rx="4" fill="${dk}" opacity=".45"/><path d="M36 56q4-5 8 0" fill="none" stroke="${dk}" stroke-width="2.200"/>` : `<path d="M${40 - q + 4} 57.500Q${40 - q + 1} 68 ${40 - w + 1} 80M${40 + q - 4} 57.500Q${40 + q - 1} 68 ${40 + w - 1} 80" fill="none" stroke="${p ? p[0] : c}" stroke-width="4" stroke-linecap="round"/><path d="M${40 - q + 1} 68h4M${40 + q - 5} 68h4" stroke="${dk}" stroke-width="2"/>`,
+    belt: `<path d="M${40 - wh} 85Q40 89 ${40 + wh} 85" fill="none" stroke="${dk}" stroke-width="2.800"/>${back ? '' : `<rect x="31" y="82" width="18" height="10" rx="5" fill="${c}" stroke="${dk}" stroke-width="1"/><path d="M34 85.500h12" stroke="#fff" opacity=".8" stroke-width="1.200"/>`}` }[L.bag] || '';
+  if (L.lanyard && !back) s += '<path d="M34 56l6 18 6-18" fill="none" stroke="#3a9c98" stroke-width="2.200" stroke-linejoin="round"/><rect x="35" y="73" width="10" height="8" rx="1.500" fill="#fff" stroke="#3a9c98" stroke-width="1"/><circle cx="38" cy="76.500" r="1.200" fill="#eab541"/><path d="M40.500 76h3M37 79h6" stroke="#9fb0ba" stroke-width=".9"/>';
+  if (L.badge && !back) { const f = 'bd' + g, y = 65, bx = 40 + w * .52; s += `<defs>${stripes(f, st?.flag || 'rainbow')}</defs><circle cx="${bx}" cy="${y}" r="4.200" fill="url(#${f})" stroke="#fff" stroke-width="1.100"/>`; }
+  if (L.watch && armS !== side) { const wx = 40 + side * (ab + 5), y = 82 - side * a1; s += `<path d="M${wx - 4.400} ${y}h8.800" stroke="#33343c" stroke-width="2.800" stroke-linecap="round"/>${back ? '' : `<circle cx="${wx}" cy="${y}" r="2.500" fill="#fff" stroke="#33343c" stroke-width="1.100"/>`}`; }
+  return s;
+}
 Object.assign(PARTS.top, { polo: 'Polo', open: 'Open shirt', tunic: 'Tunic' }); Object.assign(PARTS.legs, { jeans: 'Jeans', leggings: 'Leggings' });
 for (const [k, v] of Object.entries(OUTFIT)) PARTS[v[2]][k] = v[0];
-Object.assign(PARTS, { pattern: PATTERNS, shoes: SHOES, ears: EARS, chain: CHAINS }); Object.assign(COLORS, { patColor: CLOTH, shoeColor: SHOE, jewel: METAL }); COLORS.topColor.mine = true;
-Object.assign(LOOK0, { pattern: 'none', patColor: 'cream', shoes: 'plain', shoeColor: 'bark', ears: 'none', chain: 'none', jewel: 'gold' }); FLAGS.push('bracelet', 'nosering', 'topscar');
+Object.assign(PARTS, { pattern: PATTERNS, shoes: SHOES, ears: EARS, chain: CHAINS, bag: BAGS }); Object.assign(COLORS, { patColor: CLOTH, shoeColor: SHOE, jewel: METAL, bagColor: { ...CLOTH, ...PRIDE } }); COLORS.topColor.mine = true;
+Object.assign(LOOK0, { pattern: 'none', patColor: 'cream', shoes: 'plain', shoeColor: 'bark', ears: 'none', chain: 'none', jewel: 'gold', bag: 'none', bagColor: 'sun' }); FLAGS.push('badge', 'lanyard', 'clips', 'watch', 'bracelet', 'nosering', 'topscar');
 const canWear = k => !OUTFIT[k] || !!st.own[k];
 
 /* ---------- The player's own colors: up to five, for clothes, flags and home ---------- */
 const PAL0 = ['#5d9fd6', '#ffffff', '#e79bb0']; let palFrom = null;
-const usesMine = () => st.flag === 'mine' || [st.look, st.helper.look].some(l => l.topColor === 'mine');
+const usesMine = () => st.flag === 'mine' || [st.look, st.helper.look].some(l => l.topColor === 'mine' || l.bagColor === 'mine');
 ACTIONS.palette = () => {
-  palFrom ??= sheet.dataset.at === 'decorate' ? ACTIONS.decorate : sheet.dataset.at === 'furnish' ? ACTIONS.furnish : lookAt; const back = palFrom, L = st.palette;
+  palFrom ??= sheet.dataset.at === 'streetcolor' ? () => ACTIONS.streetcolor() : sheet.dataset.at === 'decorate' ? ACTIONS.decorate : sheet.dataset.at === 'furnish' ? ACTIONS.furnish : lookAt; const back = palFrom, L = st.palette;
   open('My colors', `<p>Pick up to five colors. Use them on clothes, your flag and things at home.</p><div class="mypal">${swatch('mine')}</div><div class="palrow">${L.map((c, i) => `<div><label class="palc" style="background:${c}"><span class="sr">Color ${i + 1}</span><input type="color" data-pal="${i}" value="${c}"></label>${L.length > 1 ? `<button class="give" type="button" data-do="paldrop" data-i="${i}">Remove<span class="sr"> color ${i + 1}</span></button>` : ''}</div>`).join('')}${L.length < 5 ? '<button class="btn" type="button" data-do="paladd">Add a color</button>' : ''}</div>`, 'Done'); at('palette');
-  onClose = () => { palFrom = null; if (usesMine()) changed = true; repaint(usesMine() ? undefined : 'flag'); setTimeout(back); };
+  onClose = () => { palFrom = null; if (usesMine()) changed = true; repaint(usesMine() || st.set.flags === 'mine' ? undefined : 'flag'); setTimeout(back); };
 };
 const palSet = L => { st.palette = L; PRIDE.mine = L; save(); ACTIONS.palette(); };
 ACTIONS.paladd = () => palSet([...st.palette, '#f3cf5a'].slice(0, 5)); ACTIONS.paldrop = b => palSet(st.palette.filter((_, i) => i !== +b.dataset.i));

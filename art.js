@@ -61,6 +61,7 @@ function person(L, o = {}) {
   if (L.aid === 'walker' && !o.sit && !o.asleep) s += `<path d="M${40 - w - 9} 121V84M${40 + w + 9} 121V84M${40 - w - 9} 100H${40 + w + 9}" fill="none" stroke="#9fb0ba" stroke-width="3.500" stroke-linecap="round"/><path d="M${40 - w - 11} 84h8M${40 + w + 3} 84h8" stroke="#33343c" stroke-width="5" stroke-linecap="round"/>`;
   if (L.aid === 'crutches' && !o.sit && !o.asleep) s += [-1, 1].map(d => `<path d="M${40 + d * (w + 3)} 66L${40 + d * (w + 12)} 121" stroke="#9fb0ba" stroke-width="3.500" stroke-linecap="round"/><path d="M${40 + d * (w + 4)} 86l${d * 6}-1" stroke="#33343c" stroke-width="4.500" stroke-linecap="round"/>`).join('');
   if (L.chain && L.chain !== 'none' && !back) s += drawChain(L);
+  if (L.bag && L.bag !== 'none' || L.badge || L.lanyard || L.watch) s += drawBag(L, { w, q, wh, ab, side, a1, armS, sit: o.sit || o.asleep }, back);
   // head
   s += `<circle cx="19.500" cy="38" r="4.500" fill="${sd}"/><circle cx="60.500" cy="38" r="4.500" fill="${sd}"/><rect x="19.500" y="14" width="41" height="41" rx="20" fill="${sk}"/>`;
   if (!back) {
@@ -86,6 +87,7 @@ function person(L, o = {}) {
   if (L.hat === 'catears') s += `<path d="M22 21L20 2l15 10zM58 21L60 2 45 12z" fill="#33343c" stroke="#33343c" stroke-width="3" stroke-linejoin="round"/>${back ? '' : '<path d="M24.500 15L23.500 7l6.500 5zM55.500 15L56.500 7 50 12z" fill="#e79bb0"/>'}`;
   if (L.hat === 'cap') s += `<path d="M19 25Q19 7 40 7T61 25z" fill="#38507a"/>${back ? '' : '<path d="M22 24q20-4 41 0 4 5-2 5-20-5-37 0-6 0-2-5z" fill="#2a3d60"/>'}`;
   if (L.hat === 'crown') s += [[20, 23, '#e79bb0'], [27, 17, '#f0e6d0'], [35, 14, '#eab541'], [44, 14, '#b8506f'], [53, 17, '#f0e6d0'], [60, 23, '#8f7ac9']].map(f => `<circle cx="${f[0]}" cy="${f[1]}" r="5" fill="${f[2]}"/><circle cx="${f[0]}" cy="${f[1]}" r="1.800" fill="#7a4a1c"/>`).join('');
+  if (L.clips && !back && hair !== 'none') s += `<path d="M20 25l7-5M22 29l7-5" stroke="${tint(L.jewel, METAL, 'gold')}" stroke-width="2.800" stroke-linecap="round"/>`;
   if (L.phones) s += `<path d="M18 36Q17 8 40 8T62 36" fill="none" stroke="#33343c" stroke-width="4"/><rect x="13" y="31" width="9" height="15" rx="4.500" fill="#3a9c98"/><rect x="58" y="31" width="9" height="15" rx="4.500" fill="#3a9c98"/>`;
   const hk = { short: .87, tall: 1 }[L.height] || .945; return svg(80, 130, o.asleep || hk === 1 ? s : `<g transform="translate(${40 * (1 - hk)} ${124 * (1 - hk)}) scale(${hk})">${s}</g>`);
 }

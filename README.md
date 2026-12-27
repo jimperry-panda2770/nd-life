@@ -28,6 +28,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `looks.js`: what people can look like, and the Your look screen
 - `wardrobe.js`: clothes, shoes, jewelry, patterns and the player's own colors
 - `senses.js`: music, calmer places, softening, My list and reminders
+- `street.js`: street colors, the line at the market, and food for home
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser
