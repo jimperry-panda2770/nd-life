@@ -1,6 +1,16 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.8.2': [
+    ['over', 'At home, tap <b>Have people over</b>. Invite your helper, and pick something to do.', 'They come over, and it’s clear what to tap next.'],
+    ['four', 'If you have enough friends and guides, invite four people.', 'Everyone fits in the picture.'],
+    ['quiet', 'While people are over, tap <b>Go to the quiet room</b>, then go back.', 'It’s calm in there, and nobody minds.'],
+    ['end', 'Tap <b>I’d like everyone to go home now</b> partway through.', 'Everyone leaves kindly.'],
+    ['gift', 'Open a person from Friends and tap <b>Give a small gift</b>.', 'They like it, and only the price shown leaves your coins.'],
+    ['family', 'When you have a close friend, open them from Friends and tap Call them family. Pick a word.', 'They’re happy about it, and your word shows in Friends.'],
+    ['picture', 'After that, decorate a room and look under Picture.', 'The family picture shows you and the people you chose.'],
+    ['change', 'Open the word again, change it, or tap <b>Go back to close friends</b>.', 'It’s easy to change, and nobody is upset.']
+  ],
   '0.8.1': [
     ['offer', 'Look for a dot on the menu button, then open <b>Friends</b>.', 'It asks once if you’d like a family guide, and either answer is easy.'],
     ['add', 'Open <b>Your guides</b> from Friends. Add a family guide with any word you like.', 'You can choose a word, or type your own.'],
