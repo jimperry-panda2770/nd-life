@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.7.2': [
+    ['tune', 'Turn sound on. In <b>Settings</b>, under <b>Sound</b>, try each <b>Kind of music</b>.', 'They sound clearly different, and none is harsh.'],
+    ['town', 'Slide <b>Town sounds</b> up and down for a minute.', 'You hear footsteps and a door bell now and then. All the way down is silent.'],
+    ['place', 'In the bakery, tap <b>Ask for it calmer</b> and turn on <b>Softer light here</b>. Leave, then come back.', 'It’s softer inside the bakery only, and it remembers.'],
+    ['quiet', 'At the small market, turn on <b>Quiet shopping time</b>, then sell some bread.', 'No music, softer light, and no talking needed.'],
+    ['wear', 'With sound on, put on <b>Headphones</b>, then <b>Sunglasses</b>, in <b>Your look</b>.', 'Sound gets quieter, and the street gets softer.'],
+    ['nobody', 'Set <b>The street</b> to <b>Nobody outside</b>.', 'The street is empty. You can still find everyone with the Map or inside.'],
+    ['view', 'Try each choice for <b>The view</b>, and walk around.', 'The view follows you differently each time, and you never lose sight of yourself.'],
+    ['effects', 'Turn effects <b>Off</b> in the evening.', 'Fireflies and the mill’s sails stay still.'],
+    ['steps', 'Show job steps as <b>A checklist</b>, then do a job.', 'You see each step’s name, with the finished ones ticked.'],
+    ['list', 'Open <b>My list</b> from the menu. Add two things, tick one, and clear it.', 'Your list is still there when you come back.'],
+    ['remind', 'Set <b>Remind me about breaks</b> to <b>Every 20 minutes</b> and keep playing.', 'One soft message comes, without a sound, and never during a job.']
+  ],
   '0.7.1': [
     ['shop', 'At the small market, tap <b>Look around the shop</b>, then <b>Clothes</b>.', 'Clothes are sorted into formal, work, seasonal and traditional.'],
     ['buy', 'Buy something, look at yourself on the street, then return it.', 'You wear it right away. Returning it gives all your coins back, and you’re in a sweater again.'],

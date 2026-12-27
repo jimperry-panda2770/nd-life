@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.7.1',
+  version: '0.7.2',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,14 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.7.2', date: 'December 26, 2026', main: 'More ways to make the game feel right: music, quiet places, softer light, a list and gentle reminders.', items: [
+      'Choose from four kinds of music, and set town sounds on their own slider.',
+      'Ask for it calmer in a shop, and that place remembers softer light or quieter sound. The small market has a quiet shopping time.',
+      'Headphones and sunglasses now really soften sound and light while you wear them. You can turn that off in Settings.',
+      'Have nobody outside, choose how the view follows you, or turn off effects like fireflies.',
+      'My list, in the menu, is for anything you’d like to remember. Nothing on it is ever late.',
+      'If you like, get a soft reminder about breaks, and see the steps of a job as a checklist.'
+    ] },
     { version: '0.7.1', date: 'December 26, 2026', main: 'A full wardrobe: new clothes, shoes, jewelry, patterns and your own set of colors.', items: [
       'The small market has a Clothes shelf with formal, work, seasonal and traditional clothes. Anything can go back for a full refund.',
       'New and free in Your look: a polo, an open shirt, a tunic, jeans and leggings, and eight kinds of shoes.',

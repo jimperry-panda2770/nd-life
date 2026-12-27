@@ -68,7 +68,7 @@ class Town extends Phaser.Scene {
   steps() { const w = innerWidth, h = innerHeight, whole = Math.min(w / W, (h - 170) / H), normal = Math.max(whole, w / W, Math.min(w / 400, h / 660)); return [whole, Math.max(whole * 1.25, normal * .66), normal, normal * 1.4]; }
   fitView() { const c = this.cameras.main; c.setSize(innerWidth * DPR, innerHeight * DPR); this.zoomTo(this.steps()[st.set.zoom], true); }
   get whole() { return this.z <= this.steps()[0] * 1.08; }
-  zoomTo(z, quick) { const S = this.steps(), to = Math.min(S[3], Math.max(S[0], z)); this.grow?.stop(); if (quick || calm() || !this.z) return this.setZ(to); this.grow = this.tweens.addCounter({ from: this.z, to, duration: 320, ease: 'Sine.easeInOut', onUpdate: t => this.setZ(t.getValue()) }); }
+  zoomTo(z, quick) { const S = this.steps(), to = Math.min(S[3], Math.max(S[0], z)); this.grow?.stop(); if (quick || calm() || st.set.cam !== 'smooth' || !this.z) return this.setZ(to); this.grow = this.tweens.addCounter({ from: this.z, to, duration: 320, ease: 'Sine.easeInOut', onUpdate: t => this.setZ(t.getValue()) }); }
   setZ(z) { const c = this.cameras.main, mid = [c.scrollX + c.width / 2, c.scrollY + c.height / 2]; this.z = z; c.setZoom(z * DPR); this.look(...(this.roam ? mid : [this.me?.x ?? mid[0], (this.me?.y ?? mid[1]) - 30])); this.zoomed(); }
   zoomed() { if (!this.z) return; const k = Math.min(1.7, Math.max(.85, this.steps()[2] / this.z)), far = this.z < this.steps()[2] * .8; this.labels.forEach(l => l.setScale(k)); for (const id in this.people) this.people[id].tag.setScale(Math.min(1.5, k)); this.you.setScale(k); this.pinSize(); this.far = far; zoomState(); }
   pinUp() { this.pinPics.forEach(i => i.destroy()); this.pinPics = st.pins.filter(p => !p.done).map(p => { const i = this.add.image(p.x, p.y, 'pin-' + p.c).setOrigin(.5, .93).setDepth(2998); i.pin = p; return i; }); this.pinSize(); }
@@ -96,7 +96,7 @@ class Town extends Phaser.Scene {
     this.place(me, dt); if (!me.path.length) this.dot.setVisible(false); st.pos = [Math.round(me.x), Math.round(me.y)];
     if (me.swing && !still()) { me.lift = Math.sin(t / 700) * -6 - 6; me.pic.setAngle(Math.sin(t / 700) * (calm() ? 3 : 7)); } else me.pic.setAngle(0);
     for (const id in this.people) {
-      const b = this.people[id], r = ROUTINE[id], quiet = st.set.people === 'few' || shown === 'night';
+      const b = this.people[id], r = ROUTINE[id], quiet = st.set.people === 'few' || shown === 'night'; if (st.set.people === 'none' && id !== 'helper') { b.inn = true; b.path = []; b.then = null; }
       if (id === 'helper' && st.company) { if (Math.hypot(b.x - me.x, b.y - me.y) > 95 && (!b.path.length || Math.hypot(b.path.at(-1)[0] - me.x, b.path.at(-1)[1] - me.y) > 110)) { b.speed = Math.max(165, me.speed + 15); this.walk(b, [me.x + (b.x < me.x ? -56 : 56), me.y + 12]); } }
       else if (!b.path.length && (b.wait -= dt) < 0) {
         b.speed = 90; b.wait = 26000 + Math.random() * 26000;
@@ -106,10 +106,10 @@ class Town extends Phaser.Scene {
       }
       this.place(b, dt); b.pic.setVisible(!b.inn); b.tag.setVisible(!b.inn && !this.whole).setPosition(b.x, b.y - 124);
     }
-    if (this.shine > 0 && !calm()) for (const f of this.flies) { const [x, y, i] = f.home; f.setPosition(x + Math.sin(t / 1900 + i) * 22, y + Math.cos(t / 1500 + i * 2) * 14); f.setAlpha(this.shine * (.45 + .45 * Math.sin(t / 900 + i * 1.7))); }
-    if (!still()) this.sails.angle += dt * (calm() ? .006 : .015);
+    if (this.shine > 0 && !calm() && st.set.effects === 'on') for (const f of this.flies) { const [x, y, i] = f.home; f.setPosition(x + Math.sin(t / 1900 + i) * 22, y + Math.cos(t / 1500 + i * 2) * 14); f.setAlpha(this.shine * (.45 + .45 * Math.sin(t / 900 + i * 1.7))); }
+    if (!still() && st.set.effects === 'on') this.sails.angle += dt * (calm() ? .006 : .015);
     this.you.setVisible(this.far).setPosition(me.x, me.y - 138); if ((this.check = (this.check || 0) + dt) > 200) { this.check = 0; nearby(this.near()); }
-    if (this.roam) return; const c = this.cameras.main, k = still() ? 1 : Math.min(1, dt * .006), [bx, by] = this.bound(me.x, me.y - 30), tx = bx - c.width / 2, ty = by - c.height / 2; c.scrollX += (tx - c.scrollX) * k; c.scrollY += (ty - c.scrollY) * k;
+    if (this.roam) return; const c = this.cameras.main, k = still() || st.set.cam !== 'smooth' ? 1 : Math.min(1, dt * .006), [bx, by] = this.bound(me.x, me.y - 30), tx = bx - c.width / 2, ty = by - c.height / 2; if (st.set.cam === 'page' && Math.abs(tx - c.scrollX) < c.width / c.zoom * .32 && Math.abs(ty - c.scrollY) < c.height / c.zoom * .26) return; c.scrollX += (tx - c.scrollX) * k; c.scrollY += (ty - c.scrollY) * k;
   }
   tap(px, py) {
     const p = this.cameras.main.getWorldPoint(px * DPR, py * DPR), x = p.x, y = p.y, inn = (r) => x > r[0] && x < r[0] + r[2] && y > r[1] && y < r[1] + r[3];

@@ -1,0 +1,44 @@
+// Senses: music, town sounds, places that remember, softer light and sound from what the player wears, a list, and gentle reminders.
+const TUNES = { gentle: 'Gentle notes', box: 'Music box', slow: 'Slow and deep', beat: 'Steady beat' }, CAMS = { smooth: 'Glides with me', lock: 'Stays right on me', page: 'Moves at the edges' };
+const REMIND = { off: 'Off', m20: 'Every 20 minutes', m40: 'Every 40 minutes' }, HOWSTEPS = { bar: 'A bar', list: 'A checklist' }, ONOFF = { on: 'On', off: 'Off' };
+const SENSE0 = { tune: 'gentle', town: 20, cam: 'smooth', effects: 'on', soften: 'on', remind: 'off', remindlist: 'off', stepsas: 'bar' };
+const cleanSenses = (s, is, num) => ({ tune: is(s.tune, TUNES, 'gentle'), town: num(s.town, 0, 100, 20), cam: is(s.cam, CAMS, 'smooth'), effects: is(s.effects, ONOFF, 'on'), soften: is(s.soften, ONOFF, 'on'), remind: is(s.remind, REMIND, 'off'), remindlist: is(s.remindlist, ONOFF, 'off'), stepsas: is(s.stepsas, HOWSTEPS, 'bar') });
+const CALMAT = ['mill', 'bakery', 'market', 'cafe'];
+const cleanCalm = o => { const f = {}; for (const k of CALMAT) { const c = o?.[k], v = {}; for (const x of ['light', 'hush', 'quiet']) if (c?.[x] === true && (x !== 'quiet' || k === 'market')) v[x] = true; if (Object.keys(v).length) f[k] = v; } return f; };
+const cleanList = L => (Array.isArray(L) ? L : []).filter(x => x && typeof x.t === 'string' && x.t.trim()).slice(0, 30).map(x => ({ id: String(x.id || newId()).slice(0, 60), t: x.t.trim().slice(0, 100), done: !!x.done }));
+
+/* ---------- What reaches the player right now: their settings, the place they're in, and what they're wearing ---------- */
+let nowAt = null; const hereCalm = () => nowAt && st.calm[nowAt] || {};
+const lightNow = () => { const L = ['bright', 'soft', 'dim']; let i = L.indexOf(st.set.light); if (hereCalm().light || hereCalm().quiet) i = Math.max(i, 1); if (st.set.soften === 'on' && st.look.glasses === 'sun') i++; return L[Math.min(2, i)]; };
+const soundNow = k => { let v = (st.set[k] / 100) ** 1.5; if (st.set.soften === 'on' && st.look.phones && k !== 'taps') v *= .4; if (k !== 'taps' && hereCalm().hush) v *= .3; if (hereCalm().quiet && (k === 'music' || k === 'town')) v = 0; return v; };
+function sense() { document.documentElement.dataset.light = lightNow(); if (ac && out && st.set.sound) for (const k in out) out[k].gain.setTargetAtTime(soundNow(k), ac.currentTime, .2); }
+const inPlace = id => { nowAt = CALMAT.includes(id) ? id : null; sense(); };
+const calmLine = id => { const c = st.calm[id]; if (!c) return ''; const w = [(c.light || c.quiet) && 'softer light', (c.hush || c.quiet) && 'quieter sound'].filter(Boolean); return `<p class="soft small">${c.quiet ? 'It’s your quiet shopping time. No music, and just you.' : `Kept the way you like it: ${listOf(w)}.`}</p>`; };
+// Added to Make it calmer when it's opened inside a place. The place remembers.
+const calmHere = id => !CALMAT.includes(id) ? '' : `<h3>Just here</h3><p class="soft small">The ${PLACES[id].name.toLowerCase()} will remember.</p>${[['light', 'sun', 'Softer light here'], ['hush', 'note', 'Quieter sound here'], ...(id === 'market' ? [['quiet', 'ear', 'Quiet shopping time']] : [])].map(([k, i, t]) => row(i, t, `calmhere" data-id="${id}" data-k="${k}`, st.calm[id]?.[k] ? 'On' : 'Off')).join('')}<h3>Everywhere</h3>`;
+ACTIONS.calmhere = b => { const { id, k } = b.dataset, c = st.calm[id] ||= {}; if (c[k]) delete c[k]; else c[k] = true; if (!Object.keys(c).length) delete st.calm[id]; save(); inPlace(id); keepSpot(() => ACTIONS.calmer({ dataset: { at: id } })); };
+
+/* ---------- Music and town sounds, all made by the phone ---------- */
+const TUNE = { // each plays a little and says how long to wait
+  gentle: d => { const t = ac.currentTime + .05, i = Math.floor(Math.random() * (d ? 3 : 5)); note(out.music, SCALE[i], t, 3.4, .16); if (Math.random() < .6) note(out.music, SCALE[i + 2], t + .7, 3, .1); if (Math.random() < .35) note(out.music, SCALE[i] / 2, t, 5, .12, 'triangle'); return (d ? 3000 : 1900) + Math.random() * 1500; },
+  box: d => { const t = ac.currentTime + .05, i = Math.floor(Math.random() * 3), L = [[0, 2, 4, 2], [0, 4, 3, 2], [2, 3, 4, 6]][Math.floor(Math.random() * 3)], gap = d ? .42 : .3; L.forEach((k, n) => { const f = SCALE[(i + k) % 7] * 2; note(out.music, f, t + n * gap, 1.6, .09); note(out.music, f * 2, t + n * gap, .7, .025); }); return L.length * gap * 1000 + 900 + Math.random() * 900; },
+  slow: d => { const t = ac.currentTime + .05, r = [130.8, 146.8, 110, 98][Math.floor(Math.random() * 4)]; [1, 1.5, 2].forEach((m, n) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = r * m; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime([.16, .08, .06][n], t + 2.5); g.gain.linearRampToValueAtTime(.0001, t + 8); o.connect(g).connect(out.music); o.start(t); o.stop(t + 8.1); }); return d ? 7000 : 6000; },
+  beat: d => { const t = ac.currentTime + .05, b = d ? .62 : .5; [0, 1, 2, 3].forEach(n => { note(out.music, n % 2 ? 98 : 73.4, t + n * b, .28, .2); }); [0, 1.5, 2, 3].forEach((n, i) => { if (i === 0 || Math.random() < .7) note(out.music, [220, 261.6, 329.6, 392][Math.floor(Math.random() * 4)], t + n * b, .9, .1); }); return b * 4000; }
+};
+let townT = 0; function townOn() { clearTimeout(townT); if (!st.set.sound || document.hidden || !ac) return; const go = () => { const t = ac.currentTime + .05, r = Math.random(); if (st.set.people !== 'none' && partNow() !== 'night') { if (r < .6) for (let i = 0, n = 4 + Math.floor(Math.random() * 4); i < n; i++) note(out.town, 150 + (i % 2) * 22, t + i * .42, .07, .16, 'triangle'); else if (r < .8) [1568, 1976].forEach((f, i) => note(out.town, f, t + i * .16, .9, .06)); else for (let i = 0; i < 6; i++) note(out.town, 210 + Math.random() * 130, t + i * .17, .13, .035, 'triangle'); } townT = setTimeout(go, 5000 + Math.random() * 8000); }; townT = setTimeout(go, 3000); }
+
+/* ---------- My list: things to do, only if the player likes lists ---------- */
+const LISTIDEAS = ['Water my garden', 'Talk to someone', 'Bake some bread', 'Take a break', 'Write in my journal', 'Have something at the café'];
+ACTIONS.mylist = () => {
+  const L = st.list, left = LISTIDEAS.filter(t => !L.some(x => x.t === t)), idea = left.slice(0, 3);
+  open('My list', `<p class="soft">For anything you’d like to remember. Nothing here is late, and nothing has to get done.</p><form id="ml"><label class="field"><span class="sr">Add something</span><input name="t" maxlength="100" autocomplete="off" placeholder="Add something"></label><button class="btn main" type="submit">Add</button></form>${idea.length ? `<div class="chips">${idea.map(t => `<button type="button" data-do="lidea" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}<ul class="todo">${L.map(x => `<li class="${x.done ? 'did' : ''}"><label class="check"><input type="checkbox" data-todo="${esc(x.id)}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label><button class="x" type="button" data-do="ldrop" data-id="${esc(x.id)}" aria-label="Remove: ${esc(x.t)}">&times;</button></li>`).join('')}</ul>${L.some(x => x.done) ? '<button class="btn" type="button" data-do="lclear">Clear what’s done</button>' : ''}`); at('list');
+  $('#ml').onsubmit = e => { e.preventDefault(); listAdd(e.target.elements.t.value); $('#ml input')?.focus(); };
+};
+const listAdd = t => { t = t.trim(); if (!t) return; if (st.list.length >= 30) { toast('That’s 30 things. Clear a few first.'); return; } st.list.push({ id: newId(), t: t.slice(0, 100), done: false }); save(); ACTIONS.mylist(); say('Added'); };
+ACTIONS.lidea = b => listAdd(b.dataset.t); ACTIONS.ldrop = b => { st.list = st.list.filter(x => x.id !== b.dataset.id); save(); keepSpot(ACTIONS.mylist); }; ACTIONS.lclear = () => { st.list = st.list.filter(x => !x.done); save(); ACTIONS.mylist(); };
+sheet.addEventListener('change', e => { const id = e.target.dataset?.todo; if (!id) return; const x = st.list.find(y => y.id === id); if (!x) return; x.done = e.target.checked; save(); if (x.done) sfx('good'); keepSpot(ACTIONS.mylist); $(`[data-todo="${CSS.escape(id)}"]`, sheet)?.focus({ preventScroll: true }); });
+
+/* ---------- Reminders: one soft message, never a sound, never in the middle of something ---------- */
+let played = 0, due = false;
+function remindTick(gap) { const every = { m20: 20, m40: 40 }[st.set.remind]; if (!every) { played = 0; due = false; return; } played += gap; if (played >= every * 60e3) { played = 0; due = true; } if (due && !sheet.open && !$('#ask').open && !town?.me?.sit) { due = false; toast(`You’ve been here about ${every} minutes. There’s a bench if you’d like a break.`); } }
+const remindList = () => { const n = st.list.filter(x => !x.done).length; if (st.set.remindlist === 'on' && n) setTimeout(() => { if (!sheet.open) toast(`${n} ${n === 1 ? 'thing' : 'things'} on your list, only if you feel like it.`); }, 2500); };

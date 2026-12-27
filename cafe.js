@@ -17,9 +17,9 @@ function cafePicture(seat, item) {
   const c = 'cc' + (++uid); return svg(360, 300, `<defs><clipPath id="${c}"><rect width="360" height="300" rx="22"/></clipPath></defs><g clip-path="url(#${c})">${b}</g>`, 'class="scene room" aria-hidden="true"');
 }
 let want = null, before = '';
-function cafe() { log('went', wentTo('cafe'));
+function cafe() { log('went', wentTo('cafe')); inPlace('cafe');
   const here = isIn('cafe'), u = st.usual;
-  open('Corner café', `<div class="roomwrap">${cafePicture('')}</div>${here ? bubble(named(['Hello{n}. What sounds good?', 'Take any seat{n}. Buying things is optional.', 'Good to see you{n}.'][Math.floor(Math.random() * 3)])) : '<p>Marisol is out for a walk. Help yourself. She trusts everyone.</p>'}<button class="btn main" type="button" data-do="cmenu">Order something</button>${u ? `<button class="btn main" type="button" data-do="cusual">My usual: ${CAFE[u.k][0].toLowerCase()}, ${{ window: 'by the window', corner: 'in the quiet corner', outside: 'outside' }[u.seat]}</button>` : ''}<div class="two"><button class="btn" type="button" data-do="cjust">Just sit in the quiet corner</button><button class="btn" type="button" data-do="calmer">Ask for it calmer</button></div>${here ? row('talk', 'Talk to Marisol', 'cchat') : ''}`, 'Go back outside'); at('cafe');
+  open('Corner café', `<div class="roomwrap">${cafePicture('')}</div>${calmLine('cafe')}${here ? bubble(named(['Hello{n}. What sounds good?', 'Take any seat{n}. Buying things is optional.', 'Good to see you{n}.'][Math.floor(Math.random() * 3)])) : '<p>Marisol is out for a walk. Help yourself. She trusts everyone.</p>'}<button class="btn main" type="button" data-do="cmenu">Order something</button>${u ? `<button class="btn main" type="button" data-do="cusual">My usual: ${CAFE[u.k][0].toLowerCase()}, ${{ window: 'by the window', corner: 'in the quiet corner', outside: 'outside' }[u.seat]}</button>` : ''}<div class="two"><button class="btn" type="button" data-do="cjust">Just sit in the quiet corner</button><button class="btn" type="button" data-do="calmer" data-at="cafe">Ask for it calmer</button></div>${here ? row('talk', 'Talk to Marisol', 'cchat') : ''}`, 'Go back outside'); at('cafe');
 }
 const backToCafe = () => { onClose = () => setTimeout(cafe); };
 ACTIONS.cchat = () => talk('marisol'); ACTIONS.cjust = () => { want = null; cafeSeat('corner'); };

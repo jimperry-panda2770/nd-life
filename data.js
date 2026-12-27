@@ -93,6 +93,7 @@ const HINTS = {
   'Batch sizes': 'Bigger batches take the same number of taps. Pick any size, or be asked each time.',
   'My days': 'Tap a day to see it. You can keep it in your journal, or erase it.',
   'Start a new game': 'Choose what to keep. Your old game can be put back from Backup.',
+  'My list': 'Add anything you like, tick it when it’s done, or leave it.',
   Menu: 'Settings, saving a copy, feedback and how the game works are all here.',
   Settings: 'Change anything and see it right away. Nothing here can break the game.',
   'Your look': 'Tap anything to try it. It’s saved as you go, and you can change it whenever you like.'
@@ -116,6 +117,8 @@ const HOW = [
   ['My Journal', ['Write about anything. The game may suggest something, and you can ignore it.', 'A PIN locks and scrambles your journal. If you forget it, nobody can get the entries back, so choose one you’ll remember.']],
   ['Hearing things read aloud', ['Press what someone says to hear only their words. Press again to stop.', 'The letter A with sound waves at the top reads the whole screen. Reading speed is in Settings, under Sound.']],
   ['Your look', ['Open the Menu, then Your look, or use the mirror in your bedroom. Everything about your body, face, hair and support is free, and you can change it any time.', 'Tap the color wheel to use any color. Undo takes back your last change. Surprise me changes hair, face and clothes, and leaves your skin, body and support alone.', 'Formal, work, seasonal and traditional clothes are at the small market, under Clothes, and can go back for a full refund. All other clothes, shoes and jewelry are free.', 'My colors keeps up to five colors of your own, for clothes, flags and things at home.', 'Saved looks keeps up to 8 looks to change into.', 'Your name, pronouns, gender and what people call you are optional, and stay on this phone.']],
+  ['Sound, light and crowds', ['Settings has four kinds of music, and separate sliders for music, nature, town sounds and taps. You can also have nobody outside, choose how the view moves, and turn effects off.', 'Inside a shop, Ask for it calmer can soften the light or sound just there, and the place remembers. The small market has a quiet shopping time.', 'Headphones and sunglasses in Your look make sound quieter and light softer while you wear them. Settings can turn that off.']],
+  ['My list and reminders', ['My list, in the Menu, is for anything you’d like to remember. Nothing on it is ever late.', 'In Settings, under Comfort and reminders, you can ask for a soft message about breaks, or about your list. Jobs can show their steps as a checklist.']],
   ['Making it comfortable', ['Settings has text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
   ['Saving', ['The game saves by itself after every step, on this phone only.', 'Clearing your browser’s data erases it, so save a copy now and then: Menu, then Backup.']],
   ['Testing the game', ['ND Life is still being tested. Open the Menu, then Tester checklist, to see what’s new or changed in each version.', 'Try something, then tap Looks good. If it isn’t right, tap Issue and say what happened. Only issues are sent. Your marks stay on this phone.']],
