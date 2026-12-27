@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.7.0',
+  version: '0.7.1',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.7.1', date: 'December 26, 2026', main: 'A full wardrobe: new clothes, shoes, jewelry, patterns and your own set of colors.', items: [
+      'The small market has a Clothes shelf with formal, work, seasonal and traditional clothes. Anything can go back for a full refund.',
+      'New and free in Your look: a polo, an open shirt, a tunic, jeans and leggings, and eight kinds of shoes.',
+      'Jewelry is its own section, with earrings, necklaces, a bracelet and a nose ring.',
+      'Add stripes, dots, plaid, flowers or stars to a top or dress.',
+      'My colors keeps up to five colors of your own, for clothes, flags and things at home.'
+    ] },
     { version: '0.7.0', date: 'December 26, 2026', main: 'Many more ways to look like you, with faces, any color you like, and saved looks.', items: [
       'Your look has new Face, Makeup and Support sections: eyes, eyebrows, noses, mouths, eye colors, lipstick and more.',
       'There are 16 skin tones, plus vitiligo, birthmarks, moles and scars, and 24 hairstyles with streaks or tips in a second color.',

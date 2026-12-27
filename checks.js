@@ -1,6 +1,18 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.7.1': [
+    ['shop', 'At the small market, tap <b>Look around the shop</b>, then <b>Clothes</b>.', 'Clothes are sorted into formal, work, seasonal and traditional.'],
+    ['buy', 'Buy something, look at yourself on the street, then return it.', 'You wear it right away. Returning it gives all your coins back, and you’re in a sweater again.'],
+    ['price', 'In <b>Your look</b>, open <b>Top</b> and tap something that shows a price.', 'It tells you where to buy it. No coins are spent.'],
+    ['shoes', 'In <b>Bottoms and shoes</b>, try the shoes in a few colors.', 'They show on your feet, also when you walk.'],
+    ['jewel', 'In <b>Jewelry</b>, try the earrings, necklaces, bracelet and nose ring.', 'You can see them close up.'],
+    ['pattern', 'In <b>Top</b>, pick a <b>Pattern</b> and a <b>Second color</b>.', 'The pattern shows on your top or dress.'],
+    ['mine', 'Tap <b>My colors</b>, choose a few, then use them on a top.', 'Your top has stripes in your colors.'],
+    ['flag', 'Buy the flag at the market and put it out. In <b>Decorate the front step</b>, choose <b>My colors</b> for it.', 'The flag on the street matches.'],
+    ['chair', 'Try long clothes with a wheelchair, crutches or a walker.', 'Everything still looks right.'],
+    ['helper', 'Change your helper’s clothes too.', 'They can wear anything you own.']
+  ],
   '0.7.0': [
     ['same', 'Look at yourself on the street before changing anything.', 'You look just as you did before the update.'],
     ['face', 'Open <b>Your look</b>, then <b>Face</b>. Try eyes, eyebrows, noses and mouths.', 'The big picture shows your face close up and changes right away.'],

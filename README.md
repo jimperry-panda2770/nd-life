@@ -26,6 +26,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `chat.js`: the conversation screens, and how typed words are understood
 - `days.js`: My days, and starting a new game
 - `looks.js`: what people can look like, and the Your look screen
+- `wardrobe.js`: clothes, shoes, jewelry, patterns and the player's own colors
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser
