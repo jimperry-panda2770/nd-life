@@ -1,6 +1,16 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.5': [
+    ['mode', 'In Settings, under Colors and text, try <b>System</b>, <b>Light</b> and <b>Dark</b>.', 'Everything is easy to read in each one.'],
+    ['theme', 'Choose Dark, then try each of the five colors.', 'The menus are dark in all of them. The street keeps its own day and night.'],
+    ['phone', 'Choose System, then turn your phone’s dark mode on and off.', 'The game follows your phone.'],
+    ['close', 'Open the Menu, then press your phone’s Back button.', 'The Menu closes, and the game stays open.'],
+    ['leave', 'On the street, press Back once.', 'It says Press back again to leave.'],
+    ['typed', 'Start a new pin, type something, then press Back.', 'It asks before you lose what you typed.'],
+    ['atm', 'Put your card in the ATM, then press Back.', 'Your card comes back, and no coins have moved.'],
+    ['bubble', 'Tap the speech bubble at the top of any screen.', 'Feedback opens over it. When you close it, your screen is just as you left it.']
+  ],
   '0.9.4': [
     ['open', 'Open the Menu and tap <b>Vote on ideas</b>.', 'It opens, and shows ideas or says when new ones come out.'],
     ['thumbs', 'If there are ideas, give a thumbs up to a few.', 'You can see how many thumbs up you have left.'],

@@ -167,7 +167,9 @@ const HOW = [
   ['Sound, light and crowds', ['Settings has four kinds of music, and separate sliders for music, nature, town sounds and taps. You can also have nobody outside, choose how the view moves, and turn effects off.', 'Inside a shop, Ask for it calmer can soften the light or sound just there, and the place remembers. The small market has a quiet shopping time.', 'Headphones and sunglasses in Your look make sound quieter and light softer while you wear them. Settings can turn that off.']],
   ['My list and reminders', ['My list, in the Menu, is for anything you’d like to remember. Nothing on it is ever late.', 'In Settings, under Comfort and reminders, you can ask for a soft message about breaks, or about your list. Jobs can show their steps as a checklist.']],
   ['Street colors', ['Tap your front step, then Street colors, to choose how much color is on the street: plain, some or lots. You can have all the flags, one flag, or your own colors.', 'It’s in Settings too, under Light, movement and people.']],
-  ['Making it comfortable', ['Settings has text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
+  ['Making it comfortable', ['Settings has light and dark colors, text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
+  ['The phone’s Back button', ['Back closes whatever is open. On the street, press it twice to leave the game.', 'If you’ve typed something, it asks before you lose it. At the ATM, it works like Cancel transaction, and your card comes back.']],
+  ['Sending feedback', ['Tap the speech bubble at the top of any screen. Your screen waits underneath, just as it was.', 'Choose your stars, write a comment, or both. If there’s no signal, it’s sent later.']],
   ['Saving', ['The game saves by itself after every step, on this phone only.', 'Clearing your browser’s data erases it, so save a copy now and then: Menu, then Backup.']],
   ['Testing the game', ['ND Life is still being tested. Open the Menu, then Tester checklist, to see what’s new or changed in each version.', 'Try something, then tap Looks good. If it isn’t right, tap Issue and say what happened. Only issues are sent. Your marks stay on this phone.']],
   Vote.topic('Open the Menu, then <b>Vote on ideas</b>.'),
@@ -176,7 +178,7 @@ const HOW = [
 const TOUR = [
   ['You live here now', 'This is a small street with seven places. There’s no score, no clock and no wrong way to spend the day.', () => person(st.look, { happy: 1 })],
   ['Walk by tapping', 'Tap the ground to walk there, or turn on the joystick at the right. Drag to look around. Zoom all the way out, or open the Map, to go anywhere right away.', () => BUILD.home(OUT.meadow)],
-  ['Help is always there', 'Tap the hand on any screen. Ask for company, a hint, a demonstration, or for someone to do it. It never costs anything. To help choose what comes next, tap Vote on ideas in the Menu.', () => person(st.helper.look, { happy: 1 })],
+  ['Help is always there', 'Tap the hand on any screen. Ask for company, a hint, a demonstration, or for someone to do it. It never costs anything. To tell us something, tap the speech bubble. To help choose what comes next, tap Vote on ideas in the Menu.', () => person(st.helper.look, { happy: 1 })],
   ['Make bread, if you like', 'Grow wheat, mill it, bake it and sell it. Or skip all of that and sit by the pond.', () => svg(120, 90, loaf(60, 55, 1, 1.6))],
   ['Everything waits for you', 'Take a break whenever you want. Nothing spoils and nobody minds. The day moves on only when you say so, and the game saves itself.', () => bed('ripe', 'sunflower')]
 ];

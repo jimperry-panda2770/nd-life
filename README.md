@@ -39,6 +39,9 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `prices.js`: changing prices, costs, the player’s own price, and savings interest that moves
 - `vote.js`, `vote.css`: Vote on ideas. The list comes from the App Feedback script. The same in every app that has it, so never changed here
 - `working.js`, `working.css`: the message shown while something is being sent. The same in every app
+- `theme.js`: the saved colors and text size, put on before anything is drawn
+- `screens.js`: System, Light and Dark, Feedback over any screen, and what the phone's Back button does
+- `back.js`: the phone's Back button. The same in every app that has it, so never changed here
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser

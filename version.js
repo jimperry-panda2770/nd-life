@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.4',
+  version: '0.9.5',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.5', date: 'December 30, 2026', main: 'Dark colors, a Back button that behaves, and Feedback on every screen.', items: [
+      'Choose System, Light or Dark in Settings, under Colors and text. System follows your phone, so your colors may look different today. Every color theme now has both.',
+      'The phone’s Back button closes what’s open instead of leaving the game. On the street, it asks you to press again before you leave.',
+      'If you’ve typed something, Back asks before you lose it.',
+      'At the ATM, Back cancels the transaction and gives you your card.',
+      'Tap the speech bubble at the top of any screen to send feedback. Your screen waits underneath, just as it was.'
+    ] },
     { version: '0.9.4', date: 'December 30, 2026', main: 'Vote on what comes next.', items: [
       'Vote on ideas, in the Menu: give a thumbs up or a thumbs down to ideas for the game. You have only a few thumbs up, so pick the ones you want most.',
       'See what’s planned and what’s already here. The list can change every Sunday.',
