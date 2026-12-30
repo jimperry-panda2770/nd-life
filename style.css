@@ -142,3 +142,6 @@ dialog.working{--p:var(--deep);--i:var(--ink);--go:var(--hot);--on:var(--onhot);
 /* The question before losing something typed (back.css) gets this game's colors here */
 #leave{--p:var(--deep);--i:var(--ink);--e:var(--soft);--go:var(--hot);--on:var(--onhot)}#leave h2{font-weight:600}
 #rest .btn.plain{background:var(--deep);color:var(--ink);border:2px solid var(--soft)}
+/* Eating: the hand goes down to the table and back up twice, then stays still. At rest it's by the mouth, so it reads without moving */
+.bite{animation:bite 2.2s ease-in-out 2}.bite.late{animation-delay:.5s}@keyframes bite{0%,100%{transform:none}35%,60%{transform:rotate(78deg)}}
+[data-m=gentle] .bite{animation:bitesoft 3.6s ease-in-out 1}@keyframes bitesoft{0%,100%{transform:none}50%{transform:rotate(34deg)}}

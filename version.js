@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.8',
+  version: '0.9.9',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.9', date: 'December 30, 2026', main: 'Swing next to a friend, eat together, and ask your helper to join you on the sofa.', items: [
+      'On the swings, tap Ask someone to swing with me. They take the swing next to yours. They might say maybe later, and you can go back to swinging alone at any time.',
+      'If you use a wheelchair, you keep the swing that suits you. Your friend takes the other one, or stays right beside you.',
+      'People take bites and sips at the café, at your kitchen table and when you have people over. With movement set to still, it’s a picture and a few words.',
+      'At the café, tap Have some more for another bite or sip. After you share bread, you can have a slice together.',
+      'On the sofa, you can ask your helper to sit with you, or have the sofa to yourself. They never join unless you ask.'
+    ] },
     { version: '0.9.8', date: 'December 30, 2026', main: 'You can add a picture of the screen to your feedback, with private things covered.', items: [
       'Feedback can include a small picture of the screen you were on. It’s only added if you tick the box, and you can tap it to see all of it first.',
       'Names, notes, coins, drawings of you and anything you typed are covered in the picture. There’s no picture of the street.',
