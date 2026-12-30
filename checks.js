@@ -1,6 +1,13 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.4': [
+    ['open', 'Open the Menu and tap <b>Vote on ideas</b>.', 'It opens, and shows ideas or says when new ones come out.'],
+    ['thumbs', 'If there are ideas, give a thumbs up to a few.', 'You can see how many thumbs up you have left.'],
+    ['send', 'Tap Send my votes.', 'It says that your votes are in.'],
+    ['change', 'Open it again and change a vote.', 'Your votes are still there, and easy to change.'],
+    ['lists', 'Look at Planned and Now live.', 'It’s clear what each list means.']
+  ],
   '0.9.3': [
     ['off', 'Before turning anything on, make and sell some bread.', 'It all works, and pays, just as it did before.'],
     ['on', 'In Settings, under Work and pace, turn on <b>Changing prices</b>.', 'It’s clear what it does.'],
