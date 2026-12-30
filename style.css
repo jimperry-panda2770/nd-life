@@ -122,3 +122,4 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 [data-m=gentle] :is(.mcard:not(.rest,.kept,.gone),.mcash:not(.rest),.slide4,.give4){animation-name:mfade;animation-duration:1.2s}
 .btn.two4{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25}#sheet .btn.two4 small{font-weight:500;font-size:.92rem;color:inherit;opacity:1}
 #sheet .pad .lit{background:var(--card,#fff);border-color:var(--hot);box-shadow:0 0 0 3px var(--sun),inset 0 0 0 2px var(--hot)}
+:root:is([data-t=xl],[data-t=xxl]) #sheet #fb .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}:root:is([data-t=xl],[data-t=xxl]) #sheet #fb .seg legend{grid-column:1/-1}:root:is([data-t=xl],[data-t=xxl]) #sheet #fb .seg label{border:2px solid var(--e);border-radius:0;margin:-1px}

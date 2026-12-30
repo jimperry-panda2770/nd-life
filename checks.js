@@ -1,6 +1,9 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.1': [
+    ['comment', 'In Feedback, choose <b>Comment</b> and tell us something you like about the game.', 'It sends, and says thank you.']
+  ],
   '0.9.0': [
     ['find', 'Walk past the café to the end of the street, or open the Map and tap the small bank.', 'You find a bank, an ATM and a notice board. Nothing is in the way.'],
     ['none', 'Before opening an account, buy something and open <b>My money</b> in your Bag.', 'Everything works as it did before, with all your coins with you.'],
