@@ -37,6 +37,8 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `bike.js`: the bicycle, tricycle and hand cycle
 - `budget.js`: jars, saving goals, talking a purchase over, and practice at spotting tricks
 - `prices.js`: changing prices, costs, the player’s own price, and savings interest that moves
+- `vote.js`, `vote.css`: Vote on ideas. The list comes from the App Feedback script. The same in every app that has it, so never changed here
+- `working.js`, `working.css`: the message shown while something is being sent. The same in every app
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser

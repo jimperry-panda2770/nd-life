@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.3',
+  version: '0.9.4',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,11 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.4', date: 'December 30, 2026', main: 'Vote on what comes next.', items: [
+      'Vote on ideas, in the Menu: give a thumbs up or a thumbs down to ideas for the game. You have only a few thumbs up, so pick the ones you want most.',
+      'See what’s planned and what’s already here. The list can change every Sunday.',
+      'Votes send your thumbs and a random number for your phone, so each phone counts once. No name or email.'
+    ] },
     { version: '0.9.3', date: 'December 30, 2026', main: 'Changing prices, if you turn it on: costs, prices that rise and ease, and your own price for bread.', items: [
       'Changing prices has its own switch in Settings, under Work and pace. It’s off to start with, and with it off, nothing changes.',
       'Seeds, sacks and oven fuel cost a little. If you don’t have enough, someone shares theirs.',
