@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.7',
+  version: '0.9.8',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -11,8 +11,20 @@ self.APP = {
   // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
+  // A picture of the QR code, and the words beside the box for details in the feedback form
+  qr: 'qr.svg',
+  contextLabel: 'Include where I was in the game',
+  // More pieces that read aloud reads as one
+  readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.8', date: 'December 30, 2026', main: 'You can add a picture of the screen to your feedback, with private things covered.', items: [
+      'Feedback can include a small picture of the screen you were on. It’s only added if you tick the box, and you can tap it to see all of it first.',
+      'Names, notes, coins, drawings of you and anything you typed are covered in the picture. There’s no picture of the street.',
+      'Choices in Settings and other screens are separate buttons now, so they’re easier to tap.',
+      'Read aloud uses only voices that are on your phone. If your phone has none, the button is hidden.',
+      'Update messages say what changed, and wait until you’re done with the screen you’re on.'
+    ] },
     { version: '0.9.7', date: 'December 30, 2026', main: 'Ramps at every door, a choice of how to sit, and your helper beside you, see-through or away.', items: [
       'Every building has a wide door and a ramp with railings, and smooth paths go to the swings, bench, picnic table, notice board and ATM.',
       'If you use a wheelchair, choose to move onto a seat or stay in your wheelchair. The game asks once, then remembers. You can switch whenever you’re sitting down.',
