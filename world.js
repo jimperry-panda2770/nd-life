@@ -1,8 +1,8 @@
 // The street you walk around in, drawn with Phaser. Screens and buttons are ordinary web page parts in game.js.
 const CELL = 20, GW = W / CELL, GH = H / CELL;
-const TREES = [[70, 520, 0], [350, 540, 1], [330, 760, 0], [40, 760, 1], [50, 960, 0], [330, 985, 1], [560, 60, 0], [860, 60, 1], [860, 300, 0], [560, 500, 1], [860, 500, 0], [555, 700, 1], [560, 990, 0], [40, 1430, 1], [570, 1470, 1], [850, 1420, 0], [560, 1840, 0], [860, 1660, 1], [850, 1880, 0], [340, 1900, 1], [50, 1900, 0], [600, 1580, 0], [740, 1530, 0]];
-const LAMPS = [[382, 330], [518, 640], [382, 1000], [518, 1230], [382, 1560], [518, 1700]];
-const BLOCKS = [[22, 110, 332, 330], [30, 0, 170, 110], [112, 560, 156, 246], [56, 1040, 268, 252], [56, 1510, 268, 252], [664, 1676, 132, 40], [576, 1040, 268, 252], [586, 540, 248, 262], [746, 832, 136, 136], [592, 88, 244, 150], [694, 318, 112, 44], [572, 380, 116, 36], ...TREES.map(t => [t[0] - 14, t[1] - 16, 28, 20]), ...LAMPS.map(l => [l[0] - 10, l[1] - 12, 20, 14])];
+const TREES = [[70, 520, 0], [350, 540, 1], [330, 760, 0], [40, 760, 1], [50, 960, 0], [330, 985, 1], [560, 60, 0], [860, 60, 1], [860, 300, 0], [560, 500, 1], [860, 500, 0], [555, 700, 1], [560, 990, 0], [40, 1430, 1], [570, 1470, 1], [850, 1420, 0], [560, 1840, 0], [860, 1660, 1], [850, 1880, 0], [340, 1900, 1], [50, 1900, 0], [600, 1580, 0], [740, 1530, 0], [60, 2090, 1], [330, 2070, 0], [560, 1960, 1], [860, 2350, 0], [50, 2360, 0], [560, 2370, 1]];
+const LAMPS = [[382, 330], [518, 640], [382, 1000], [518, 1230], [382, 1560], [518, 1700], [382, 1950], [518, 2180]];
+const BLOCKS = [[22, 110, 332, 330], [30, 0, 170, 110], [112, 560, 156, 246], [56, 1040, 268, 252], [56, 1510, 268, 252], [664, 1676, 132, 40], [576, 1988, 268, 252], [92, 2196, 116, 40], [250, 2192, 84, 44], [576, 1040, 268, 252], [586, 540, 248, 262], [746, 832, 136, 136], [592, 88, 244, 150], [694, 318, 112, 44], [572, 380, 116, 36], ...TREES.map(t => [t[0] - 14, t[1] - 16, 28, 20]), ...LAMPS.map(l => [l[0] - 10, l[1] - 12, 20, 14])];
 const BLOCKED = new Uint8Array(GW * GH);
 for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const cx = x * CELL + 10, cy = y * CELL + 10; if (x < 1 || y < 1 || x > GW - 2 || y > GH - 2 || BLOCKS.some(b => cx > b[0] - 8 && cx < b[0] + b[2] + 8 && cy > b[1] - 4 && cy < b[1] + b[3] + 8)) BLOCKED[y * GW + x] = 1; }
 const free = (x, y) => { const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL); return cx >= 0 && cy >= 0 && cx < GW && cy < GH && !BLOCKED[cy * GW + cx]; };
@@ -22,7 +22,7 @@ function route(from, to) { // a short, direct walk around whatever is in the way
 // Where each person likes to be: spots they visit, and whether they go indoors at their own door.
 const ROUTINE = {
   odell: { spots: [[250, 470], [365, 300], [430, 560]], inside: 0 }, wren: { spots: [[250, 850], [420, 760], [420, 960]], inside: 1 }, roz: { spots: [[250, 1340], [430, 1220]], inside: 1 },
-  teo: { spots: [[640, 1340], [470, 1420]], inside: 1 }, june: { spots: [[660, 440], [740, 430], [850, 400], [470, 420]], inside: 0 }, marisol: { spots: [[260, 1810], [420, 1740]], inside: 1 }, kofi: { spots: [[480, 1500], [430, 1640], [600, 1760]], inside: 1 }, bea: { spots: [[430, 1360], [470, 1560], [460, 980]], inside: 1 }, ellis: { spots: [[840, 1770], [640, 1760], [700, 1580]], inside: 0 }, helper: { spots: [[650, 860], [600, 850]], inside: 0 }, family: { spots: [[520, 860], [450, 900], [440, 760]], inside: 0 }, second: { spots: [[460, 600], [650, 450], [440, 1000]], inside: 0 }
+  teo: { spots: [[640, 1340], [470, 1420]], inside: 1 }, june: { spots: [[660, 440], [740, 430], [850, 400], [470, 420]], inside: 0 }, marisol: { spots: [[260, 1810], [420, 1740]], inside: 1 }, kofi: { spots: [[480, 1500], [430, 1640], [600, 1760]], inside: 1 }, bea: { spots: [[430, 1360], [470, 1560], [460, 980]], inside: 1 }, ellis: { spots: [[840, 1770], [640, 1760], [700, 1580]], inside: 0 }, hollis: { spots: [[640, 2300], [450, 2200], [470, 1900]], inside: 1 }, helper: { spots: [[650, 860], [600, 850]], inside: 0 }, family: { spots: [[520, 860], [450, 900], [440, 760]], inside: 0 }, second: { spots: [[460, 600], [650, 450], [440, 1000]], inside: 0 }
 };
 const EVENING = { teo: [470, 480], roz: [560, 462], wren: [420, 470] };
 const raster = (s, w, h, k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c); }; i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace(/viewBox="0 0 (\S+) (\S+)"/, `$& width="${w * k}" height="${h * k}"`)); });
@@ -36,7 +36,7 @@ class Town extends Phaser.Scene {
     this.add.image(0, 0, 'ground').setOrigin(0).setDisplaySize(W, H).setDepth(-10);
     const put = (key, x, y, w, h, depth) => this.add.image(x, y, key).setOrigin(0).setDisplaySize(w, h).setDepth(depth);
     put('shed', 40, 6, 150, 116, 110); put('mill', 60, 530, 260, 290, 800); this.sails = this.add.image(190, 612, 'sails').setDisplaySize(190, 190).setDepth(801);
-    put('bakery', 40, 1020, 300, 280, 1290); put('market', 560, 1020, 300, 280, 1290); put('home', 565, 526, 290, 280, 798); put('cafe', 40, 1490, 300, 280, 1760); put('picnic', 655, 1636, 150, 90, 1716);
+    put('bakery', 40, 1020, 300, 280, 1290); put('market', 560, 1020, 300, 280, 1290); put('home', 565, 526, 290, 280, 798); put('cafe', 40, 1490, 300, 280, 1760); put('picnic', 655, 1636, 150, 90, 1716); put('bank', 560, 1968, 300, 280, 2238); put('board', 85, 2108, 130, 130, 2234); put('atm', 242, 2108, 100, 130, 2234);
     put('bench', 690, 300, 120, 70, 356); put('swing', 560, 270, 140, 150, 412); LAMPS.forEach(l => put('lamp', l[0] - 25, l[1] - 114, 50, 120, l[1]));
     TREES.forEach(t => put('tree' + t[2], t[0] - 55, t[1] - 128, 110, 140, t[1]));
     this.trims = []; trimStreet(this);
@@ -44,16 +44,16 @@ class Town extends Phaser.Scene {
     this.beds = [[760, 846], [816, 846], [760, 902], [816, 902]].map(p => put('bed-empty-', p[0], p[1], 52, 52, 1));
     const D = { mat: [682, 800, 2], lantern: [640, 770, 815], planter: [736, 772, 816], birdbath: [560, 850, 902], owl: [640, 900, 952], lights: [650, 606, 799], flag: [530, 780, 838], bell: [776, 676, 799] };
     this.decor = Object.fromEntries(Object.entries(D).map(([k, v]) => [k, put('decor-' + k, v[0], v[1], k === 'lights' ? 120 : 56, k === 'lights' ? 90 : 56, v[2])]));
-    this.labels = Object.entries({ farm: [190, 452], mill: [190, 548], bakery: [190, 1000], market: [710, 1000], home: [710, 520], park: [665, 74], cafe: [190, 1472] }).map(([k, p]) => this.add.text(p[0], p[1], PLACES[k].name, this.type(21)).setOrigin(.5).setDepth(3000).setPadding(10, 5, 10, 5).setResolution(DPR * 1.3));
+    this.labels = Object.entries({ farm: [190, 452], mill: [190, 548], bakery: [190, 1000], market: [710, 1000], home: [710, 520], park: [665, 74], cafe: [190, 1472], bank: [710, 1948] }).map(([k, p]) => this.add.text(p[0], p[1], PLACES[k].name, this.type(21)).setOrigin(.5).setDepth(3000).setPadding(10, 5, 10, 5).setResolution(DPR * 1.3));
     for (const id of [...Object.keys(PEOPLE), ...myGuides()]) this.join(id);
     this.me = this.body('me', ...st.pos); this.me.speed = 155;
     this.dot = this.add.ellipse(0, 0, 34, 18, 0xffffff, .75).setDepth(0).setVisible(false);
     this.you = this.add.text(0, 0, st.name || 'You', this.type(19)).setOrigin(.5).setDepth(3001).setPadding(8, 4, 8, 4).setResolution(DPR * 1.3); this.fitView(); this.look(this.me.x, this.me.y); this.pinUp(); this.night(); this.dress(); this.style(); this.lit(partNow(), true);
   }
   night() { // a soft color over the street, with lamps, windows and fireflies shining on top
-    this.tint = this.add.rectangle(-1500, -1500, W + 3000, H + 3000, 0xffffff).setOrigin(0).setDepth(2500).setBlendMode(Phaser.BlendModes.MULTIPLY); this.glow = [];
-    const g = (x, y, s, a) => { const i = this.add.image(x, y, 'glow').setDisplaySize(s, s).setDepth(2501).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); i.full = a; this.glow.push(i); return i; };
-    LAMPS.forEach(l => { g(l[0], l[1] - 88, 260, .5); g(l[0], l[1] - 88, 70, .8); }); for (const w of [[108, 1229], [272, 1229], [628, 1229], [792, 1229], [636, 729], [784, 729], [190, 695], [108, 1699], [272, 1699]]) g(w[0], w[1], 100, .42);
+    this.tint = this.add.rectangle(-1500, -1500, W + 3000, H + 3000, 0xffffff).setOrigin(0).setDepth(2800).setBlendMode(Phaser.BlendModes.MULTIPLY); this.glow = [];
+    const g = (x, y, s, a) => { const i = this.add.image(x, y, 'glow').setDisplaySize(s, s).setDepth(2801).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD); i.full = a; this.glow.push(i); return i; };
+    LAMPS.forEach(l => { g(l[0], l[1] - 88, 260, .5); g(l[0], l[1] - 88, 70, .8); }); for (const w of [[108, 1229], [272, 1229], [628, 1229], [792, 1229], [636, 729], [784, 729], [190, 695], [108, 1699], [272, 1699], [628, 2177], [792, 2177], [292, 2170]]) g(w[0], w[1], 100, .42);
     this.flies = Array.from({ length: 9 }, (_, i) => { const f = g(610 + (i * 71) % 230, 250 + (i * 47) % 190, 20, .9); f.home = [f.x, f.y, i]; return f; });
   }
   lit(part, quick) {
@@ -118,17 +118,18 @@ class Town extends Phaser.Scene {
     const pin = this.pinPics.find(i => Math.abs(x - i.x) < i.displayWidth * .6 && y > i.y - i.displayHeight && y < i.y + 8); if (pin && !this.whole) return pinCard(pin.pin); if (pin) { this.jump(...nearest(pin.pin.x, pin.pin.y + 14)); setZoom(2); return; }
     if (this.whole) { const place = Object.entries(PLACE_AT).find(([, r]) => inn(r)), to = place ? PLACES[place[0]].spot : nearest(x, y); this.jump(...to); setZoom(2); return; }
     for (const id in this.people) { const b = this.people[id]; if (!b.inn && Math.abs(x - b.x) < 34 && y > b.y - 118 && y < b.y + 10) return this.meet(id); }
-    if (inn([690, 296, 120, 74])) return this.go(750, 380, () => sit('bench')); if (inn([560, 268, 140, 150])) return this.go(630, 432, () => sit('swing')); if (inn([655, 1630, 150, 96])) return this.go(730, 1744, () => sit('picnic')); if (inn([746, 832, 136, 136])) return this.go(730, 900, garden);
+    if (inn([690, 296, 120, 74])) return this.go(750, 380, () => sit('bench')); if (inn([560, 268, 140, 150])) return this.go(630, 432, () => sit('swing')); if (inn([655, 1630, 150, 96])) return this.go(730, 1744, () => sit('picnic')); if (inn([242, 2100, 100, 140])) return this.go(...ATMSPOT, () => ACTIONS.atm()); if (inn([85, 2100, 130, 140])) return this.go(...BOARDSPOT, () => ACTIONS.board()); if (inn([746, 832, 136, 136])) return this.go(730, 900, garden);
     for (const [k, r] of Object.entries(PLACE_AT)) if (inn(r)) return this.go(...PLACES[k].spot, () => visit(k));
     this.go(x, y);
   }
   near() { // what's within reach, for people walking with the joystick or keys
     const m = this.me; if (m.sit || m.path.length || this.whole || placing) return null; const d = p => Math.hypot(p[0] - m.x, p[1] - m.y); let best = null, bd = 74; for (const p of st.pins) if (!p.done && d([p.x, p.y]) < 34) return { say: 'Read your pin', full: 'Read your pin: ' + p.text, run: () => pinCard(p) };
     for (const id in this.people) { const b = this.people[id]; if (id === st.pal && st.company) continue; if (!b.inn && d([b.x, b.y]) < bd) { bd = d([b.x, b.y]); best = { say: `Talk to ${b.tag.text}`, run: () => talk(id) }; } }
-    for (const [s, p, run, full] of [['Open the farm plots', PLACES.farm.spot, () => visit('farm')], ['Go inside', PLACES.mill.spot, () => visit('mill'), 'Go into the small mill'], ['Go inside', PLACES.bakery.spot, () => visit('bakery'), 'Go into the bakery'], ['Go inside', PLACES.market.spot, () => visit('market'), 'Go into the small market'], ['Your front step', PLACES.home.spot, home], ['Your garden', [730, 900], () => ACTIONS.garden()], ['Go inside', PLACES.cafe.spot, () => visit('cafe'), 'Go into the corner café'], ['Sit at the table', [730, 1744], () => sit('picnic')], ['Sit on the bench', [750, 384], () => sit('bench')], ['Use the swing', [630, 436], () => sit('swing')]]) if (d(p) < bd) { bd = d(p); best = { say: s, full, run }; } return best;
+    for (const [s, p, run, full] of [['Open the farm plots', PLACES.farm.spot, () => visit('farm')], ['Go inside', PLACES.mill.spot, () => visit('mill'), 'Go into the small mill'], ['Go inside', PLACES.bakery.spot, () => visit('bakery'), 'Go into the bakery'], ['Go inside', PLACES.market.spot, () => visit('market'), 'Go into the small market'], ['Your front step', PLACES.home.spot, home], ['Your garden', [730, 900], () => ACTIONS.garden()], ['Go inside', PLACES.cafe.spot, () => visit('cafe'), 'Go into the corner café'], ['Go inside', PLACES.bank.spot, () => visit('bank'), 'Go into the small bank'], ['Use the ATM', ATMSPOT, () => ACTIONS.atm()], ['Notice board', BOARDSPOT, () => ACTIONS.board(), 'Read the notice board'], ['Sit at the table', [730, 1744], () => sit('picnic')], ['Sit on the bench', [750, 384], () => sit('bench')], ['Use the swing', [630, 436], () => sit('swing')]]) if (d(p) < bd) { bd = d(p); best = { say: s, full, run }; } return best;
   }
 }
-const PLACE_AT = { farm: [22, 6, 332, 430], mill: [70, 520, 240, 290], bakery: [40, 1020, 300, 275], market: [560, 1020, 300, 275], home: [565, 526, 290, 280], park: [596, 60, 244, 180], cafe: [40, 1490, 300, 275] };
+const ATMSPOT = [292, 2282], BOARDSPOT = [150, 2282];
+const PLACE_AT = { farm: [22, 6, 332, 430], mill: [70, 520, 240, 290], bakery: [40, 1020, 300, 275], market: [560, 1020, 300, 275], home: [565, 526, 290, 280], park: [596, 60, 244, 180], cafe: [40, 1490, 300, 275], bank: [560, 1968, 300, 275] };
 const id2place = id => ({ kofi: 'cafe', bea: 'cafe' })[id] || Object.keys(PLACES).find(k => PLACES[k].who === id);
 
 async function figure(set, key, look) {
@@ -137,7 +138,7 @@ async function figure(set, key, look) {
 }
 async function pictures() {
   const P = OUT[st.set.theme], set = {}, add = async (k, s, w, h, r = 2) => { set[k] = await raster(s, w, h, r); };
-  await add('ground', ground(P), W, H, 1.7); for (const [k, w, h] of [['shed', 150, 116], ['mill', 260, 290], ['bakery', 300, 280], ['market', 300, 280], ['home', 290, 280], ['bench', 120, 70], ['swing', 140, 150], ['cafe', 300, 280], ['picnic', 150, 90], ['lamp', 50, 120], ['sails', 200, 200]]) await add(k, BUILD[k](P), w, h);
+  await add('ground', ground(P), W, H, 1.7); for (const [k, w, h] of [['shed', 150, 116], ['mill', 260, 290], ['bakery', 300, 280], ['market', 300, 280], ['home', 290, 280], ['bench', 120, 70], ['swing', 140, 150], ['cafe', 300, 280], ['picnic', 150, 90], ['bank', 300, 280], ['atm', 100, 130], ['board', 130, 130], ['lamp', 50, 120], ['sails', 200, 200]]) await add(k, BUILD[k](P), w, h);
   await add('glow', svg(100, 100, '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".35" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/>'), 100, 100, 2); for (const k in PINC) await add('pin-' + k, pinArt(k), 44, 58, 3); await add('tree0', tree(P, 0), 110, 140); await add('tree1', tree(P, 1), 110, 140);
   for (const s of ['empty', 'dug', 'seeded', 'growing', 'ripe']) await add('plot-' + s, plot(s), 90, 110); await add('plot-blight', blighted(), 90, 110); for (const s of ['empty', 'seeded', 'growing']) await add(`bed-${s}-`, bed(s), 100, 100, 1.5); for (const k in CROPS) await add('bed-ripe-' + k, bed('ripe', k), 100, 100, 1.5);
   for (const k in DECOR) await add('decor-' + k, decor(k, st.flag), 100, 100, 1.5); await streetPics(add);

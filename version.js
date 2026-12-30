@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.8.2',
+  version: '0.9.0',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,17 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.0', date: 'December 29, 2026', main: 'Main Street has a small bank, if you’d like one: checking, savings, a card and an ATM.', items: [
+      'The street is longer. Past the café there’s a small bank, an ATM and a notice board.',
+      'Hollis looks after the bank, and explains things as many times as you ask.',
+      'Open a checking and a savings account in three short steps. You don’t have to, and you can close them and get every coin back.',
+      'The ATM shows every step: card, PIN, choose, and coins. As with most real ones, your card comes back before your cash, and Cancel transaction moves nothing.',
+      'Pay with cash or your card in the shops, the café and at home. If there isn’t enough, you’re told before anything is paid.',
+      'The bank gives you a pretend PIN, and the number pad lights up the next number if you get stuck.',
+      'Learn the real words as you go: deposit, withdraw, transfer, balance and transaction, each with its plain meaning beside it.',
+      'Savings earn 2 coins for every 100, each game week.',
+      'My money, in your Bag, shows what you have, moves coins between accounts, and has a statement you can search.'
+    ] },
     { version: '0.8.2', date: 'December 27, 2026', main: 'Chosen family: call close friends family, have people over, and give small gifts, if you’d like.', items: [
       'When someone is a close friend, you can call them family, with any word you like.',
       'Have one to four people over for a meal, a board game or a quiet evening. It ends when you say so.',

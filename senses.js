@@ -3,7 +3,7 @@ const TUNES = { gentle: 'Gentle notes', box: 'Music box', slow: 'Slow and deep',
 const REMIND = { off: 'Off', m20: 'Every 20 minutes', m40: 'Every 40 minutes' }, HOWSTEPS = { bar: 'A bar', list: 'A checklist' }, ONOFF = { on: 'On', off: 'Off' };
 const SENSE0 = { tune: 'gentle', town: 20, cam: 'smooth', effects: 'on', soften: 'on', remind: 'off', remindlist: 'off', stepsas: 'bar' };
 const cleanSenses = (s, is, num) => ({ tune: is(s.tune, TUNES, 'gentle'), town: num(s.town, 0, 100, 20), cam: is(s.cam, CAMS, 'smooth'), effects: is(s.effects, ONOFF, 'on'), soften: is(s.soften, ONOFF, 'on'), remind: is(s.remind, REMIND, 'off'), remindlist: is(s.remindlist, ONOFF, 'off'), stepsas: is(s.stepsas, HOWSTEPS, 'bar') });
-const CALMAT = ['mill', 'bakery', 'market', 'cafe'];
+const CALMAT = ['mill', 'bakery', 'market', 'cafe', 'bank'];
 const cleanCalm = o => { const f = {}; for (const k of CALMAT) { const c = o?.[k], v = {}; for (const x of ['light', 'hush', 'quiet']) if (c?.[x] === true && (x !== 'quiet' || k === 'market')) v[x] = true; if (Object.keys(v).length) f[k] = v; } return f; };
 const cleanList = L => (Array.isArray(L) ? L : []).filter(x => x && typeof x.t === 'string' && x.t.trim()).slice(0, 30).map(x => ({ id: String(x.id || newId()).slice(0, 60), t: x.t.trim().slice(0, 100), done: !!x.done }));
 

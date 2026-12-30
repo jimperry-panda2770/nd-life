@@ -1,6 +1,24 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.0': [
+    ['find', 'Walk past the café to the end of the street, or open the Map and tap the small bank.', 'You find a bank, an ATM and a notice board. Nothing is in the way.'],
+    ['none', 'Before opening an account, buy something and open <b>My money</b> in your Bag.', 'Everything works as it did before, with all your coins with you.'],
+    ['open', 'In the bank, tap <b>Open an account</b> and follow the steps.', 'It’s short, and it’s clear what each step is for.'],
+    ['words', 'Tap <b>What the words mean</b>.', 'The words are easy to understand.'],
+    ['real', 'Look for the bank words Deposit, Withdraw, Transfer and Balance as you use the bank and the ATM.', 'Each one is explained where you see it.'],
+    ['card', 'In the shop, use <b>Pay with</b> to choose Card, then buy something.', 'The coins leave checking, and your cash stays the same.'],
+    ['short', 'Try to buy something that costs more than you have on your card.', 'You’re told kindly, and nothing is taken.'],
+    ['atm', 'Use the ATM to take out some cash.', 'One thing at a time, and the PIN is easy to see.'],
+    ['steps', 'At the ATM, withdraw some cash. Watch the card go in, the card come back, and then the coins come out. Then try <b>Deposit</b>.', 'The moving pictures help, and nothing moves too fast.'],
+    ['hint', 'At the ATM’s number pad, wait a few seconds, or type a wrong number.', 'The next number to press lights up. It’s easy to see, but not distracting.'],
+    ['cancel', 'Start again at the ATM, and tap <b>Cancel transaction</b> partway through.', 'Your card comes back, and it’s clear that no coins have moved.'],
+    ['quick', 'In My money, open <b>My card and pretend PIN</b> and set Using the ATM to Quick. Then use the ATM again.', 'It takes fewer taps, and still works.'],
+    ['move', 'In My money, tap <b>Transfer: move coins between accounts</b>, and move some to savings.', 'The before and now numbers are right.'],
+    ['list', 'Open your <b>Statement</b> and search for something you bought.', 'It’s there, with the right number.'],
+    ['chat', 'Talk to Hollis about anything.', 'They sound like a person, and different from everyone else.'],
+    ['read', 'Try the read aloud button in the bank and at the ATM.', 'It reads in an order that makes sense.']
+  ],
   '0.8.2': [
     ['over', 'At home, tap <b>Have people over</b>. Invite your helper, and pick something to do.', 'They come over, and it’s clear what to tap next.'],
     ['four', 'If you have enough friends and guides, invite four people.', 'Everyone fits in the picture.'],

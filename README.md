@@ -33,6 +33,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `friends.js`: friendship, invitations, things to do together and introductions
 - `guides.js`: the family guide and second guide, their hours, and what they say
 - `family.js`: chosen family, having people over, and gifts
+- `bank.js`: the bank, paying with cash or a card, the ATM, the statement and the notice board
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser
