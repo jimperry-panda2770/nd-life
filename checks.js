@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.10': [
+    ['plant', 'At the farm, tap <b>What I’m planting</b> and choose something new. Plant it, water it and pick it.', 'The plot shows what you chose, and picking it says how much you got.'],
+    ['mixed', 'Plant different things on different plots, then tap <b>Do the next step on every plot</b>.', 'Each plot keeps its own crop.'],
+    ['mill', 'Take oats or corn to the small mill and tap <b>Roll oats</b> or <b>Grind corn</b>.', 'It’s the same steps as flour, and you get two bags of something new.'],
+    ['sellnew', 'At the small market, tap <b>Sell crops or flour</b>.', 'You can sell everything you’ve grown or milled.'],
+    ['wheat', 'Grow wheat, mill it and bake bread.', 'It all works the same as before.'],
+    ['askbig', 'Buy something for more than 50 coins, or share a loaf of your bread.', 'The game asks first. <b>Not now</b> changes nothing.'],
+    ['askset', 'In Settings, under Comfort and reminders, try each choice for <b>Ask before I buy, sell or give</b>.', 'Never doesn’t ask, and Always asks every time.'],
+    ['eatoff', 'In Settings, turn off <b>Show people eating</b>, then sit at the café with food.', 'The food is on the table, and nobody is shown eating.'],
+    ['search', 'Open <b>How the game works</b> and search for a word, such as corn.', 'Only parts with that word come up.']
+  ],
   '0.9.9': [
     ['swing', 'Sit on a swing in the quiet park and tap <b>Ask someone to swing with me</b>. Choose someone.', 'They take the other swing and say something. If they say maybe later, you can ask someone else.'],
     ['swingalone', 'While you’re swinging together, tap <b>I’d like to swing alone</b>.', 'They get off, and you keep swinging.'],

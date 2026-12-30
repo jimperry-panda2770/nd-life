@@ -6,7 +6,7 @@
    Load version.js and working.js first. qrcode.js is optional. */
 'use strict';
 self.Kit = (() => {
-  const VERSION = '2.2.0';
+  const VERSION = '2.2.1';
   const $ = (selector, within = document) => within.querySelector(selector);
 
   /* ---------- Words that are safe to put into a page ---------- */
@@ -352,10 +352,13 @@ self.Kit = (() => {
   function help(topics, lead = '', extra = []) {
     open('Help', `<p class="ver" data-read="${safe(APP.name)}, version ${esc(APP.version)}">Version ${esc(APP.version)}</p><label class="field"><span class="sr">Search Help</span><input id="hs" type="search" placeholder="Search Help" autocomplete="off"></label><div id="hl">${lead}${topics.map(([title, body]) => `<details class="topic" name="help"><summary>${title}</summary>${body.map(p => `<p>${p}</p>`).join('')}</details>`).join('')}${row('news', 'What’s new', 'news')}</div><p id="hn" class="soft" hidden>Nothing found. Try a different word.</p>`);
     const list = $('#hl', sheet), all = list.innerHTML, news = APP.notes.flatMap(n => itemsOf(n).map(t => [`Version ${n.version}`, t])), everything = [...topics, ...extra, ...(value(APP.helpExtra) || [])];
+    // Only the words people see. A <template> reads the writing without showing it or running anything in it.
+    const plain = html => { const box = document.createElement('template'); box.innerHTML = html; return box.content.textContent.toLowerCase(); };
+    const words = everything.map(([title, body]) => plain(`<p>${title}</p> ${body.map(p => `<p>${p}</p>`).join(' ')}`));
     $('#hs', sheet).addEventListener('input', event => {
       const wanted = event.target.value.trim().toLowerCase();
       if (!wanted) { list.innerHTML = all; $('#hn').hidden = true; return; }
-      const hits = everything.filter(([title, body]) => `${title} ${body.join(' ')}`.replace(/<[^>]+>/g, '').toLowerCase().includes(wanted)), inNews = news.filter(([, t]) => t.toLowerCase().includes(wanted));
+      const hits = everything.filter((_, i) => words[i].includes(wanted)), inNews = news.filter(([, t]) => t.toLowerCase().includes(wanted));
       list.innerHTML = hits.map(([title, body]) => `<h3>${title}</h3>${body.map(p => `<p>${p}</p>`).join('')}`).join('') + inNews.map(([title, t]) => `<h3>${esc(title)}</h3><p>${esc(t)}</p>`).join('');
       const count = hits.length + inNews.length; $('#hn').hidden = count > 0; say(count ? `${count} found` : 'Nothing found');
     });

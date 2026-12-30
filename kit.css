@@ -1,4 +1,4 @@
-/* kit.css: looks for kit.js, working.js and beta.js. Part of the shared kit 2.2.0. NEVER edit it inside an app.
+/* kit.css: looks for kit.js, working.js and beta.js. Part of the shared kit 2.2.1. NEVER edit it inside an app.
    An app gives its own colors in its own styles, on :root. Each has a fallback, the color names in the template's styles.css:
      --kit-bg     behind the sheet      --card      --kit-main    main buttons               --acc
      --kit-ink    words                 --ink       --kit-on      words on main buttons      --accI
@@ -106,7 +106,7 @@ html[data-voice=no] :is([data-do=read], [data-k=read], .needs-voice) { display: 
 /* The picture of the screen that can go with feedback */
 #kfeed .shot { display: flex; align-items: center; gap: .7rem; }
 #kfeed .shot .check { flex: 1; }
-#kfeed .thumb { flex: none; padding: 0; border: 2px solid var(--e); border-radius: 8px; overflow: hidden; background: none; }
+#kfeed .thumb { flex: none; display: grid; place-items: center; min-width: 48px; padding: 0; border: 2px solid var(--e); border-radius: 8px; overflow: hidden; background: none; }
 #kfeed .thumb img { display: block; width: auto; max-width: 7rem; height: 3.6rem; object-fit: cover; }
 #kfeed .thumb.big { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: .4rem; border: 0; border-radius: 0; background: var(--p); }
 #kfeed .thumb.big img { max-width: 100%; height: 100%; min-height: 0; object-fit: contain; }

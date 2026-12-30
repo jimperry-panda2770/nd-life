@@ -80,7 +80,7 @@ class Town extends Phaser.Scene {
   look(x, y) { const c = this.cameras.main, [bx, by] = this.bound(x, y); c.scrollX = bx - c.width / 2; c.scrollY = by - c.height / 2; }
   drag(dx, dy) { const c = this.cameras.main; this.roam = true; this.look(c.scrollX + c.width / 2 - dx / this.z, c.scrollY + c.height / 2 - dy / this.z); }
   dress() { // show the farm, garden and front step as they are now
-    this.plots.forEach((p, i) => p.setTexture(st.plots[i].b ? 'plot-blight' : 'plot-' + stage(st.plots[i], growMs())).setDisplaySize(88, 112)); this.beds.forEach((p, i) => { const s = stage(st.beds[i], growMs()); p.setTexture(s === 'ripe' ? 'bed-ripe-' + st.beds[i].k : `bed-${s === 'dug' ? 'empty' : s}-`).setDisplaySize(52, 52); });
+    this.plots.forEach((p, i) => p.setTexture(st.plots[i].b ? 'plot-blight' : 'plot-' + stage(st.plots[i], growMs()) + (st.plots[i].k && stage(st.plots[i], growMs()) === 'ripe' ? '-' + st.plots[i].k : '')).setDisplaySize(88, 112)); this.beds.forEach((p, i) => { const s = stage(st.beds[i], growMs()); p.setTexture(s === 'ripe' ? 'bed-ripe-' + st.beds[i].k : `bed-${s === 'dug' ? 'empty' : s}-`).setDisplaySize(52, 52); });
     for (const k in this.decor) this.decor[k].setVisible(!!st.out[k]);
   }
   walk(b, to, then) { b.path = route([b.x, b.y], to); b.then = then || null; if (!b.path.length && then) { b.then = null; then(); } }
@@ -146,7 +146,7 @@ async function pictures() {
   const P = OUT[st.set.theme], set = {}, add = async (k, s, w, h, r = 2) => { set[k] = await raster(s, w, h, r); };
   await add('ground', ground(P), W, H, 1.7); for (const [k, w, h] of [['shed', 150, 116], ['mill', 260, 290], ['bakery', 300, 280], ['market', 300, 280], ['home', 290, 280], ['bench', 120, 70], ['swing', 184, 150], ['ramp', 130, 56], ['cafe', 300, 280], ['picnic', 150, 90], ['bank', 300, 280], ['atm', 100, 130], ['board', 130, 130], ['lamp', 50, 120], ['sails', 200, 200]]) await add(k, BUILD[k](P), w, h);
   await add('swing-space', BUILD.swing(P, true), 184, 150); await add('glow', svg(100, 100, '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".35" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/>'), 100, 100, 2); for (const k in PINC) await add('pin-' + k, pinArt(k), 44, 58, 3); await add('tree0', tree(P, 0), 110, 140); await add('tree1', tree(P, 1), 110, 140);
-  for (const s of ['empty', 'dug', 'seeded', 'growing', 'ripe']) await add('plot-' + s, plot(s), 90, 110); await add('plot-blight', blighted(), 90, 110); for (const s of ['empty', 'seeded', 'growing']) await add(`bed-${s}-`, bed(s), 100, 100, 1.5); for (const k in CROPS) await add('bed-ripe-' + k, bed('ripe', k), 100, 100, 1.5);
+  for (const s of ['empty', 'dug', 'seeded', 'growing', 'ripe']) await add('plot-' + s, plot(s), 90, 110); for (const k in PLANT) await add('plot-ripe-' + k, plot('ripe', k), 90, 110); await add('plot-blight', blighted(), 90, 110); for (const s of ['empty', 'seeded', 'growing']) await add(`bed-${s}-`, bed(s), 100, 100, 1.5); for (const k in CROPS) await add('bed-ripe-' + k, bed('ripe', k), 100, 100, 1.5);
   for (const k in DECOR) await add('decor-' + k, decor(k, st.flag), 100, 100, 1.5); await streetPics(add);
   await figure(set, 'me', st.look); await Promise.all(myGuides().map(g => figure(set, g, guideOf(g).look))); await Promise.all(Object.keys(PEOPLE).map(id => figure(set, id, PEOPLE[id].look))); return set;
 }

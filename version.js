@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.9',
+  version: '0.9.10',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,14 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.10', date: 'December 30, 2026', main: 'Grow oats, corn, lettuce, tomatoes and carrots, and be asked before big things happen.', items: [
+      'At the farm, tap What I’m planting to choose from six crops. Wheat is still there. They all take the same time and sell for the same.',
+      'The small mill can turn oats into rolled oats, and corn into cornmeal, with the same steps as flour.',
+      'Teo at the small market buys all of it. Your Bag shows what you have.',
+      'Before you buy, sell or give something big, the game asks first. Big things means more than 50 coins, or giving something away for good. In Settings, under Comfort and reminders, choose Never, Big things or Always.',
+      'You can turn off Show people eating in Settings, under Light, movement and people.',
+      'Searching Help only finds words you can see, and the small picture in Feedback is easier to tap.'
+    ] },
     { version: '0.9.9', date: 'December 30, 2026', main: 'Swing next to a friend, eat together, and ask your helper to join you on the sofa.', items: [
       'On the swings, tap Ask someone to swing with me. They take the swing next to yours. They might say maybe later, and you can go back to swinging alone at any time.',
       'If you use a wheelchair, you keep the swing that suits you. Your friend takes the other one, or stays right beside you.',
