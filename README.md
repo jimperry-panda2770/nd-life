@@ -34,6 +34,9 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `guides.js`: the family guide and second guide, their hours, and what they say
 - `family.js`: chosen family, having people over, and gifts
 - `bank.js`: the bank, paying with cash or a card, the ATM, the statement and the notice board
+- `bike.js`: the bicycle, tricycle and hand cycle
+- `budget.js`: jars, saving goals, talking a purchase over, and practice at spotting tricks
+- `prices.js`: changing prices, costs, the player’s own price, and savings interest that moves
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser

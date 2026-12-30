@@ -1,6 +1,32 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.3': [
+    ['off', 'Before turning anything on, make and sell some bread.', 'It all works, and pays, just as it did before.'],
+    ['on', 'In Settings, under Work and pace, turn on <b>Changing prices</b>.', 'It’s clear what it does.'],
+    ['cost', 'Plant wheat, and make flour and bread.', 'You can see what each step costs, and it seems fair.'],
+    ['high', 'In My money, open <b>Prices</b> and choose a high price. Then sell some bread.', 'About half sells, and the rest is back on your shelf.'],
+    ['low', 'Now choose a low price, and sell again.', 'It sells right away.'],
+    ['news', 'Sleep until morning a few times, and read the notice board.', 'It explains the change before it happens, in plain words.'],
+    ['none', 'Spend all your coins, then plant some wheat.', 'Somebody shares seeds with you, and you can carry on.'],
+    ['back', 'Turn Changing prices off again.', 'Every price is back to usual.'],
+    ['stars', 'In Settings, choose the largest text. Then open Feedback.', 'All five stars are on one row.']
+  ],
+  '0.9.2': [
+    ['plan', 'In your Bag, open My money, then <b>My budget</b>, and pick a plan.', 'It’s clear what the jars are for.'],
+    ['sell', 'Sell some bread, then look at the jars again.', 'The coins went in the jars the way you chose.'],
+    ['over', 'Spend more than a jar has.', 'You’re told, kindly, and you can still buy it.'],
+    ['goal', 'In <b>Saving goals</b>, pick a goal and add some coins.', 'It’s easy, and you can see how far there is to go.'],
+    ['out', 'Take some coins back out of your goal.', 'They come back to you, and none are missing.'],
+    ['bike', 'In the shop, open <b>Bicycles</b> and try each kind and color.', 'There’s one you’d like to ride.'],
+    ['ride', 'Get one, and ride it around the street.', 'It’s faster, and still easy to control.'],
+    ['walk', 'In your Bag, tap <b>Walk instead</b>.', 'You’re walking, and you still have your bicycle.'],
+    ['talk', 'In the shop, tap Talk it over.', 'It helps you think, and doesn’t tell you what to do.'],
+    ['trick', 'In My money, open <b>Practice: spot the trick</b> and try a few.', 'You learn something, and it never makes you feel silly.']
+  ],
+  '0.9.1': [
+    ['comment', 'In Feedback, choose <b>Comment</b> and tell us something you like about the game.', 'It sends, and says thank you.']
+  ],
   '0.9.0': [
     ['find', 'Walk past the café to the end of the street, or open the Map and tap the small bank.', 'You find a bank, an ATM and a notice board. Nothing is in the way.'],
     ['none', 'Before opening an account, buy something and open <b>My money</b> in your Bag.', 'Everything works as it did before, with all your coins with you.'],

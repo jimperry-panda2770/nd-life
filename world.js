@@ -82,18 +82,18 @@ class Town extends Phaser.Scene {
     for (const k in this.decor) this.decor[k].setVisible(!!st.out[k]);
   }
   walk(b, to, then) { b.path = route([b.x, b.y], to); b.then = then || null; if (!b.path.length && then) { b.then = null; then(); } }
-  go(x, y, then) { const t = nearest(x, y); stand(); this.roam = false; this.walk(this.me, t, then); let L = 0, p = [this.me.x, this.me.y]; for (const q of this.me.path) { L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } this.me.speed = Math.min(480, Math.max(155, L / 3)); this.dot.setPosition(...t).setVisible(true); }
+  go(x, y, then) { const t = nearest(x, y); stand(); this.roam = false; this.walk(this.me, t, then); let L = 0, p = [this.me.x, this.me.y]; for (const q of this.me.path) { L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } this.me.speed = Math.min(480, Math.max(155, L / 3)) * (riding() ? BIKESPEED : 1); this.dot.setPosition(...t).setVisible(true); }
   jump(x, y) { stand(); this.roam = false; this.me.speed = 155; Object.assign(this.me, { x, y, path: [], then: null }); st.pos = [x, y]; const h = this.people[st.pal]; if (st.company && h) { h.inn = false; [h.x, h.y] = nearest(x + 50, y + 16); h.path = []; } this.dot.setVisible(false); this.place(this.me, 0); this.look(x, y - 30); }
   meet(id) { const b = this.people[id]; b.path = []; b.wait = 30000; const side = this.me.x < b.x ? -52 : 52; this.go(b.x + side, b.y + 6, () => { b.face = 'front'; talk(id); }); }
   place(b, dt) {
     let vx = 0, vy = 0; if (b.path.length) { const t = b.path[0], dx = t[0] - b.x, dy = t[1] - b.y, d = Math.hypot(dx, dy), m = b.speed * dt / 1000; if (d <= m || d < 1) { [b.x, b.y] = t; b.path.shift(); if (!b.path.length) { const f = b.then; b.then = null; f?.(); } } else { vx = dx / d; vy = dy / d; b.x += vx * m; b.y += vy * m; } }
     const moving = vx || vy || b.push; b.push = 0; if (moving) { b.step += dt; if (Math.abs(vy) > .5) b.face = vy < 0 ? 'back' : 'front'; else if (vx) b.face = 'front'; } else b.step = 0;
-    const f = b.sit ? 'frontS' : b.face + (moving && !still() ? [1, 0, 2, 0][Math.floor(b.step / 150) % 4] : 0); if (b.tex !== f) { b.tex = f; b.pic.setTexture(b.key + '-' + f).setDisplaySize(72, 117); }
+    const bike = b === this.me && !b.sit && riding() && this.textures.exists('me-ride1'), f = b.sit ? 'frontS' : bike ? 'ride' + (moving && !still() ? Math.floor(b.step / 190) % 2 : 0) : b.face + (moving && !still() ? [1, 0, 2, 0][Math.floor(b.step / 150) % 4] : 0); if (b.tex !== f) { b.tex = f; b.pic.setTexture(b.key + '-' + f).setDisplaySize(...(bike ? [135, 135] : [72, 117])); }
     b.pic.setPosition(b.x, b.y + (b.lift || 0)).setDepth(b.y + (b.sit ? 400 : 0)); if (vx) b.pic.setFlipX(vx < -.2); return moving;
   }
   update(t, dt) {
     dt = Math.min(dt, 60); const me = this.me, v = keysNow();
-    if (v[0] || v[1]) { if (me.sit) stand(); this.roam = false; me.speed = 175; me.path = []; me.then = null; this.dot.setVisible(false); const m = me.speed * dt / 1000, nx = me.x + v[0] * m, ny = me.y + v[1] * m; if (free(nx, me.y)) me.x = nx; if (free(me.x, ny)) me.y = ny; me.push = 1; me.face = v[1] < -.5 ? 'back' : 'front'; if (v[0]) me.pic.setFlipX(v[0] < -.2); }
+    if (v[0] || v[1]) { if (me.sit) stand(); this.roam = false; me.speed = 175 * (riding() ? BIKESPEED : 1); me.path = []; me.then = null; this.dot.setVisible(false); const m = me.speed * dt / 1000, nx = me.x + v[0] * m, ny = me.y + v[1] * m; if (free(nx, me.y)) me.x = nx; if (free(me.x, ny)) me.y = ny; me.push = 1; me.face = v[1] < -.5 ? 'back' : 'front'; if (v[0]) me.pic.setFlipX(v[0] < -.2); }
     this.place(me, dt); if (!me.path.length) this.dot.setVisible(false); st.pos = [Math.round(me.x), Math.round(me.y)];
     if (me.swing && !still()) { me.lift = Math.sin(t / 700) * -6 - 6; me.pic.setAngle(Math.sin(t / 700) * (calm() ? 3 : 7)); } else me.pic.setAngle(0);
     for (const id in this.people) {
@@ -134,6 +134,7 @@ const id2place = id => ({ kofi: 'cafe', bea: 'cafe' })[id] || Object.keys(PLACES
 
 async function figure(set, key, look) {
   const jobs = []; for (const back of [false, true]) for (const step of [0, 1, 2]) jobs.push([key + (back ? '-back' : '-front') + step, person(look, { back, step })]); jobs.push([key + '-frontS', person(look, { sit: true })]);
+  const bike = key === 'me' && st.bike && { ...st.bike }; if (bike) for (const s of [0, 1]) set['me-ride' + s] = await raster(rideArt(look, bike, s), 150, 150, 2); // a copy, since it can be returned while this is drawing
   await Promise.all(jobs.map(async ([k, s]) => { set[k] = await raster(s, 80, 130, 2); }));
 }
 async function pictures() {
