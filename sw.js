@@ -1,7 +1,7 @@
 // Keeps the game working without a signal, and holds an update back until the player says yes.
 importScripts('version.js');
 const PREFIX = APP.id + '-', CACHE = PREFIX + APP.version;
-const FILES = ['./', 'index.html', 'kit.css', 'style.css', 'theme.js', 'version.js', 'checks.js', 'kit.js', 'working.js', 'working.css', 'vote.js', 'vote.css', 'back.css', 'beta.js', 'art.js', 'looks.js', 'wardrobe.js', 'data.js', 'chats.js', 'phaser.min.js', 'world.js', 'pins.js', 'journal.js', 'days.js', 'home.js', 'cafe.js', 'senses.js', 'street.js', 'snags.js', 'friends.js', 'guides.js', 'family.js', 'bank.js', 'bike.js', 'budget.js', 'prices.js', 'seats.js', 'screens.js', 'game.js', 'chat.js', 'back.js', 'qr.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fredoka.woff2',
+const FILES = ['./', 'index.html', 'kit.css', 'style.css', 'theme.js', 'version.js', 'checks.js', 'kit.js', 'names.js', 'snapshot.js', 'working.js', 'working.css', 'vote.js', 'vote.css', 'back.css', 'beta.js', 'art.js', 'looks.js', 'wardrobe.js', 'data.js', 'chats.js', 'phaser.min.js', 'world.js', 'pins.js', 'journal.js', 'days.js', 'home.js', 'cafe.js', 'senses.js', 'street.js', 'snags.js', 'friends.js', 'guides.js', 'family.js', 'bank.js', 'bike.js', 'budget.js', 'prices.js', 'seats.js', 'screens.js', 'game.js', 'chat.js', 'back.js', 'qr.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fredoka.woff2',
   'font-figtree.woff2', 'font-lexend.woff2', 'font-atkinson-400.woff2', 'font-atkinson-700.woff2'];
 
 self.addEventListener('install', e => e.waitUntil(

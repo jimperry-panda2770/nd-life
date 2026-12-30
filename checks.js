@@ -1,6 +1,15 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
-APP.checks = {
+APP.tests = {
+  '0.9.8': [
+    ['picture', 'Open <b>Settings</b>, then tap the speech bubble. Tick <b>Add this picture of the screen</b> and tap the picture.', 'You see all of it, with anything private covered. Nothing is sent until you tap Send.'],
+    ['private', 'Open <b>Your look</b> or <b>My list</b>, then tap the speech bubble and look at the picture.', 'Your name, your drawing and what you typed are covered.'],
+    ['street', 'On the street, tap the speech bubble.', 'Feedback opens with no picture.'],
+    ['send', 'Send a comment with a picture.', 'It says it was sent, then you can choose <b>Send another</b> or Done.'],
+    ['choices', 'In Settings, open each part and change a few choices.', 'The buttons are easy to read and tap, at the text size you use.'],
+    ['aloud', 'Tap the letter A with sound waves on a few screens, and press what someone says.', 'It reads at the speed you chose in Settings, and stops when you tap again.'],
+    ['saved', 'Look at your coins, your look, My Journal and your bank after updating.', 'Everything is just as it was.']
+  ],
   '0.9.7': [
     ['ramps', 'Walk to a few buildings and look at their front doors.', 'Each one has a wide door and a ramp.'],
     ['chair', 'In Your look, under <b>Support</b>, choose <b>Wheelchair</b>. Then sit on the bench.', 'It asks how you’d like to sit, and both choices make sense.'],

@@ -11,7 +11,7 @@ This is an early test version. It's on the [app list](https://jimperry-panda2770
 
 ## Privacy
 
-The game, name, look and journal stay on each phone. There are no accounts, ads or tracking. Feedback is sent only when someone taps Send: stars, a comment, the app's version and a random number for that phone. Never put backup files or anyone's name in this repository.
+The game, name, look and journal stay on each phone. There are no accounts, ads or tracking. Feedback is sent only when someone taps Send: stars, a comment, a picture of the screen if they tick it (private parts are covered), the app's version and a random number for that phone. Never put backup files or anyone's name in this repository.
 
 ## Updating it
 
@@ -37,12 +37,9 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `bike.js`: the bicycle, tricycle and hand cycle
 - `budget.js`: jars, saving goals, talking a purchase over, and practice at spotting tricks
 - `prices.js`: changing prices, costs, the player’s own price, and savings interest that moves
-- `vote.js`, `vote.css`: Vote on ideas. The list comes from the App Feedback script. The same in every app that has it, so never changed here
-- `working.js`, `working.css`: the message shown while something is being sent. The same in every app
 - `seats.js`: sitting down with a wheelchair or another aid, and the helper beside you, see-through or away
 - `theme.js`: the saved colors and text size, put on before anything is drawn
 - `screens.js`: System, Light and Dark, Feedback over any screen, and what the phone's Back button does
-- `back.js`, `back.css`: the phone's Back button, from the shared kit in PWA-Template. Never changed here
 - `version.js`: the version number, What's new notes and the feedback address
 - `game.js`: saving, jobs, help and every screen
 - `world.js`: the street, drawn with Phaser
@@ -52,7 +49,8 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `pins.js`: pins and their list
 - `data.js`: people, places and everything they say
 - `art.js`: all the pictures, drawn in code
-- `kit.js`, `kit.css`: parts shared with Jim's other apps
+- `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.0. Never changed here
+- `names.js`: the kit's names this game uses, its own icons, and its short messages
 - `qr.svg`: the code people scan to open the game
 - `sw.js`, `manifest.webmanifest`, `icon-` files: installing, updates and playing without a signal
 - `phaser.min.js`: Phaser 4.3.0
