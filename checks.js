@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.3': [
+    ['off', 'Before turning anything on, make and sell some bread.', 'It all works, and pays, just as it did before.'],
+    ['on', 'In Settings, under Work and pace, turn on <b>Changing prices</b>.', 'It’s clear what it does.'],
+    ['cost', 'Plant wheat, and make flour and bread.', 'You can see what each step costs, and it seems fair.'],
+    ['high', 'In My money, open <b>Prices</b> and choose a high price. Then sell some bread.', 'About half sells, and the rest is back on your shelf.'],
+    ['low', 'Now choose a low price, and sell again.', 'It sells right away.'],
+    ['news', 'Sleep until morning a few times, and read the notice board.', 'It explains the change before it happens, in plain words.'],
+    ['none', 'Spend all your coins, then plant some wheat.', 'Somebody shares seeds with you, and you can carry on.'],
+    ['back', 'Turn Changing prices off again.', 'Every price is back to usual.'],
+    ['stars', 'In Settings, choose the largest text. Then open Feedback.', 'All five stars are on one row.']
+  ],
   '0.9.2': [
     ['plan', 'In your Bag, open My money, then <b>My budget</b>, and pick a plan.', 'It’s clear what the jars are for.'],
     ['sell', 'Sell some bread, then look at the jars again.', 'The coins went in the jars the way you chose.'],

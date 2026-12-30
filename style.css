@@ -130,3 +130,4 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .msg5{border:2px solid var(--line);border-left:6px solid var(--sun);border-radius:.4rem 1.1rem 1.1rem 1.1rem;padding:.7rem .9rem;background:var(--tint)}#sheet .msg5 p{margin:.2rem 0 0}#sheet select{width:100%;min-height:3rem;font:inherit;padding:.4rem .6rem;border:2px solid var(--e);border-radius:.9rem;background:var(--tint);color:var(--ink)}
 :root:is([data-t=xl],[data-t=xxl]) .tiles.jars{grid-template-columns:repeat(2,minmax(0,1fr))}:root:is([data-t=xl],[data-t=xxl]) .goal{grid-template-columns:1fr}:root:is([data-t=xl],[data-t=xxl]) .goal .gp svg{margin:0 auto;width:auto;height:5rem}
 #sheet .body p,#sheet .body li{overflow-wrap:anywhere}
+.px4 td{white-space:nowrap}.px4 td:last-child{width:5.4rem}:root .sums.px4 small{display:inline-block;min-width:2.4rem;margin-left:.3rem}.px4 td:last-child:not(:has(small)){padding-right:3.1rem}.px4 th:last-child{padding-right:2.6rem}

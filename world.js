@@ -134,7 +134,7 @@ const id2place = id => ({ kofi: 'cafe', bea: 'cafe' })[id] || Object.keys(PLACES
 
 async function figure(set, key, look) {
   const jobs = []; for (const back of [false, true]) for (const step of [0, 1, 2]) jobs.push([key + (back ? '-back' : '-front') + step, person(look, { back, step })]); jobs.push([key + '-frontS', person(look, { sit: true })]);
-  if (key === 'me' && st.bike) for (const s of [0, 1]) set['me-ride' + s] = await raster(rideArt(look, st.bike, s), 150, 150, 2);
+  const bike = key === 'me' && st.bike && { ...st.bike }; if (bike) for (const s of [0, 1]) set['me-ride' + s] = await raster(rideArt(look, bike, s), 150, 150, 2); // a copy, since it can be returned while this is drawing
   await Promise.all(jobs.map(async ([k, s]) => { set[k] = await raster(s, 80, 130, 2); }));
 }
 async function pictures() {

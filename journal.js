@@ -3,9 +3,9 @@ const b64 = a => { let s = ''; for (const b of new Uint8Array(a)) s += String.fr
 async function lockKey(pin, salt) { return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pin.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
 async function scramble(key, salt, data) { const iv = crypto.getRandomValues(new Uint8Array(12)); return { salt: b64(salt), iv: b64(iv), data: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)))) }; }
 async function unscramble(key, box) { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(box.iv) }, key, un64(box.data)))); }
-const okEntry = e => e && typeof e === 'object' && typeof e.text === 'string' ? { id: String(e.id || newId()).slice(0, 60), at: Number.isFinite(e.at) ? e.at : Date.now(), kind: FEELS.includes(e.kind) ? e.kind : FEELS[6], title: String(e.title || '').slice(0, 120), text: e.text.slice(0, 5000) } : null;
+const okEntry = e => e && typeof e === 'object' && typeof e.text === 'string' ? { id: String(e.id || newId()).slice(0, 60), at: Number.isFinite(e.at) ? e.at : Date.now(), kind: FEELS.includes(e.kind) ? e.kind : FEELS[6], title: noCode(String(e.title || '')).slice(0, 120), text: noCode(e.text).slice(0, 5000) } : null;
 const J = { list: null, key: null, salt: null, hid: 0 };
-const jBox = () => store.get('journal') || { open: [] };
+const jBox = () => noCode(store.get('journal')) || { open: [] };
 async function jSave() { const box = J.key ? await scramble(J.key, J.salt, { list: J.list, days: J.days || [] }) : { open: J.list }; if (!store.set('journal', box)) { toast('This phone wouldn’t save it. It may be out of space.'); return false; } return true; }
 const jLock = () => { if (J.key) { J.list = J.key = J.salt = J.days = null; } };
 document.addEventListener('visibilitychange', () => { if (document.hidden) J.hid = Date.now(); else if (J.key && !$('#jf') && Date.now() - J.hid > 60e3) { jLock(); if (sheet.open && sheet.dataset.at === 'journal') journal(); } });
