@@ -38,21 +38,45 @@ ACTIONS.seatswap = () => { st.set.seat = staying() ? 'move' : 'stay'; save(); if
 const SEAT = { bench: [766, 366, 'You’re sitting by the pond. Stay as long as you like.', -4], swing: [568, 424, 'Back and forth. Nothing else to do.', -14], picnic: [730, 1712, 'You’re at the picnic table. Stay as long as you like.', -14] };
 const BESIDES = { bench: [850, 374], swing: [742, 448], picnic: [828, 1726] }, HIGHBACK = [650, 424], SPACE4 = [650, 430];
 let sitting = null, restTo = null;
+let restTall = 0; new ResizeObserver(() => { restTall = $('#rest').offsetHeight; }).observe($('#rest')); // the view moves up, so the buttons never cover the seat
 function seatOn(k) { // puts the player on the seat, or beside it
   const m = town.me, stay = staying(), [x, y] = stay ? k === 'swing' ? SPACE4 : BESIDES[k] : k === 'swing' && inChair() ? HIGHBACK : SEAT[k]; sitting = k;
   Object.assign(m, { x, y, path: [], then: null, sit: true, stay, swing: k === 'swing', lift: stay ? 0 : SEAT[k][3] }); m.tex = null; m.pic.setFlipX(false); town.swingAs(k === 'swing' && stay); town.park(stay ? null : BESIDES[k]);
-  const b = $('#seatsw'); b.hidden = !inChair(); b.textContent = seatLabel(k);
+  const b = $('#seatsw'); b.hidden = !inChair(); b.textContent = seatLabel(k); if (k !== 'swing') offSwing(); else if (swinger) onSwing(); swingBtn();
 }
 function sit(k, there, quiet) { // quiet: a break or a pause never stops to ask
   if (!town || (!quiet && seatFirst(k, () => { close(); sit(k, there); }))) return; log('rests'); if (there) town.jump(...(k === 'picnic' ? [730, 1744] : PLACES.park.spot));
   seatOn(k); $('#rest p').textContent = SEAT[k][2]; $('#rest').hidden = false; $('#nav').hidden = true; if (!st.seen.rest) { st.seen.rest = true; cheer('Took a break when I wanted one'); }
 }
-function stand() { if (!town?.me?.sit) return; const m = town.me; m.sit = m.swing = m.stay = false; m.lift = 0; sitting = null; town.swingAs(false); town.park(null); const s = nearest(m.x, m.y + 60); m.x = s[0]; m.y = s[1]; $('#rest').hidden = true; $('#nav').hidden = false; if (restTo) { const f = restTo; restTo = null; f(); } }
+function stand() { if (!town?.me?.sit) return; offSwing(); const m = town.me; m.sit = m.swing = m.stay = false; m.lift = 0; sitting = null; town.swingAs(false); town.park(null); const s = nearest(m.x, m.y + 60); m.x = s[0]; m.y = s[1]; $('#rest').hidden = true; $('#nav').hidden = false; if (restTo) { const f = restTo; restTo = null; f(); } }
 ACTIONS.getup = stand;
+
+/* ---------- Swinging next to someone. They come only when asked, and can say maybe later ---------- */
+const SWINGASK = 'Would you like to swing with me', SWINGLATER = ['Maybe later. Thank you for asking me.', 'Not just now. Ask me again whenever you like.'];
+const SWINGYES = { odell: 'Go on, then. Slowly.', wren: 'Yes. I like that it’s the same every time.', roz: 'Race you! No. No racing. Just swinging.', teo: 'I haven’t done this in years. Yes, please.', june: 'You know I will.', marisol: 'Ay, my knees! Yes. Of course, yes.', kofi: 'Yes. It has a good rhythm.', bea: 'Ooh, lovely. I’m in.', ellis: 'Yes! The sky’s better from up here.', hollis: 'Yes, please. I’ll count them. Quietly.' };
+let swinger = null; const saidLater = new Set(), swingName = () => person4(swinger).name;
+const swingBtn = () => { const b = $('#swingpal'); b.hidden = sitting !== 'swing'; b.dataset.do = swinger ? 'swingalone' : 'swingask'; b.textContent = swinger ? 'I’d like to swing alone' : 'Ask someone to swing with me'; };
+function onSwing() { // the player keeps the swing that suits them, and the friend takes the other one
+  const b = town.people[swinger]; if (!b) { swinger = null; return; } const left = inChair(), chair4 = staysIn(person4(swinger).look), beside = left && chair4;
+  const [x, y] = beside ? [502, 452] : left ? SEAT.swing : chair4 ? SPACE4 : HIGHBACK; b.inn = false; Object.assign(b, { x, y, path: [], then: null, sit: true, stay: chair4, swing: !beside, lift: chair4 ? 0 : -14, tex: null }); b.pic.setFlipX(false); town.swingAs(town.me.stay || (chair4 && !left));
+}
+function offSwing(quiet) {
+  if (!swinger) return; const id = swinger, b = town.people[id]; swinger = null; town.swingAs(!!town.me.swing && !!town.me.stay);
+  if (b) { b.sit = b.swing = b.stay = false; b.lift = 0; b.tex = null; b.pic.setAngle(0); [b.x, b.y] = nearest(b.x, 470); b.wait = 26000; const to = ROUTINE[id].spots.find(p => Math.hypot(p[0] - 610, p[1] - 440) > 160); if (to && !walksWith(id)) town.walk(b, to); }
+  if (quiet) return; const n = person4(id).name; log('together', `swung with ${n}`); if (FOLK.includes(id)) warm(id, 'do', 2); cheer(`Swung next to ${n}`); save();
+}
+const swingReply = id => { const no = FOLK.includes(id) && !saidLater.has(id) && chance4() < .15; if (no) saidLater.add(id); return no ? anyOf(SWINGLATER) : SWINGYES[id] || 'I’d love to.'; };
+function swingWith(id, words) { if (!town || seatFirst('swing', () => { close(); swingWith(id, words); })) return; onClose = null; close(); if (sitting !== 'swing') sit('swing', 1, 1); offSwing(); swinger = id; onSwing(); swingBtn(); $('#rest p').textContent = words; sfx('good'); }
+ACTIONS.swingask = () => swingList(''); ACTIONS.swingalone = () => { const n = swingName(); offSwing(); swingBtn(); $('#rest p').textContent = `${n} says, “Enjoy the quiet.” ${SEAT.swing[2]}`; $('#swingpal').focus({ preventScroll: true }); };
+const swingList = note => { const L = [...myGuides().filter(around), ...FOLK]; open('Who would you like to ask?', `${note}<p>They’ll take the swing next to yours. You can stop whenever you like.</p><div class="goods folks">${L.map(id => `<button type="button" class="good" data-do="swingwith" data-who="${id}"><span aria-hidden="true">${person(person4(id).look)}</span><b>${esc(person4(id).name)}</b></button>`).join('')}</div>`, 'Never mind'); at('swing'); };
+const swingAsked = () => ASKHOW[st.chat.way](SWINGASK);
+ACTIONS.swingwith = b => { const id = b.dataset.who, a = swingReply(id), n = person4(id).name; if (SWINGLATER.includes(a)) { swingList(`<p class="you">${esc(swingAsked())}</p>${bubble(`${esc(n)}: ${words4(id, a)}`)}<p>That’s fine. You can ask someone else.</p>`); $('#ksheet .body').scrollTop = 0; return; } swingWith(id, `${swingAsked()} ${n}: “${said4(id, a)}”`); };
+ACTIONS.swingtogether = b => { const id = b.dataset.who, a = swingReply(id); if (SWINGLATER.includes(a)) return chatScreen(id, swingAsked(), a, `<button class="btn main" type="button" data-do="together" data-who="${id}">Ask about something else</button>`); chatScreen(id, swingAsked(), a, `<button class="btn main" type="button" data-do="swinggo" data-who="${id}">Let’s go</button>`, 'Changed my mind'); };
+ACTIONS.swinggo = b => { const id = b.dataset.who; swingWith(id, `${PEOPLE[id].name} takes the swing next to yours. Back and forth, side by side.`); };
 
 /* ---------- My helper on the street: beside me, see-through, or nobody ---------- */
 const besidePick = () => pick('beside', BESIDE, st.set.beside, 'My helper on the street') + `<p class="soft small">${{ beside: 'They look and move like everyone else.', ghost: 'They’re pale, stay near you, and never get in the way of a tap. Talk to them from the Map or the Help button.', none: 'Nobody helps you unless you change this. The Help button still gives hints and can do a step for you. Everyone is saved, just as they were.' }[st.set.beside]}</p>`;
-const besideNow = () => { if (alone()) st.company = false; askWho = 'helper'; save(); bar(); paleGuides(); };
+const besideNow = () => { if (alone()) { st.company = false; if (isGuide(swinger)) { offSwing(); swingBtn(); } } askWho = 'helper'; save(); bar(); paleGuides(); };
 let outlined = false; // in high contrast, see-through people get a clear outline, so their pictures are drawn again
 const paleGuides = () => { const want = ghostly() && st.set.hc; if (want === outlined) return; outlined = want; for (const g of myGuides()) repaint(g); };
 const outline = c => { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); for (let i = 0; i < 16; i++) x.drawImage(c, Math.cos(i * Math.PI / 8) * 5, Math.sin(i * Math.PI / 8) * 5); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); const p = document.createElement('canvas'); p.width = c.width; p.height = c.height; const y = p.getContext('2d'); y.drawImage(o, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, o.width, o.height); for (let i = 0; i < 16; i++) x.drawImage(c, Math.cos(i * Math.PI / 8) * 3, Math.sin(i * Math.PI / 8) * 3); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); y.drawImage(o, 0, 0); y.globalAlpha = .75; y.drawImage(c, 0, 0); return p; };

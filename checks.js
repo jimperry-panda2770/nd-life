@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.9': [
+    ['swing', 'Sit on a swing in the quiet park and tap <b>Ask someone to swing with me</b>. Choose someone.', 'They take the other swing and say something. If they say maybe later, you can ask someone else.'],
+    ['swingalone', 'While you’re swinging together, tap <b>I’d like to swing alone</b>.', 'They get off, and you keep swinging.'],
+    ['swingfriend', 'In Friends, choose someone, then <b>Do something together</b>, then <b>Go on the swings</b>.', 'They ask or answer, then you’re both on the swings.'],
+    ['swingchair', 'In <b>Your look</b>, under Support, choose a wheelchair. Swing with someone, and switch how you sit.', 'You each have a place that fits, and nobody overlaps.'],
+    ['eat', 'Order two things at the café, sit down, and tap <b>Have some more</b>.', 'You eat or drink, and the words say what you did. A companion eats too.'],
+    ['bread', 'Share a loaf of your bread with someone, then tap <b>Have a slice together</b>.', 'You both eat a slice.'],
+    ['meal', 'Have people over to share a meal, or eat something at your kitchen table.', 'Everyone takes a bite.'],
+    ['still', 'In Settings, set movement to still, then eat at the café.', 'Nothing moves. The food is in your hand, and the words are still there.'],
+    ['sofa', 'At home, sit on the sofa and ask your helper to sit with you. Then tap <b>I’d like the sofa to myself</b>.', 'They sit down only when you ask, and leave when you ask.']
+  ],
   '0.9.8': [
     ['picture', 'Open <b>Settings</b>, then tap the speech bubble. Tick <b>Add this picture of the screen</b> and tap the picture.', 'You see all of it, with anything private covered. Nothing is sent until you tap Send.'],
     ['private', 'Open <b>Your look</b> or <b>My list</b>, then tap the speech bubble and look at the picture.', 'Your name, your drawing and what you typed are covered.'],
