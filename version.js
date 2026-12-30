@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.1',
+  version: '0.9.2',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.2', date: 'December 30, 2026', main: 'Make a budget, save up for a goal, and ride a bicycle around town.', items: [
+      'My budget: four jars, for needs, fun, saving and giving. Pick a plan, or make your own.',
+      'Saving goals: pick something, add coins when you like, and take them back out at any time.',
+      'A bicycle, an adaptive tricycle or a hand cycle, in eight colors. They all make getting around faster.',
+      'Talk it over: your guide can help you think about buying something. They never say no.',
+      'Practice: spot the trick, with made-up messages that show what a scam looks like.'
+    ] },
     { version: '0.9.1', date: 'December 29, 2026', main: 'Feedback has a new choice: Comment.', items: [
       'In Feedback, choose Comment to tell us what you like or don’t like, when it isn’t an idea, a problem or a question.'
     ] },

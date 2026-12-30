@@ -1,6 +1,18 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.2': [
+    ['plan', 'In your Bag, open My money, then <b>My budget</b>, and pick a plan.', 'It’s clear what the jars are for.'],
+    ['sell', 'Sell some bread, then look at the jars again.', 'The coins went in the jars the way you chose.'],
+    ['over', 'Spend more than a jar has.', 'You’re told, kindly, and you can still buy it.'],
+    ['goal', 'In <b>Saving goals</b>, pick a goal and add some coins.', 'It’s easy, and you can see how far there is to go.'],
+    ['out', 'Take some coins back out of your goal.', 'They come back to you, and none are missing.'],
+    ['bike', 'In the shop, open <b>Bicycles</b> and try each kind and color.', 'There’s one you’d like to ride.'],
+    ['ride', 'Get one, and ride it around the street.', 'It’s faster, and still easy to control.'],
+    ['walk', 'In your Bag, tap <b>Walk instead</b>.', 'You’re walking, and you still have your bicycle.'],
+    ['talk', 'In the shop, tap Talk it over.', 'It helps you think, and doesn’t tell you what to do.'],
+    ['trick', 'In My money, open <b>Practice: spot the trick</b> and try a few.', 'You learn something, and it never makes you feel silly.']
+  ],
   '0.9.1': [
     ['comment', 'In Feedback, choose <b>Comment</b> and tell us something you like about the game.', 'It sends, and says thank you.']
   ],
