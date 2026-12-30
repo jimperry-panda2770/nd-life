@@ -149,3 +149,4 @@ dialog.working{--p:var(--deep);--i:var(--ink);--go:var(--hot);--on:var(--onhot);
 #talk .check{align-items:flex-start;font-weight:600}#talk .check input{flex:none;margin:.1rem 0 0}#talk .check small{display:block;color:var(--soft);font-weight:400;font-size:.9rem;line-height:1.35}#talk .two{display:flex;flex-wrap:wrap;gap:.5rem}#talk .two .btn{flex:1 1 8rem;width:auto}
 /* The question before losing something typed (back.css) gets this game's colors here */
 #leave{--p:var(--deep);--i:var(--ink);--e:var(--soft);--go:var(--hot);--on:var(--onhot)}#leave h2{font-weight:600}
+#rest .btn.plain{background:var(--deep);color:var(--ink);border:2px solid var(--soft)}

@@ -6,7 +6,7 @@ const topicName = k => TOPICS[k][0], anyOf = L => L[Math.floor(Math.random() * L
 const words4 = (id, t) => esc(said4(id, smart(t).replace('{who}', person4(id).name)));
 
 /* ---------- One screen of a conversation ---------- */
-const ASKING = { say: k => `You ask: “${topicName(k)}?”`, point: k => `You point to the picture for “${topicName(k)}”.`, card: k => `Your card says: “${topicName(k)}?”`, help: k => `${buddy().name} asks for you: “${topicName(k)}?”` };
+const ASKING = { say: k => `You ask: “${topicName(k)}?”`, point: k => `You point to the picture for “${topicName(k)}”.`, card: k => `Your card says: “${topicName(k)}?”`, help: k => `${alone() ? 'You ask' : buddy().name + ' asks for you'}: “${topicName(k)}?”` };
 function chatScreen(id, you, line, more, close4 = 'Bye for now') {
   const p = person4(id); open(esc(p.name), `<div class="pic who">${person(p.look, { happy: 1 })}</div>${you ? `<p class="you">${esc(you)}</p>` : ''}${bubble(words4(id, line))}${more}`, close4); at('chat');
 }
@@ -70,7 +70,7 @@ function understand(id, raw) {
   const small = r => chatScreen(id, you, r[1], `<div class="two"><button class="btn main" type="button" data-do="topics" data-who="${id}">Talk about something</button><button class="btn" type="button" data-do="justsit">Can we just sit?</button></div>`);
   for (const r of SMALL.slice(0, 2)) if (r[0].test(t)) return small(r);
   if (/\b(how('s| is| are) (you|it|things|life)|how (do|have) you|what'?s up|how was your)\b/.test(t) && !/\b(feel about|like)\b/.test(t)) return about(id, 'day', you);
-  const f = findFeeling(t), k = findTopic(t); if (f && !(k && k !== 'good' && f === 'happy')) return chatScreen(id, you, anyOf(FEELING[f].slice(1)), `<div class="two"><button class="btn main" type="button" data-do="${f === 'happy' ? 'jnew' : 'justsit'}">${f === 'happy' ? 'Write it in My Journal' : 'Can we just sit?'}</button><button class="btn" type="button" data-do="calmer">Make it calmer</button></div>${guideOf(id) ? '' : row('hand', `Ask ${esc(buddy().name)} for help`, 'today')}${other(id)}`);
+  const f = findFeeling(t), k = findTopic(t); if (f && !(k && k !== 'good' && f === 'happy')) return chatScreen(id, you, anyOf(FEELING[f].slice(1)), `<div class="two"><button class="btn main" type="button" data-do="${f === 'happy' ? 'jnew' : 'justsit'}">${f === 'happy' ? 'Write it in My Journal' : 'Can we just sit?'}</button><button class="btn" type="button" data-do="calmer">Make it calmer</button></div>${guideOf(id) || alone() ? '' : row('hand', `Ask ${esc(buddy().name)} for help`, 'today')}${other(id)}`);
   const isSmall = SMALL.slice(2).find(r => r[0].test(t)); if (isSmall && (!k || t.split(' ').length <= 3)) return small(isSmall); if (k) return about(id, k, you);
   const L = Object.keys(TOPICS).filter(x => !st.chat.avoid.includes(x)), pick4 = [...new Set([anyOf(LOVES[id].filter(x => L.includes(x)).concat('day')), ...L.sort(() => Math.random() - .5)])].slice(0, 4);
   chatScreen(id, you, MANNERS[id][2], `<div class="topics">${pick4.map(x => topicTile(id, x)).join('')}</div>${other(id)}`);

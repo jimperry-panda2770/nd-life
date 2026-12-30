@@ -1,7 +1,7 @@
 // The words, people and places. No live AI: everything anyone says is written here.
 const PLACES = {
   farm: { name: 'Farm plots', who: 'odell', spot: [300, 462], about: 'Six plots of wheat. Wheat stays ripe until you pick it.' },
-  park: { name: 'Quiet park', who: 'june', spot: [640, 452], about: 'A pond, a bench and a swing. There’s nothing you have to do here.' },
+  park: { name: 'Quiet park', who: 'june', spot: [640, 470], about: 'A pond, a bench and swings. There’s nothing you have to do here.' },
   mill: { name: 'Small mill', who: 'wren', spot: [190, 832], about: 'Turns wheat into flour.' },
   home: { name: 'Your front step', who: 'helper', spot: [710, 836], about: 'Home. Go inside, garden, decorate, or just be here.' },
   bakery: { name: 'Bakery', who: 'roz', spot: [190, 1318], about: 'Turns flour into bread.' },
@@ -167,6 +167,8 @@ const HOW = [
   ['Sound, light and crowds', ['Settings has four kinds of music, and separate sliders for music, nature, town sounds and taps. You can also have nobody outside, choose how the view moves, and turn effects off.', 'Inside a shop, Ask for it calmer can soften the light or sound just there, and the place remembers. The small market has a quiet shopping time.', 'Headphones and sunglasses in Your look make sound quieter and light softer while you wear them. Settings can turn that off.']],
   ['My list and reminders', ['My list, in the Menu, is for anything you’d like to remember. Nothing on it is ever late.', 'In Settings, under Comfort and reminders, you can ask for a soft message about breaks, or about your list. Jobs can show their steps as a checklist.']],
   ['Street colors', ['Tap your front step, then Street colors, to choose how much color is on the street: plain, some or lots. You can have all the flags, one flag, or your own colors.', 'It’s in Settings too, under Light, movement and people.']],
+  ['Sitting down and getting around', ['Every building has a ramp and a wide door. If you use a wheelchair, you can move onto a seat or stay in your wheelchair. The game asks once, then remembers.', 'You can switch while you’re sitting down, or in Settings, under Comfort and reminders. Canes, crutches and walkers wait beside your seat.']],
+  ['Helpers and guides', ['In Settings, under Your helper, choose Beside me, See-through or No helper.', 'See-through helpers are pale and never get in the way of a tap. Talk to them from the Map or the Help button.', 'With No helper, the Help button still gives hints and can do a step for you. Everyone is saved, and Help has a button to bring them back.']],
   ['Making it comfortable', ['Settings has light and dark colors, text sizes, fonts, high contrast, softer lighting, calmer motion, a quieter street, and separate sliders for music and nature sounds.', 'You can also ask Teo at the market. You don’t have to say why.']],
   ['The phone’s Back button', ['Back closes whatever is open. A screen you opened from the Menu or your Bag goes back there. On the street, press it twice to leave the game.', 'If you’ve typed something, it asks before you lose it. At the ATM, it works like Cancel transaction, and your card comes back.']],
   ['Sending feedback', ['Tap the speech bubble at the top of any screen. Your screen waits underneath, just as it was.', 'Choose your stars, write a comment, or both. If there’s no signal, it’s sent later.', 'It can include which screen you were on and the settings you use. You see it before you send, and you can untick it.']],
@@ -178,7 +180,7 @@ const HOW = [
 const TOUR = [
   ['You live here now', 'This is a small street with seven places. There’s no score, no clock and no wrong way to spend the day.', () => person(st.look, { happy: 1 })],
   ['Walk by tapping', 'Tap the ground to walk there, or turn on the joystick at the right. Drag to look around. Zoom all the way out, or open the Map, to go anywhere right away.', () => BUILD.home(OUT.meadow)],
-  ['Help is always there', 'Tap the hand on any screen. Ask for company, a hint, a demonstration, or for someone to do it. It never costs anything. To tell us something, tap the speech bubble. To help choose what comes next, tap Vote on ideas in the Menu.', () => person(st.helper.look, { happy: 1 })],
+  ['Help is always there', 'Tap the hand on any screen. Ask for company, a hint, a demonstration, or for someone to do it. It never costs anything. You can also make your helper see-through, or have no helper. To tell us something, tap the speech bubble. To help choose what comes next, tap Vote on ideas in the Menu.', () => person(st.helper.look, { happy: 1 })],
   ['Make bread, if you like', 'Grow wheat, mill it, bake it and sell it. Or skip all of that and sit by the pond.', () => svg(120, 90, loaf(60, 55, 1, 1.6))],
   ['Everything waits for you', 'Take a break whenever you want. Nothing spoils and nobody minds. The day moves on only when you say so, and the game saves itself.', () => bed('ripe', 'sunflower')]
 ];

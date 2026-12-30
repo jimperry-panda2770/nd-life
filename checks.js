@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.checks = {
+  '0.9.7': [
+    ['ramps', 'Walk to a few buildings and look at their front doors.', 'Each one has a wide door and a ramp.'],
+    ['chair', 'In Your look, under <b>Support</b>, choose <b>Wheelchair</b>. Then sit on the bench.', 'It asks how you’d like to sit, and both choices make sense.'],
+    ['switch', 'While you’re sitting, tap the button that ends in “instead”.', 'You switch between the seat and your wheelchair.'],
+    ['swing', 'Use the swing both ways.', 'One way has a high back. The other has a space for your wheelchair.'],
+    ['inside', 'Sit on the sofa at home, and at a table in the café.', 'Your wheelchair is with you, or waiting beside you.'],
+    ['cane', 'Try Cane, Crutches or Walker, and sit down.', 'It rests beside the seat.'],
+    ['ghost', 'In Settings, under <b>Your helper</b>, choose <b>See-through</b>.', 'Your helper is pale, stays near, and doesn’t get in the way when you tap.'],
+    ['none', 'Choose <b>No helper</b>, then open Help.', 'Nobody follows you, and Help still works.'],
+    ['bring', 'In Help, tap <b>Bring back a helper</b>.', 'They’re back, just as they were.']
+  ],
   '0.9.6': [
     ['menu', 'Open the Menu, then <b>Settings</b>. Press your phone’s Back button.', 'You’re back at the Menu. Press Back again, and it closes.'],
     ['bag', 'Open your Bag, then <b>My money</b>. Press Back.', 'You’re back at your Bag.'],
@@ -245,7 +256,7 @@ APP.checks = {
   '0.3.0': [
     ['in', 'Tap your front step, then <b>Go inside</b>. Visit all three rooms.', 'You see a living room, a bedroom and a kitchen.'],
     ['tap', 'Tap things in the room pictures: the sofa, radio, mirror, bed and kettle.', 'Each one does what you’d expect.'],
-    ['sit', 'Tap <b>Sit on the sofa</b>, then <b>I’m ready to get up</b>.', 'You’re back in the living room.'],
+    ['sit', 'Tap <b>Sit on the sofa</b>, then <b>I’m ready to go</b>.', 'You’re back in the living room.'],
     ['drink', 'In the kitchen, tap <b>Make a warm drink</b> and pick one.', 'You sit at the table with it.'],
     ['paint', 'Tap <b>Decorate this room</b> and change the wall, floor and fabric colors.', 'Colors are free, and the room changes right away.'],
     ['buy', 'Buy something for a room, then use it in a different room too.', 'You pay only once.'],
