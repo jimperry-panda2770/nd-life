@@ -39,6 +39,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `prices.js`: changing prices, costs, the player’s own price, and savings interest that moves
 - `vote.js`, `vote.css`: Vote on ideas. The list comes from the App Feedback script. The same in every app that has it, so never changed here
 - `working.js`, `working.css`: the message shown while something is being sent. The same in every app
+- `seats.js`: sitting down with a wheelchair or another aid, and the helper beside you, see-through or away
 - `theme.js`: the saved colors and text size, put on before anything is drawn
 - `screens.js`: System, Light and Dark, Feedback over any screen, and what the phone's Back button does
 - `back.js`, `back.css`: the phone's Back button, from the shared kit in PWA-Template. Never changed here

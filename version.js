@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.6',
+  version: '0.9.7',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -13,6 +13,13 @@ self.APP = {
   invite: 'Try ND Life, a calm little street to live on at your own pace. It’s an early test version, and your ideas are welcome.',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.7', date: 'December 30, 2026', main: 'Ramps at every door, a choice of how to sit, and your helper beside you, see-through or away.', items: [
+      'Every building has a wide door and a ramp with railings, and smooth paths go to the swings, bench, picnic table, notice board and ATM.',
+      'If you use a wheelchair, choose to move onto a seat or stay in your wheelchair. The game asks once, then remembers. You can switch whenever you’re sitting down.',
+      'If you move, your wheelchair waits beside you. Canes, crutches and walkers do too.',
+      'The park has a second swing, with a high back or a space for a wheelchair.',
+      'My helper on the street, in Settings: Beside me, See-through or No helper. The Help button always stays, and one tap brings everyone back.'
+    ] },
     { version: '0.9.6', date: 'December 30, 2026', main: 'Back returns to the Menu, and you can send more than one comment.', items: [
       'If you open a screen from the Menu or your Bag, the phone’s Back button takes you back there.',
       'After you send feedback, choose Send another or Done.',
