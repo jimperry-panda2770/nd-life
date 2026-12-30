@@ -48,8 +48,10 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `home.js`: the rooms inside the player's home, and decorating
 - `pins.js`: pins and their list
 - `data.js`: people, places and everything they say
+- `harvest.js`: the crops besides wheat, what's being planted, milling oats and corn, and selling them
+- `sure.js`: asks before the player buys, sells or gives something big
 - `art.js`: all the pictures, drawn in code
-- `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.0. Never changed here
+- `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.1. Never changed here
 - `names.js`: the kit's names this game uses, its own icons, and its short messages
 - `qr.svg`: the code people scan to open the game
 - `sw.js`, `manifest.webmanifest`, `icon-` files: installing, updates and playing without a signal
