@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.12',
+  version: '0.9.13',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,14 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.13', date: 'December 30, 2026', main: 'Keep photos of good moments, and have birthday parties at home, in the park or at the café.', items: [
+      'Tap Keep a photo when something nice is happening. Find them in My Journal, under My Photos.',
+      'Add a few words to a photo, write about it, or hang it on your living room wall. A journal PIN covers them.',
+      'Have a birthday party or a get-together any day. Choose who comes, the cake, and how quiet or lively it is.',
+      'People in town may invite you to their birthdays, starting with Bea.',
+      'Bring something small if you like, and open your own presents there or later at home.',
+      'Backup can include your photos.'
+    ] },
     { version: '0.9.12', date: 'December 30, 2026', main: 'Say hello to a dog, a deer, ducks and birds, and share food at the food pantry.', items: [
       'A dog visits the park, a deer stays by the farm, and ducks and birds live by the pond. Give them food that’s safe for them, only if you’d like to.',
       'Buy dog kibble, deer pellets and birdseed at the small market, under Food.',
