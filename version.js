@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.14',
+  version: '0.9.15',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,14 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.15', date: 'December 31, 2026', main: 'Furniture for every room, kitchen appliances, and a seat for everyone who visits.', items: [
+      'Choose a sofa, a corner sofa, a small sofa with an armchair, or two recliners. Add a coffee table, lamp, bookshelf and TV.',
+      'Your kitchen has a fridge, stove and sink, all free. You can buy other ones, and a dishwasher, kettle, toaster, microwave and mixer.',
+      'See any piece in your room before you buy it. Everything can go back for a full refund.',
+      'Put your feet up, watch a quiet show, read a short book, look in the fridge, or make toast, soup or pancakes.',
+      'When people come over, there’s a seat for everyone, and a clear space for a wheelchair.',
+      'There are a few pieces for the bedroom, hobby room, porch and guest room, too, such as a desk and a rocking chair.'
+    ] },
     { version: '0.9.14', date: 'December 30, 2026', main: 'Five new rooms at home, and gentle reminders to look after yourself.', items: [
       'Your home has a bathroom, a hobby room, a laundry room, a porch and a guest room. They’re all free.',
       'The bathroom works for everyone, with a wide door, grab bars, a sink to roll under and a roll-in shower with a seat.',

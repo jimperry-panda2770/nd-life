@@ -28,7 +28,7 @@ function cleanParty(o) {
 let pt = null, setup4 = { kind: 'bday', at: 'home', how: 'quiet', c: { f: 'vanilla', c: 'pink' } }, invited4 = [];
 const mine4 = () => pt.host === 'me', hostName = () => mine4() ? '' : PEOPLE[pt.host].name;
 const partyName = () => mine4() ? pt.kind === 'bday' ? 'My birthday party' : 'A get-together' : `${hostName()}’s birthday`;
-const partyLook = o => ({ ...shotOf(pt.at, pt.L, partyName()), deco: pt.how, room: pt.at === 'home' ? mine4() ? roomLook('living') : { wall: 'sand', floor: 'pale', sofa: 'plum' } : null, ...o });
+const partyLook = o => ({ ...shotOf(pt.at, pt.L, partyName()), deco: pt.how, room: pt.at === 'home' ? mine4() ? roomLook('living') : { wall: 'sand', floor: 'pale', sofa: 'plum', chairs: 'chairwood' } : null, ...o });
 const partyScene = () => pt.step === 0 ? { prop: 'meal' } : pt.step === 3 ? { prop: 'presents' } : pt.step === 4 ? { prop: 'cake', cake: pt.c, cut: true, lit: null } : { prop: 'cake', cake: pt.c, lit: pt.kind === 'bday' && pt.step === 1 ? !pt.out : pt.kind === 'bday' ? false : null, cut: pt.step === 2 };
 const SONGWORDS = { sing: ['Sing it', 'Everyone sings, and some of them are in tune.', '♪ A cheerful birthday song ♪'], hum: ['Hum it', 'Everyone hums it softly, and it’s over quite soon.', '♪ Soft humming ♪'], none: ['No song', 'No song. Everyone just smiles, and waits until you’re ready.', ''] };
 const playParty = k => { if (k === 'none' || pt.how === 'quiet' || !st.set.sound || !ac || !out) return; const t = ac.currentTime + .1; [...SONGS.sunny[1], 392].forEach((f, i) => note(out.taps, f, t + i * .45, 1.4, k === 'hum' ? .06 : .1)); };
