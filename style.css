@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .stm{display:flex;justify-content:space-between;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}#ksheet .stm p{margin:0;line-height:1.3;min-width:0;overflow-wrap:anywhere}.stm small{display:block;color:var(--soft);font-weight:500}.stm>span{font-weight:700;font-size:1.2rem;text-align:right;line-height:1.15;flex:none}.stm>span small{font-size:.9rem}
 .notes4{display:grid;gap:.7rem;padding:.8rem;border-radius:1.2rem;background:#b98a5c}.note4{background:light-dark(#fffaf0,#3b3629);color:light-dark(#2b2a24,#f7f0dc);border-radius:.4rem;padding:.7rem .9rem;box-shadow:0 2px 0 #0003}.note4.c1{background:light-dark(#fbe6ec,#432e36)}.note4.c2{background:light-dark(#e2f1e6,#2b3d33)}#ksheet .note4 p{margin:.2rem 0 0}.hc .note4{background:var(--deep);color:var(--ink);border:2px solid var(--line)}
 .words4 dd{font-weight:500!important}.tiles .coin.big{width:2.6rem;min-width:2.6rem;height:2.6rem;box-sizing:border-box;place-self:center}:root:is([data-t=xl],[data-t=xxl]) .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4rem),1fr))}:root:is([data-t=xl],[data-t=xxl]) .sums{font-size:1rem}:root:is([data-t=xl],[data-t=xxl]) .sums :is(th,td){padding:.5rem .15rem}:root:is([data-t=xl],[data-t=xxl]) .sums small{display:block}
-#ksheet .coin.big{min-height:0}:root:not([data-t=xl],[data-t=xxl]) .map+h3+.folk{grid-template-columns:repeat(6,minmax(0,1fr))}
+#ksheet .coin.big{min-height:0}:root:not([data-t=xl],[data-t=xxl]) .map~.folk{grid-template-columns:repeat(6,minmax(0,1fr))}
 
 .stepnow{text-align:center;margin:0!important}.sdot{fill:#fff;stroke:#4a4f94;stroke-width:4}.sdot.on{fill:#4a4f94}.count4{max-height:5.25rem}
 .mcard.in,.mcard.kept{transform:translateY(-96px)}.mcard:is(.kept,.gone){transform:translateY(-104px)}.mcash.in{transform:translateY(-52px)}.slide4.in{transform:translateX(163px)}
@@ -156,3 +156,6 @@ dialog.working{--p:var(--deep);--i:var(--ink);--go:var(--hot);--on:var(--onhot);
 .pour4{animation:pour4 2s ease-in-out}.drop4{animation:drop4 1.4s ease-in}.wash4,.toss4{animation:toss4 1s ease-in-out 3}.chop4{animation:chop4 .8s ease-in-out 4}.stir4{animation:stir4 1.4s ease-in-out 3}.glow4{animation:fade4 1.6s ease-in-out 3}
 @keyframes pour4{0%,100%{transform:none}40%,70%{transform:translate(-26px,-10px)}}@keyframes drop4{from{transform:translateY(-70px);opacity:0}}@keyframes toss4{0%,100%{transform:none}50%{transform:translateY(-9px)}}@keyframes chop4{0%,100%{transform:none}50%{transform:translateY(24px)}}@keyframes stir4{0%,100%{transform:none}30%{transform:translateX(-22px)}70%{transform:translateX(20px)}}@keyframes fade4{50%{opacity:.35}}
 [data-m=gentle] :is(.pour4,.drop4,.wash4,.toss4,.chop4,.stir4){animation:fadein4 1.2s ease}@keyframes fadein4{from{opacity:.2}}
+/* animals: they come over once, then stay put. Gentle fades, and Still doesn't move */
+.come4{animation:come4 1.4s ease-out}@keyframes come4{from{transform:translateX(60px)}}[data-m=gentle] .come4{animation:fadein4 1.2s ease}
+:root:is([data-t=xl],[data-t=xxl]) .folk{grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr))}
