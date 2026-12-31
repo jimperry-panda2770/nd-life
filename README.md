@@ -59,6 +59,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `park.js`: the Play park: the slide, playing ball, the restroom, and soft lights in both parks
 - `center.js`: the Community center: its hall, the gym and a gentle stretch
 - `sensory.js`: the Sensory Room
+- `callouts.js`: what people call out in a kitchen, such as “Moving sharp”
 - `classes.js`: art and cooking classes at the center
 - `folk2.js`: people who came to the street later
 - `workers.js`: who does each job, swapping, and taking turns
