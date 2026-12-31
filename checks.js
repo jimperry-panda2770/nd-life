@@ -1,6 +1,26 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.0': [
+    ['findcenter', 'Open the Map and tap <b>Community center</b>. Then walk back up the street.', 'It’s past the Play park. Everything else is where it was.'],
+    ['meetsol', 'Tap <b>Talk to Sol</b>, and chat for a while.', 'Sol talks about lots of things, like everyone else on the street.'],
+    ['hallchair', 'Tap <b>Sit in the hall for a while</b>.', 'You sit on the sofa. With a wheelchair, you can move onto it or stay beside it.'],
+    ['gymall', 'Open <b>The gym</b> and try all five things. Change how fast.', 'Each one moves the way you’d expect. Nothing is counted.'],
+    ['gymchair', 'With a wheelchair in Your look, try the treadmill and the hand bike.', 'You roll right up to both.'],
+    ['gymfriend', 'Tap <b>Ask someone along</b> in the gym.', 'They come and do it beside you, or say maybe later.'],
+    ['gymmusic', 'With sound on, turn <b>Music in the gym</b> on and off.', 'The gym starts quiet. Music plays only when it’s on.'],
+    ['stretchme', 'Tap <b>A gentle stretch for you</b> and look at all five moves.', 'The pictures make sense, and you can skip any or stop any time.'],
+    ['sensesets', 'In <b>The Sensory Room</b>, tap <b>Calm</b>, <b>Cozy</b> and <b>Wake me up</b>.', 'The whole room changes each time.'],
+    ['sensemine', 'Change a light, tap <b>Cozy</b>, then <b>My room</b>.', 'Your own room comes back.'],
+    ['senselights', 'In Lights, try every choice.', 'Nothing blinks or flashes.'],
+    ['sensesounds', 'With sound on, try Rain, Waves, Low hum and Music, then <b>Headphones</b>.', 'Each one is gentle. Headphones make it all silent.'],
+    ['sensetouches', 'Try <b>The textured wall</b>, <b>Bubble board</b> and <b>Sand tray</b>.', 'The wall says how it feels, bubbles pop, and the sand keeps your line.'],
+    ['sensemoves', 'Under <b>Moving</b>, try all five.', 'Each one is slow, and stops when you do.'],
+    ['sensestay', 'With a wheelchair, try the pod swing and the crash pad both ways.', 'You can move onto them or stay in your wheelchair. Both work.'],
+    ['sensestill', 'Set movement to still and open the Sensory Room.', 'The lights are on, and nothing moves.'],
+    ['centerloo', 'Use the restroom in the center.', 'It works like the one in the park, and takes you back to the hall.'],
+    ['centerphoto', 'Keep a photo in the hall, and one in the gym.', 'Both are in <b>My Photos</b>.']
+  ],
   '0.9.18': [
     ['anyone', 'Open <b>Who does each job</b>, tap the bakery, and pick someone other than Roz. Do the job once yourself first, if it asks.', 'The bakery shows their name.'],
     ['two', 'Give one person two jobs.', 'The screen says both, such as Roz: Bakery and Market.'],

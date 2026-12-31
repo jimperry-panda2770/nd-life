@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.18',
+  version: '0.10.0',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,14 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.0', date: 'December 31, 2026', main: 'A Community center, with a gym and a Sensory Room.', items: [
+      'The Community center is at the end of the street, past the Play park, and on the Map. It’s free and always open.',
+      'Meet Sol, who looks after it. Sol has chats, a story and a birthday, like everyone else.',
+      'The gym has five things to try, alone or with a friend. All of them work from a wheelchair, and nothing is counted.',
+      'The Sensory Room is yours to set: lights, sound, touch, movement, scent and air. It remembers how you like it.',
+      'A gentle stretch for you, not your character. It’s optional, and you can do it sitting down.',
+      'There’s an accessible restroom, photos in the hall and the gym, and a flag post.'
+    ] },
     { version: '0.9.18', date: 'December 31, 2026', main: 'Workers can do any job, do several jobs, and take turns.', items: [
       'Odell, Wren, Roz and Teo can each do any job, and one person can do more than one.',
       'The work takes the same time and costs the same, whoever does it.',
