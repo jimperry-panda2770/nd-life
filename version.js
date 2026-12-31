@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.10',
+  version: '0.9.11',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.11', date: 'December 30, 2026', main: 'Knead the dough, carry your bread to market, and cook what you grow at home.', items: [
+      'Baking has two new steps: knead the dough, and carry the bread to market. If you chose Fewer steps or One tap, it’s as short as before.',
+      'In your kitchen, tap Cook something. Make cereal from rolled oats, salad from your vegetables, or cornbread from cornmeal.',
+      'What you cook goes in your cupboard. When people come over for a meal, you can share it with them.',
+      'The café has iced tea, hot apple cider, a mango smoothie and sparkling water.',
+      'When you tap through a job, the pictures move smoothly. The Movement setting changes that.'
+    ] },
     { version: '0.9.10', date: 'December 30, 2026', main: 'Grow oats, corn, lettuce, tomatoes and carrots, and be asked before big things happen.', items: [
       'At the farm, tap What I’m planting to choose from six crops. Wheat is still there. They all take the same time and sell for the same.',
       'The small mill can turn oats into rolled oats, and corn into cornmeal, with the same steps as flour.',

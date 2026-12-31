@@ -45,7 +45,7 @@ ACTIONS['h-good'] = () => { const x = st.guides[askWho], job = doing, id = askWh
 // Everything that is about to happen, before it does.
 function firstTime(job) {
   const a = aide(), pic = `<div class="pic who">${person(a.look, { happy: 1 })}</div>`; let words, L = [];
-  if (job) { L = JOBS[job].steps.map(s => s.t); words = `Here’s all of it. There ${L.length === 1 ? 'is 1 step' : `are ${L.length} steps`}, and you can stop after any of them.`; }
+  if (job) { L = stepsOf(job).map(s => s.t); words = `Here’s all of it. There ${L.length === 1 ? 'is 1 step' : `are ${L.length} steps`}, and you can stop after any of them.`; }
   else if (sheet.open && sheet.dataset.at === 'farm') { L = ['Dig the soil', 'Plant the seeds', 'Water them', 'Wait. You can go anywhere while they grow', 'Pick the wheat when it’s golden']; words = 'Here’s how one plot goes, from start to finish.'; }
   else { L = ['Tap a place, and you walk there', 'A small button shows what you can do', 'Tap it, or don’t. Nothing starts by itself', 'The button at the bottom of a screen always takes you back']; words = 'Going somewhere new? This is how every place works.'; }
   open(esc(a.name), `${pic}${bubble(esc(words))}<ol class="walkthru">${L.map(t => `<li>${t}</li>`).join('')}</ol>${job ? '' : '<button class="btn" type="button" data-do="tour">Show me around</button>'}`, job ? 'Back to what I was doing' : 'I’m ready'); at('first'); if (job) onClose = () => setTimeout(() => work(job));

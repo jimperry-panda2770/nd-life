@@ -60,7 +60,7 @@ ACTIONS.sift1 = () => { if (!st.snag.mill) return; sifts++; sfx('tap'); if (sift
 
 /* ---------- Where it connects to the jobs ---------- */
 // After the player finishes making something: returns what went wrong, or nothing.
-function spoil(job, g, owed) { const n = owed.length * GOODS[g].per; if ((job === 'mill' && g !== 'flour') || !roll(job)) { st.store[g].push(...owed); log(g, owed.length); return 0; } const b = partOf(n); st.snag[job] = { b }; addItems(g, n - b, owed); if (n > b) log(g, (n - b) / GOODS[g].per); return b; }
+function spoil(job, g, owed, known) { const n = owed.length * GOODS[g].per; if ((job === 'mill' && g !== 'flour') || !(known ?? roll(job))) { st.store[g].push(...owed); log(g, owed.length); return 0; } const b = partOf(n); st.snag[job] = { b }; addItems(g, n - b, owed); if (n > b) log(g, (n - b) / GOODS[g].per); return b; }
 // Before a sale starts: a slow day, or someone with a big order. Giving bread away makes the next one a big order.
 function marketDay() { if (st.set.real === 'off' || !st.store.loaf.length) return false; if (st.snag.market) { if (st.snag.market.low) return false; sortOut('market'); return true; } if (st.order) { bigOrder(); return true; }
   const kind = st.kind && st.jobs.market.known; if (!kind && !roll('market', 2)) return false; if (kind || luck() < .5) { st.kind = false; st.order = { who: BIGGER[Math.floor(luck() * BIGGER.length) % BIGGER.length], q: Math.min(CAP, Math.max(2, st.store.loaf.length + Math.floor(luck() * 2))) }; save(); bigOrder(); } else { st.snag.market = {}; save(); sortOut('market'); } return true; }

@@ -1,6 +1,17 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.11': [
+    ['knead', 'At the bakery, bake some bread with all the steps.', 'After mixing, you knead the dough, and the picture moves as you do.'],
+    ['carry', 'Cool the bread, then tap <b>Go</b> until you get there.', 'You carry a basket of bread to the market, then you can choose <b>Go in and sell it</b>.'],
+    ['short', 'In Settings, under Work and pace, choose <b>Fewer steps</b>, then bake again.', 'There’s no kneading or carrying.'],
+    ['cook', 'Grow lettuce, tomatoes and carrots. At home in the kitchen, tap <b>Cook something</b> and make a <b>Fresh salad</b>.', 'It takes three taps, and it goes in your cupboard.'],
+    ['cereal', 'Make <b>Homemade cereal</b> from rolled oats, or <b>Cornbread</b> from cornmeal.', 'It uses what it says, and nothing is used up if you leave early.'],
+    ['eatit', 'Tap <b>Have some now</b>.', 'You eat it at your kitchen table.'],
+    ['sharemeal', 'Have people over to share a meal, and share something you cooked.', 'It’s on the table, and everyone tries it.'],
+    ['drinks', 'At the café, look at the drinks.', 'There’s <b>Iced tea</b>, <b>Hot apple cider</b>, <b>Mango smoothie</b> and <b>Sparkling water</b>.'],
+    ['glide', 'Tap through a job with movement set to full, then to still.', 'Full moves smoothly, and still goes straight to the next picture.']
+  ],
   '0.9.10': [
     ['plant', 'At the farm, tap <b>What I’m planting</b> and choose something new. Plant it, water it and pick it.', 'The plot shows what you chose, and picking it says how much you got.'],
     ['mixed', 'Plant different things on different plots, then tap <b>Do the next step on every plot</b>.', 'Each plot keeps its own crop.'],
