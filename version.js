@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.3',
+  version: '0.10.4',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,15 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.4', date: 'December 31, 2026', main: 'A beach at the end of the street.', items: [
+      'Look for shells, build in the sand, dip your toes, watch the waves, have a picnic, or look in the tide pool. It’s all free.',
+      'Lie on a towel under an umbrella, by yourself or next to a friend.',
+      'A boardwalk goes all the way to the water, so you never have to touch the sand. There’s a free beach wheelchair, too.',
+      'Sun reminders help you remember shade, a hat, long sleeves and sunscreen. You can turn them off.',
+      'Waves and gulls have their own switches, and gulls start off.',
+      'There’s a quiet, shady hut, an accessible restroom, and three ways to get the sand off.',
+      'Ask a friend along, keep photos, and put the shells you like on a shelf at home.'
+    ] },
     { version: '0.10.3', date: 'December 31, 2026', main: 'Chores at home, only for when you feel like it.', items: [
       'Vacuum, tidy up, dust, water the houseplants, take out the trash and sort the recycling. Tap Chores in any room, or Around the house on your front step.',
       'Use your finger or the buttons, or ask a helper or a friend to do some of it.',

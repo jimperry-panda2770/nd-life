@@ -186,3 +186,6 @@ dialog.working{--p:var(--deep);--i:var(--ink);--go:var(--hot);--on:var(--onhot);
 .call8{border-left:5px solid var(--sun);background:var(--tint);border-radius:.4rem 1rem 1rem .4rem;padding:.5rem .8rem;display:grid;gap:.1rem}#ksheet .call8 p{margin:0;display:flex;align-items:center;gap:.5rem}.call8 .ico{flex:none}
 #ksheet .words4 dt{width:6.9rem}
 .cv7.ch8{border:0;border-radius:1.1rem;cursor:grab}.goals8{display:grid;gap:.4rem}
+.sea9{animation:sea9 9s ease-in-out infinite alternate}@keyframes sea9{from{transform:translate(-14px,-2px)}to{transform:translate(14px,3px)}}[data-m=gentle] .sea9{animation-duration:16s}.keep9{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--line);padding:.3rem 0}#ksheet .keep9 .btn{width:auto;flex:none;margin:0}.fact9{background:var(--tint);border-radius:1rem;padding:.6rem .8rem}
+#ksheet .fact9 p{margin:0 0 .5rem}#ksheet p.fact9{margin-block:.6rem}
+#ksheet div.fact9{display:grid;gap:.5rem}#ksheet div.fact9 :is(p,.btn){margin:0}
