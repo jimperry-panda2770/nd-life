@@ -3,8 +3,8 @@
 // Each one can be done with a finger, with buttons, by a helper, or partway. No clocks, no scores, no coins.
 Object.assign(APP.icons, { broom: 'M19 3l-7 9M9 10.500l5 4.500-2 6H4.500zM8 21l1-4M11 21l.5-3.500', dust: 'M14 10L20 4M4 14q0-6 6-6 6 0 6 6t-6 6-6-6M7 14h6M10 11v6', bin: 'M5 7h14M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500', box: 'M4 9h16v11H4zM4 9l2-4h12l2 4M10 13h4' });
 const HUM8 = { off: 'Silent', soft: 'A soft hum' }, HAND8 = { bare: 'My hands', gloves: 'Gloves', long: 'A long handle' }, SOAP8 = { none: 'No scent', fresh: 'A light scent' };
-const freshChore = () => ({ hum: 'off', hand: 'bare', soap: 'none' });
-function cleanChore(o) { const f = freshChore(); if (!o || typeof o !== 'object') return f; f.hum = key7(HUM8, o.hum, 'off'); f.hand = key7(HAND8, o.hand, 'bare'); f.soap = key7(SOAP8, o.soap, 'none'); return f; }
+const freshChore = () => ({ hum: 'off', hand: 'bare', soap: 'none', ...OUT0 });
+function cleanChore(o) { const f = freshChore(); if (!o || typeof o !== 'object') return f; f.hum = key7(HUM8, o.hum, 'off'); f.hand = key7(HAND8, o.hand, 'bare'); f.soap = key7(SOAP8, o.soap, 'none'); for (const k in OUTKEYS) f[k] = key7(OUTKEYS[k], o[k], OUT0[k]); return f; }
 
 /* ---------- Things to put away, and places to put them. Everything is drawn around its own middle ---------- */
 const THING8 = {
@@ -72,23 +72,23 @@ const CHORE8 = { // title, the button, what's written in My days when it's done,
 
 /* ---------- Who's helping: a helper, or a friend who'd come over anyway. Or nobody ---------- */
 let who8, from8 = 'house', ch8 = null;
-const pal8 = () => who8 !== undefined && (who8 === '' || canVisit(who8)) ? who8 : around('helper') ? 'helper' : '', palName8 = () => esc(person4(pal8()).name);
+const pal8 = () => near9 ? near9 : who8 !== undefined && (who8 === '' || canVisit(who8)) ? who8 : around('helper') ? 'helper' : '', palName8 = () => esc(person4(pal8()).name);
 const YES8 = ['I’ll do this side.', 'Happy to. I find this quite relaxing.', 'You choose the music, I’ll do this bit.', 'Got it. Sit down if you like.'];
 ACTIONS.chorewho = () => { onClose = null; const L = guestsNow().filter((x, i, a) => a.indexOf(x) === i); open('Who’s helping?', `<p>They’re here because they like it. You can do any of it yourself, too.</p><div class="goods folks">${L.map(id => `<button type="button" class="good" data-do="chorepal" data-who="${id}" aria-pressed="${pal8() === id}"><span aria-hidden="true">${person(person4(id).look)}</span><b>${esc(person4(id).name)}</b></button>`).join('')}</div>${row('face', 'Just me', 'chorepal" data-who="', pal8() ? '' : 'Chosen')}`, 'Go back'); at('chore'); onClose = () => setTimeout(chores8); };
 ACTIONS.chorepal = b => { const id = b.dataset.who; if (id && !canVisit(id)) return; who8 = id || ''; sfx('tap'); onClose = null; chores8(); toast(id ? `${palName8()} will help.` : 'Just you. That’s fine, too.'); };
 
 /* ---------- The lists: one for each room, and one for the whole house ---------- */
-const chores8 = () => from8 === 'house' ? house8() : roomChores(from8), back8 = () => setTimeout(chores8);
+const chores8 = () => from8 === 'near' ? neighbor9(near9) : from8 === 'house' ? house8() : roomChores(from8), back8 = () => setTimeout(chores8);
 const comfort8 = vac => `<h3>How you like it</h3>${vac ? pick('ch-hum', HUM8, st.chore.hum, 'The vacuum') : ''}${pick('ch-hand', HAND8, st.chore.hand, 'What you’ll use')}${pick('ch-soap', SOAP8, st.chore.soap, 'Soap')}${vac && st.chore.hum === 'soft' && !st.set.sound ? '<p class="soft small">Sound is off for the whole game right now, so it stays silent.</p>' : ''}`;
 const whoRow = () => row('people', 'Who’s helping', 'chorewho', pal8() ? palName8() : 'Just me');
 const extra8 = r => `${r === 'kitchen' ? row('bin', 'Take out the trash', 'trash8') + row('box', 'Sort the recycling', 'chore" data-k="recycle') + (has4('kitchen', 'dish') ? row('drop', 'Run the dishwasher', 'dishes') : '') : ''}${r === 'laundry' ? row('shirt', 'Do some laundry', 'laundry') : ''}`;
 function roomChores(r) {
-  if (!Object.hasOwn(ROOMS, r)) return; from8 = r; onClose = null; ch8 = null;
+  if (!Object.hasOwn(ROOMS, r)) return; from8 = r; near9 = ''; onClose = null; ch8 = null;
   open('Chores', `${roomArt(r)}<p>Nothing here needs doing. The ${low8(r)} is fine just as it is. These are for when you feel like it.</p>${row(r === 'porch' ? 'broom' : 'broom', r === 'porch' ? 'Sweep the porch' : `Vacuum the ${low8(r)}`, 'chore" data-k="vac')}${row('box', 'Tidy up', 'chore" data-k="tidy')}${DUSTY8.includes(r) ? row('dust', 'Dust', 'chore" data-k="dust') : ''}${plants8().includes(r) ? row('leaf', 'Water the plants', 'chore" data-k="water') : ''}${extra8(r)}${whoRow()}${comfort8(r !== 'porch')}`, 'Back to the room'); at('chore'); onClose = () => setTimeout(() => inside(r));
 }
 function house8() {
-  from8 = 'house'; onClose = null; ch8 = null;
-  open('Around the house', `<p>Your home never gets dirty, so none of this needs doing. Pick anything you like the feel of, and stop whenever you want.</p><h3>For the whole house</h3>${plants8().length ? row('leaf', 'Water the plants', 'chore" data-k="water') : ''}${extra8('kitchen')}${extra8('laundry')}${whoRow()}<h3>Vacuum, tidy or dust a room</h3>${Object.entries(ROOMS).map(([k, x]) => row(ROOMICO[k], x.name, `roomchores" data-k="${k}`)).join('')}`, 'Back to the front step'); at('chore'); onClose = () => setTimeout(home);
+  from8 = 'house'; near9 = ''; onClose = null; ch8 = null;
+  open('Around the house', `<p>Your home never gets dirty, so none of this needs doing. Pick anything you like the feel of, and stop whenever you want.</p><h3>For the whole house</h3>${plants8().length ? row('leaf', 'Water the plants', 'chore" data-k="water') : ''}${extra8('kitchen')}${extra8('laundry')}${whoRow()}<h3>Outside</h3>${outRows()}<h3>Vacuum, tidy or dust a room</h3>${Object.entries(ROOMS).map(([k, x]) => row(ROOMICO[k], x.name, `roomchores" data-k="${k}`)).join('')}`, 'Back to the front step'); at('chore'); onClose = () => setTimeout(home);
 }
 ACTIONS.house8 = house8; ACTIONS.roomchores = b => roomChores(b.dataset.k); ACTIONS.chores = () => roomChores(roomNow);
 
@@ -98,7 +98,7 @@ ACTIONS.chore = b => { const k = b.dataset.k, r = from8 === 'house' ? 'living' :
 function startChore(k, r) {
   const d = ch8 = { k, r, did: 0, helped: 0, words: '', trail: [], x: 150, y: 130, sel: -1, back: [] };
   if (k === 'vac') d.L = mix8([[34, 34], [84, 58], [134, 30], [186, 60], [236, 34], [270, 74], [40, 96], [96, 112], [150, 84], [204, 110], [254, 124], [60, 146], [122, 156], [186, 154], [236, 160]]).map(([x, y]) => [x + Math.round(Math.random() * 12 - 6), y + Math.round(Math.random() * 10 - 5)]);
-  else if (k === 'dust') d.L = Object.entries(DUST8).flatMap(([z, [, P]]) => P.map(([x, y]) => [x, y, z])); else if (k === 'water') d.L = plants8();
+  else if (k === 'dust') d.L = Object.entries(DUST8).flatMap(([z, [, P]]) => P.map(([x, y]) => [x, y, z])); else if (k === 'water') d.L = plants8(); else if (isOut(k)) d.L = outList(k);
   else { const [P, L] = k === 'tidy' ? TIDY8[r] : SORT8[k]; d.P = P; d.L = mix8(L).map((id, i) => ({ id, p: '', x: [54, 150, 246][i % 3], y: i < 3 ? 125 : 181 })); }
   sfx('good'); draw8(); $('.body', sheet).scrollTop = 0;
 }
@@ -116,14 +116,14 @@ function doSome(n) { // the nearest bits first, so the tool never jumps far
 ACTIONS.dosome = () => { if (!ch8) return; ch8.words = ''; const all = st.set.pace.steps === 'one'; doSome(some8()); if (all && !ch8.sharp) return ACTIONS.done8(); sfx('tap'); keepSpot(draw8); focus7('[data-do=dosome],[data-do=done8]'); };
 ACTIONS.palsome = b => { const id = pal8(); if (!ch8 || !id) return; const rest = b?.dataset.k === 'rest'; doSome(rest ? 99 : Math.max(2, Math.ceil(left8() / 2))); ch8.helped++; ch8.by = id; ch8.sharpBy = ch8.sharp ? id : ''; ch8.words = YES8[ch8.helped % YES8.length]; sfx('tap'); keepSpot(draw8); focus7('[data-do=dosome],[data-do=done8]'); };
 const say8 = () => ch8.words && !hush4 && ch8.by ? bubble(`${palName8()}: ${words4(ch8.by, ch8.words)}`) : '';
-const wrote8 = part => { const d = ch8, w = CHORE8[d.k][2](d.r, part); log('chores', w); if (!part) cheer(cap1(w)); if (d.by && FOLK.includes(d.by)) log('together', `did some chores with ${PEOPLE[d.by].name}`); save(); };
+const wrote8 = part => { const d = ch8, w = CHORE8[d.k][2](d.r, part); log(near9 ? 'lent' : 'chores', w); if (!part) cheer(cap1(w)); if (d.by && FOLK.includes(d.by) && !near9) log('together', `did some chores with ${PEOPLE[d.by].name}`); save(); };
 const leave8 = () => { onClose = () => { if (ch8?.did && !(isSort() && !ch8.L.some(x => x.p))) { const part = left8() > 0 || ch8.k === 'dishes' || ch8.k === 'laundry'; wrote8(part); toast(part ? 'What you did still counts.' : 'All done.'); } ch8 = null; sense(); back8(); }; };
 const helpRow8 = () => pal8() && left8() ? `<div class="two"><button class="btn" type="button" data-do="palsome">${palName8()} does some</button><button class="btn" type="button" data-do="palsome" data-k="rest">${palName8()} does the rest</button></div>` : '';
 const go8 = (more = '') => `${left8() ? `<button class="btn main big" type="button" data-do="dosome">${st.set.pace.steps === 'one' ? 'Do all of it' : CHORE8[ch8.k][1](ch8.r)}</button>` : `<button class="btn main big" type="button" data-do="done8">${{ dishes: 'Add the soap', laundry: 'On to the wash' }[ch8.k] || 'All done'}</button>`}${more}${helpRow8()}`;
-const draw8 = () => { if (!ch8) return; onClose = null; ({ vac: drawFloor, dust: drawDust, water: drawPlants }[ch8.k] || drawSort)(); sense(); leave8(); };
+const draw8 = () => { if (!ch8) return; onClose = null; ({ vac: drawFloor, dust: drawDust, water: drawPlants }[ch8.k] || (isOut(ch8.k) ? drawOut : drawSort))(); sense(); leave8(); };
 ACTIONS.done8 = () => {
   const d = ch8; if (!d) return; if (d.k === 'dishes' || d.k === 'laundry') { const k = d.k, by = d.by; onClose = null; ch8 = null; if (by && FOLK.includes(by)) log('together', `did some chores with ${PEOPLE[by].name}`); return wash8(k); }
-  wrote8(false); const helped = d.by && pal8(); onClose = null; ch8 = null; sfx('good'); const E = { vac: d.r === 'porch' ? 'Swish. The porch looks lovely, and it did before, too.' : 'Nice neat lines. The room feels a little calmer.', dust: 'It smells clean, and nothing’s been moved.', tidy: 'Everything has a place. They’re the places you chose.', water: 'They look pleased. They’re always fine, even if you forget them.', recycle: 'Sorted. Every town does this a little differently, so follow yours in real life.' }[d.k];
+  wrote8(false); const helped = d.by && pal8(); onClose = null; ch8 = null; sfx('good'); if (isOut(d.k)) return outDone(d); const E = { vac: d.r === 'porch' ? 'Swish. The porch looks lovely, and it did before, too.' : 'Nice neat lines. The room feels a little calmer.', dust: 'It smells clean, and nothing’s been moved.', tidy: 'Everything has a place. They’re the places you chose.', water: 'They look pleased. They’re always fine, even if you forget them.', recycle: 'Sorted. Every town does this a little differently, so follow yours in real life.' }[d.k];
   open('All done', `${roomArt(d.k === 'recycle' ? 'kitchen' : d.r)}<p role="status">${E}</p>${helped && !hush4 ? bubble(`${palName8()}: ${words4(d.by, 'That was nice. Thanks for letting me help.')}`) : ''}${d.k === 'recycle' || st.chore.hand === 'bare' ? washRow(chores8) : ''}`, 'Back'); at('chore'); sense(); onClose = back8;
 };
 
@@ -132,10 +132,10 @@ const hum8 = () => sheet.open && sheet.dataset.at === 'vac' && ch8?.k === 'vac' 
 const REACH8 = 27, crumb8 = ([x, y], i) => `<g data-s="${x},${y}" transform="translate(${x} ${y})" fill="${['#8a6242', '#6d5338', '#a8763e'][i % 3]}"><circle r="4"/><circle cx="8" cy="4" r="3"/><circle cx="-7" cy="5" r="2.500"/><circle cx="2" cy="-7" r="2.500"/></g>`;
 const vacArt = porch => porch ? '<path d="M2 14L16 84" stroke="#c98d55" stroke-width="7" stroke-linecap="round"/><path d="M-18-8h36l-8 24h-18z" fill="#eab541"/><path d="M-12-6v14M-4-6v18M4-6v18M12-6v14" stroke="#b98a2c" stroke-width="2.500"/><path d="M-9 14h18" stroke="#c8553d" stroke-width="6" stroke-linecap="round"/>' : '<rect x="-24" y="-9" width="48" height="19" rx="8" fill="#4d5a5c"/><rect x="-19" y="-6" width="38" height="6" rx="3" fill="#9fd8cf"/><path d="M0 10v14" stroke="#4d5a5c" stroke-width="10"/><rect x="-12" y="20" width="24" height="38" rx="11" fill="#3a9c98"/><circle cy="39" r="6" fill="#d6f0ec"/><path d="M0 58v18" stroke="#4d5a5c" stroke-width="7"/><path d="M-9 80h18" stroke="#4d5a5c" stroke-width="8" stroke-linecap="round"/>';
 const clothArt = () => ({ bare: '<path d="M-20-12q20-8 40 0 5 13-2 24-18 7-36 0-7-12-2-24z" fill="#f2a9c0"/><path d="M-13-3q13-5 26 0M-13 5q13 5 26 0" stroke="#fff" stroke-width="3" fill="none"/>', gloves: '<path d="M-14 18V-2q0-5 4-5t4 5v-9q0-5 4-5t4 5v8-5q0-5 4-5t4 5v18q0 12-12 12t-12-4z" fill="#eab541"/>', long: '<path d="M4 10l22 62" stroke="#a8784c" stroke-width="6" stroke-linecap="round"/><g fill="#8f7ac9"><circle cx="-8" cy="-8" r="11"/><circle cx="8" cy="-9" r="11"/><circle cx="-9" cy="6" r="11"/><circle cx="8" cy="6" r="11"/><circle r="12"/></g>' }[st.chore.hand]);
-function move8(x, y) { const d = ch8; d.x = Math.min(284, Math.max(16, x)); d.y = Math.min(190, Math.max(12, y)); const n = d.L.length; d.L = d.L.filter(q => Math.hypot(q[0] - d.x, q[1] - d.y) >= REACH8); d.trail.push([Math.round(d.x), Math.round(d.y)]); if (d.trail.length > 400) d.trail.splice(0, 100); if (d.L.length < n) d.did++; return d.L.length < n; }
+function move8(x, y) { const d = ch8; d.x = Math.min(284, Math.max(16, x)); d.y = Math.min(190, Math.max(12, y)); if (d.k === 'mow') offFlowers(d); const n = d.L.length; d.L = d.L.filter(q => Math.hypot(q[0] - d.x, q[1] - d.y) >= REACH8); d.trail.push([Math.round(d.x), Math.round(d.y)]); if (d.trail.length > 400) d.trail.splice(0, 100); if (d.L.length < n) d.did++; return d.L.length < n; }
 const trail8 = () => ch8.trail.length ? `M${ch8.trail.map(p => p.join(' ')).join('L')}${ch8.trail.length < 2 ? 'h.1' : ''}` : '';
 const arrows8 = () => `<div class="move7" role="group" aria-label="Move it">${[['left', 'Left'], ['up', 'Up'], ['down', 'Down'], ['right', 'Right']].map(([k, t]) => `<button class="btn" type="button" data-do="push8" data-k="${k}">${t}</button>`).join('')}</div>`;
-ACTIONS.push8 = b => { const k = b.dataset.k, d = ch8, m = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[Object.hasOwn({ left: 1, right: 1, up: 1, down: 1 }, k) ? k : '']; if (d?.k !== 'vac' || !m) return; for (let i = 0; i < 3; i++) move8(d.x + m[0] * 14, d.y + m[1] * 14); d.words = ''; sfx('tap'); keepSpot(draw8); focus7(`[data-do=push8][data-k=${k}]`); };
+ACTIONS.push8 = b => { const k = b.dataset.k, d = ch8, m = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[Object.hasOwn({ left: 1, right: 1, up: 1, down: 1 }, k) ? k : '']; if (!(d?.k === 'vac' || isOut(d?.k)) || !m) return; if (m[1]) d.wy = undefined; else d.wy ??= d.y; for (let i = 0; i < 3; i++) move8(d.x + m[0] * 14, d.y + m[1] * 14); if (d.k === 'mow' && m[0]) backToRow(d, m[0]); d.words = ''; sfx('tap'); keepSpot(draw8); focus7(`[data-do=push8][data-k=${k}]`); };
 function drawFloor() {
   const d = ch8, h = st.home[d.r], porch = d.r === 'porch', stone = ['stone', 'slate'].includes(h.floor), n = d.L.length;
   open(CHORE8.vac[0](d.r), `<svg id="cv8" class="cv7 ch8" viewBox="0 0 300 210" role="img" aria-label="The floor of the ${low8(d.r)}${n ? ', with some crumbs' : ', all clear'}"><rect width="300" height="210" fill="${FLOORS[h.floor][1]}"/><path d="${stone ? 'M0 50h300M0 102h300M0 154h300M60 0v50M160 0v50M250 0v50M110 50v52M210 50v52M60 102v52M160 102v52M250 102v52M110 154v56M210 154v56' : h.floor === 'moss' ? '' : 'M0 30h300M0 60h300M0 90h300M0 120h300M0 150h300M0 180h300'}" stroke="#000" opacity=".09" stroke-width="2.500"/>${FURN[h.rug] ? `<g transform="translate(75 40) scale(1.5 1.2)" opacity=".9">${FURN[h.rug][2]()}</g>` : ''}<path id="tr8" d="${trail8()}" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".2"/><g>${d.L.map(crumb8).join('')}</g><g id="tool8" transform="translate(${d.x} ${d.y})">${vacArt(porch)}</g></svg>
@@ -205,6 +205,6 @@ ACTIONS.laundry = () => begin8('laundry'); ACTIONS.dishes = () => has4('kitchen'
 
 // Every choice made with a row of buttons
 function choreChange(n, el) {
-  if (!n?.startsWith('ch-')) return false; const f = n.slice(3), S = { hum: HUM8, hand: HAND8, soap: SOAP8 }[f], v = el.value, where = sheet.dataset.at; if (!S || !Object.hasOwn(S, v)) return true; st.chore[f] = v; save(); sfx('tap');
+  if (!n?.startsWith('ch-')) return false; const f = n.slice(3), S = Object.hasOwn(OUTKEYS, f) ? OUTKEYS[f] : { hum: HUM8, hand: HAND8, soap: SOAP8 }[f], v = el.value, where = sheet.dataset.at; if (!S || !Object.hasOwn(S, v)) return true; st.chore[f] = v; save(); sfx('tap');
   const title = $('#sheet-title').textContent; keepSpot(() => ch8 ? draw8() : title.startsWith('Soap') ? wash8(title.endsWith('dishes') ? 'dishes' : 'laundry') : where === 'scrape' ? scrape8() : chores8()); sense(); focus7(`[name="${n}"][value="${v}"]`); return true;
 }
