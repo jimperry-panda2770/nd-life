@@ -1,7 +1,7 @@
 // Color on the street, the line of customers at the market, and food for home.
 const COLOR = { off: 'Plain', some: 'Some color', lots: 'Lots of color' }, LINE = { on: 'In a line', off: 'One at a time' }, STREET0 = { color: 'some', flags: 'mix', line: 'on' };
 const cleanStreet = (s, is) => ({ color: is(s.color, COLOR, 'some'), flags: s.flags === 'mix' ? 'mix' : is(s.flags, PRIDE, 'mix'), line: is(s.line, LINE, 'on') });
-const MIX = ['rainbow', 'trans', 'bi', 'lesbian', 'nonbinary', 'pan', 'ace', 'aro'], flagsNow = () => st.set.flags === 'mix' ? MIX : [st.set.flags];
+const MIX = ['rainbow', 'trans', 'progress', 'bi', 'lesbian', 'nonbinary', 'pan', 'ace', 'aro', 'intersex', 'agender', 'fluid', 'queer'], flagsNow = () => st.set.flags === 'mix' ? MIX : [st.set.flags];
 
 /* ---------- Drawing it. Every piece takes the name of a flag, so any of them can be the player's own colors ---------- */
 const TRIM = {
@@ -13,19 +13,19 @@ const TRIM = {
   crossing: [124, 60, (f, c) => c.map((k, i) => `<rect x="${(i * 124 / c.length + 1.5).toFixed(1)}" y="2" width="${(124 / c.length - 3).toFixed(1)}" height="56" rx="6" fill="${k}" opacity=".72"/>`).join('')]
 };
 const trim = (kind, f) => { const [w, h, draw] = TRIM[kind], g = 'tr' + (++uid); return svg(w, h, `<defs>${stripes(g, f)}</defs>${draw(f, PRIDE[f], g)}`); };
-async function streetPics(add) { if (st.set.color === 'off') return; const F = flagsNow(); for (const k in TRIM) if (st.set.color === 'lots' || k === 'garland' || k === 'bed') await Promise.all(F.map((f, i) => add(`trim-${k}-${i}`, trim(k, f), TRIM[k][0], TRIM[k][1]))); }
+async function streetPics(add) { await postPics(add); if (st.set.color === 'off') return; const F = flagsNow(); for (const k in TRIM) if (st.set.color === 'lots' || k === 'garland' || k === 'bed') await Promise.all(F.map((f, i) => add(`trim-${k}-${i}`, trim(k, f), TRIM[k][0], TRIM[k][1]))); }
 const BEDS = [[354, 590], [354, 1090], [354, 1600], [354, 1990], [512, 170], [512, 1080], [512, 1390], [512, 1850]], STRINGS = [[330, 1118], [325, 1532], [330, 560]], CROSS = [[388, 690], [388, 1265], [388, 1640]];
 function trimStreet(t) { // hangs everything on the street as it's set now
-  t.trims?.forEach(i => i.destroy()); t.trims = []; const how = st.set.color, n = flagsNow().length; if (how === 'off') return; let c = 0;
-  const put = (kind, x, y, depth, w = TRIM[kind][0]) => { const i = t.add.image(x, y, `trim-${kind}-${c++ % n}`).setOrigin(0).setDisplaySize(w, TRIM[kind][1]).setDepth(depth); i.kind = kind; t.trims.push(i); };
+  t.trims?.forEach(i => i.destroy()); t.trims = []; const done = postsUp(t), how = st.set.color, F = flagsNow(); if (how === 'off') return; let c = 0;
+  const put = (kind, x, y, depth, w = TRIM[kind][0]) => { const f = farFlag(done, x + w / 2, y + TRIM[kind][1] / 2, F, c++), i = t.add.image(x, y, `trim-${kind}-${f}`).setOrigin(0).setDisplaySize(w, TRIM[kind][1]).setDepth(depth); i.kind = kind; i.flag5 = F[f]; i.mid5 = [x + 47, y + 35]; t.trims.push(i); };
   TREES.forEach((p, i) => { if (how === 'lots' || i % 2 === 0) put('garland', p[0] - 55, p[1] - 128, p[1] + .5); }); BEDS.forEach(p => put('bed', p[0], p[1], .4)); if (how !== 'lots') return;
   TREES.forEach(p => put('ribbon', p[0] - 55, p[1] - 128, p[1] + .6)); LAMPS.forEach(l => put('banner', l[0] - 2, l[1] - 70, l[1] + .5)); STRINGS.forEach(p => put('bunting', p[0], p[1], 2400)); CROSS.forEach(p => put('crossing', p[0], p[1], .3));
 }
 
 /* ---------- Choosing it ---------- */
 const streetPicture = () => { const F = flagsNow(), how = st.set.color, f = i => F[i % F.length], P = OUT[st.set.theme], g = (kind, i, x, y, k = 1) => how === 'off' ? '' : `<g transform="translate(${x} ${y}) scale(${k})">${inner(trim(kind, f(i)))}</g>`; return svg(360, 170, `<defs><clipPath id="stp"><rect width="360" height="170" rx="20"/></clipPath></defs><g clip-path="url(#stp)"><rect width="360" height="170" fill="${P.grass}"/><path d="M118 0h124v170H118z" fill="${P.path}"/>${how === 'lots' ? g('crossing', 4, 118, 104) : ''}<g transform="translate(4 12)">${inner(tree(P, 0))}</g><g transform="translate(246 12)">${inner(tree(P, 1))}</g>${g('garland', 0, 4, 12)}${g('garland', 1, 246, 12)}${how === 'lots' ? g('ribbon', 2, 4, 12) + g('ribbon', 3, 246, 12) + g('bunting', 0, 60, 4) : ''}${g('bed', 2, 88, 100)}${g('bed', 3, 240, 100)}</g>`, 'class="scene" aria-hidden="true"'); };
-let hung = null; const hang = () => { const k = st.set.color + st.set.flags; if (hung === k) return; hung = k; repaint('street'); };
-ACTIONS.streetcolor = b => { hung ??= st.set.color + st.set.flags; if (b) streetcolorFrom = sheet.dataset.at === 'home' || $('#sheet-title')?.textContent === 'Your front step' ? home : null; open('Street colors', `<p>Flags on the trees and flowers by the path. Have as much color as you like, or none.</p>${streetPicture()}${pick('color', COLOR, st.set.color, 'How much')}<h3>Which colors</h3><div class="sws"><button type="button" class="mix" data-do="streetflag" data-k="mix" aria-pressed="${st.set.flags === 'mix'}">All the flags</button>${Object.entries(PRIDES).map(([k, t]) => `<button type="button" data-do="streetflag" data-k="${k}" aria-pressed="${st.set.flags === k}" aria-label="${t}">${swatch(k)}</button>`).join('')}</div>${row('brush', 'My colors', 'palette')}`, 'Done'); at('streetcolor'); onClose = () => { hang(); if (streetcolorFrom) setTimeout(streetcolorFrom); }; };
+let hung = null; const hang = () => { const k = streetKey(); if (hung === k) return; hung = k; repaint('street'); };
+ACTIONS.streetcolor = b => { hung ??= streetKey(); if (b) streetcolorFrom = sheet.dataset.at === 'home' || $('#sheet-title')?.textContent === 'Your front step' ? home : null; open('Street colors', `${pridePart()}<h3>Trees and flowers</h3><p>Flags on the trees, and flowers by the path. Have as much color as you like, or none.</p>${streetPicture()}${pick('color', COLOR, st.set.color, 'How much')}<h3>Which colors</h3><div class="sws"><button type="button" class="mix" data-do="streetflag" data-k="mix" aria-pressed="${st.set.flags === 'mix'}">All the flags</button>${Object.entries(PRIDES).map(([k, t]) => `<button type="button" data-do="streetflag" data-k="${k}" aria-pressed="${st.set.flags === k}" aria-label="${t}">${swatch(k)}</button>`).join('')}</div>${row('brush', 'My colors', 'palette')}`, 'Done'); at('streetcolor'); onClose = () => { hang(); if (streetcolorFrom) setTimeout(streetcolorFrom); }; };
 let streetcolorFrom = null;
 ACTIONS.streetflag = b => { st.set.flags = b.dataset.k; if (st.set.color === 'off') st.set.color = 'some'; save(); keepSpot(() => ACTIONS.streetcolor()); $(`[data-do=streetflag][data-k=${b.dataset.k}]`, sheet)?.focus({ preventScroll: true }); say(b.getAttribute('aria-label') || b.textContent); };
 

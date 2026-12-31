@@ -57,9 +57,9 @@ const canWear = k => !OUTFIT[k] || !!st.own[k];
 
 /* ---------- The player's own colors: up to five, for clothes, flags and home ---------- */
 const PAL0 = ['#5d9fd6', '#ffffff', '#e79bb0']; let palFrom = null;
-const usesMine = () => st.flag === 'mine' || [st.look, ...myGuides().map(g => guideOf(g).look)].some(l => l.topColor === 'mine' || l.bagColor === 'mine');
+const usesMine = () => st.flag === 'mine' || (st.set.pride.on && Object.values(st.set.pride.at).includes('mine')) || [st.look, ...myGuides().map(g => guideOf(g).look)].some(l => l.topColor === 'mine' || l.bagColor === 'mine');
 ACTIONS.palette = () => {
-  palFrom ??= sheet.dataset.at === 'streetcolor' ? () => ACTIONS.streetcolor() : sheet.dataset.at === 'decorate' ? ACTIONS.decorate : sheet.dataset.at === 'furnish' ? ACTIONS.furnish : lookAt; const back = palFrom, L = st.palette;
+  palFrom ??= sheet.dataset.at === 'streetcolor' ? () => ACTIONS.streetcolor() : sheet.dataset.at === 'decorate' ? ACTIONS.decorate : sheet.dataset.at === 'furnish' ? ACTIONS.furnish : sheet.dataset.at === 'flags5' ? () => flagCard('mine') : lookAt; const back = palFrom, L = st.palette;
   open('My colors', `<p>Pick up to five colors. Use them on clothes, your flag and things at home.</p><div class="mypal">${swatch('mine')}</div><div class="palrow">${L.map((c, i) => `<div><label class="palc" style="background:${c}"><span class="sr">Color ${i + 1}</span><input type="color" data-pal="${i}" value="${c}"></label>${L.length > 1 ? `<button class="give" type="button" data-do="paldrop" data-i="${i}">Remove<span class="sr"> color ${i + 1}</span></button>` : ''}</div>`).join('')}${L.length < 5 ? '<button class="btn" type="button" data-do="paladd">Add a color</button>' : ''}</div>`, 'Done'); at('palette');
   onClose = () => { palFrom = null; if (usesMine()) changed = true; repaint(usesMine() || st.set.flags === 'mine' ? undefined : 'flag'); setTimeout(back); };
 };
