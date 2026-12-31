@@ -20,8 +20,10 @@ self.APP = {
   notes: [
     { version: '0.10.4', date: 'December 31, 2026', main: 'A beach at the end of the street.', items: [
       'Look for shells, build in the sand, dip your toes, watch the waves, have a picnic, or look in the tide pool. It’s all free.',
+      'Lie on a towel under an umbrella, by yourself or next to a friend.',
       'A boardwalk goes all the way to the water, so you never have to touch the sand. There’s a free beach wheelchair, too.',
-      'You choose the shade, hat, sunglasses and sunscreen. Waves and gulls have their own switches, and gulls start off.',
+      'Sun reminders help you remember shade, a hat, long sleeves and sunscreen. You can turn them off.',
+      'Waves and gulls have their own switches, and gulls start off.',
       'There’s a quiet, shady hut, an accessible restroom, and three ways to get the sand off.',
       'Ask a friend along, keep photos, and put the shells you like on a shelf at home.'
     ] },
