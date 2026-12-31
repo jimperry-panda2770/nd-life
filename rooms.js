@@ -71,12 +71,12 @@ let little4 = null;
 function smallStart(k, back) { little4 = { k, step: 0, back: back || (() => inside(LITTLE4[k][1])) }; sfx('tap'); onClose = null; drawSmall(); }
 function drawSmall() {
   const { k, step, back } = little4, [t, , L] = LITTLE4[k], one = st.set.pace.steps === 'one', few = st.set.pace.steps === 'few', S = one || few ? [L[0][0], { wash: 'Wash them', teeth: 'Brush them', shower: 'All done', soak: 'All done', laundry: 'Do the laundry' }[k] || LITTLE4[k][4], L[Math.min(1, L.length - 1)][2]] : L[step];
-  open(t, `${S[2]()}${one || few ? '' : `<h3>${step + 1} of ${L.length}</h3>`}<p>${S[0]}</p>${k === 'soup' && (one || few || step === 1) ? callOut('hot', st.company ? buddy().id : '') : ''}<button class="btn main big" type="button" data-do="littlenext">${S[1]}</button>`, 'That’s enough for now'); at('small'); onClose = () => { little4 = null; setTimeout(back); };
+  open(t, `${S[2]()}${one || few ? '' : `<h3>${step + 1} of ${L.length}</h3>`}<p>${S[0]}</p>${k === 'soup' && (one || few || step === 1) ? callOut('hot', st.company ? buddy().id : '') : ''}${use9(k, one || few ? 0 : step)}${call9(k, step, st.set.pace.steps)}<button class="btn main big" type="button" data-do="littlenext">${S[1]}</button>`, 'That’s enough for now'); at('small'); onClose = () => { little4 = null; setTimeout(back); };
 }
 ACTIONS.littlenext = () => { if (!little4) return; const { k, back } = little4, [t, , L, end, , food] = LITTLE4[k]; onClose = null; if (st.set.pace.steps === 'all' && little4.step < L.length - 1) { little4.step++; sfx('tap'); drawSmall(); $('[data-do=littlenext]', sheet)?.focus({ preventScroll: true }); return; }
-  little4 = null; if (k === 'wash') handsClean = true; if (k === 'shower' || k === 'soak') { handsClean = true; log('rests'); } if (food) eatenNow(); sfx('good'); if (k === 'wash' && back.quiet) { back(); toast('Hands washed.'); return; }
-  open(t, `${back.art ? back.art() : roomArt(LITTLE4[k][1], food ? { pose: 'table', ...food() } : { pose: k === 'wash' || k === 'teeth' ? 'sink' : '' })}<p role="status">${end}</p>${food ? washRow(back) : ''}`, 'Back'); at('small'); onClose = () => setTimeout(back); };
-for (const k of ['teeth', 'shower', 'soak', 'laundry']) ACTIONS[k] = () => smallStart(k);
+  little4 = null; if (k === 'wash') handsClean = true; if (k === 'shower' || k === 'soak') { handsClean = true; log('rests'); } if (food) eatenNow(); after8(k); sfx('good'); if (k === 'wash' && back.quiet) { back(); toast('Hands washed.'); return; }
+  open(t, `${back.art ? back.art() : roomArt(LITTLE4[k][1], food ? { pose: 'table', ...food() } : { pose: k === 'wash' || k === 'teeth' ? 'sink' : '' })}<p role="status">${end}</p>${food ? washRow(back) : ''}${more8(k, back)}`, 'Back'); at('small'); onClose = () => setTimeout(back); };
+for (const k of ['teeth', 'shower', 'soak']) ACTIONS[k] = () => smallStart(k);
 
 /* ---------- The toilet: the door closes, then flush, then hands ---------- */
 const toBath = () => { onClose = () => setTimeout(() => inside('bath')); };
