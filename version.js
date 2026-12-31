@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.0',
+  version: '0.10.1',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.1', date: 'December 31, 2026', main: 'Art and cooking classes at the Community center.', items: [
+      'Paint a picture, make a clay pot or make a paper collage with Ellis. Keep it for your home, or give it to a friend.',
+      'Learn vegetable soup, pizza and fruit cups. You choose what goes in, and can swap or leave out anything.',
+      'Go on your own, with a friend, or in a small class. Classes start when you do, and leaving keeps your place.',
+      'Food from class goes in your kitchen cupboard. After one class, you can make it at home, too.',
+      'Gloves or a tool are always there, and Less talking works in every class.'
+    ] },
     { version: '0.10.0', date: 'December 31, 2026', main: 'A Community center, with a gym and a Sensory Room.', items: [
       'The Community center is at the end of the street, past the Play park, and on the Map. It’s free and always open.',
       'Meet Sol, who looks after it. Sol has chats, a story and a birthday, like everyone else.',
