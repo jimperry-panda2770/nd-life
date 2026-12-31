@@ -54,7 +54,7 @@ const FLAT = { long: 82, bob: 60, locs: 74, wrap: 80, longcurl: 74, half: 80, co
 /* ---------- Your look ---------- */
 let who = 'me', part = 'you', view4 = 'front'; const undo = []; let changed = false;
 const face4 = (L, o) => person({ ...L, height: 'tall' }, { happy: 1, ...o }).replace('viewBox="0 0 80 130"', 'viewBox="10 -4 60 66"');
-const swatch = k => PRIDE[k] ? `<svg viewBox="0 0 40 40" aria-hidden="true">${PRIDE[k].map((c, i, a) => `<rect y="${i * 40 / a.length}" width="40" height="${40 / a.length + .5}" fill="${c}"/>`).join('')}</svg>` : `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${k}"/></svg>`;
+const swatch = k => k === 'progress' ? `<svg viewBox="0 0 40 40" aria-hidden="true">${arrow5}</svg>` : k === 'intersex' ? `<svg viewBox="10 0 40 40" aria-hidden="true">${ring5}</svg>` : PRIDE[k] ? `<svg viewBox="0 0 40 40" aria-hidden="true">${PRIDE[k].map((c, i, a) => `<rect y="${i * 40 / a.length}" width="40" height="${40 / a.length + .5}" fill="${c}"/>`).join('')}</svg>` : `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${k}"/></svg>`;
 const cap1 = s => s[0].toUpperCase() + s.slice(1), look4 = () => who === 'me' ? st.look : guideOf(who).look;
 const ADDR = { name: 'By my name', friend: 'Friend', sir: 'Sir', maam: 'Ma’am', mx: 'Mx.', own: 'My own word' };
 // What people call the player: their name, or the word they've picked.

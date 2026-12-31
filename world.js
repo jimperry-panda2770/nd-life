@@ -39,7 +39,7 @@ class Town extends Phaser.Scene {
     put('bakery', 40, 1020, 300, 280, 1290); put('market', 560, 1020, 300, 280, 1290); put('home', 565, 526, 290, 280, 798); put('cafe', 40, 1490, 300, 280, 1760); put('picnic', 655, 1636, 150, 90, 1716); put('bank', 560, 1968, 300, 280, 2238); put('board', 85, 2108, 130, 130, 2234); put('atm', 242, 2108, 100, 130, 2234);
     put('bench', 706, 300, 120, 70, 356); this.swings = put('swing', 520, 296, 184, 150, 438); for (const [x, y] of DOORSTEPS) put('ramp', x - 65, y - 6, 130, 56, 2); this.aid = this.add.image(0, 0, 'me-aid').setOrigin(.5, .945).setDisplaySize(72, 117).setVisible(false); LAMPS.forEach(l => put('lamp', l[0] - 25, l[1] - 114, 50, 120, l[1]));
     TREES.forEach(t => put('tree' + t[2], t[0] - 55, t[1] - 128, 110, 140, t[1]));
-    this.trims = []; trimStreet(this);
+    this.trims = []; this.posts = []; trimStreet(this); this.flagTag = this.add.text(0, 0, '', this.type(16)).setOrigin(.5).setDepth(2997).setPadding(7, 3, 7, 3).setResolution(DPR * 1.3).setVisible(false);
     this.plots = Array.from({ length: 6 }, (_, i) => put('plot-empty', 46 + (i % 3) * 96, 166 + Math.floor(i / 3) * 124, 88, 112, 1));
     this.beds = [[760, 846], [816, 846], [760, 902], [816, 902]].map(p => put('bed-empty-', p[0], p[1], 52, 52, 1));
     const D = { mat: [682, 800, 2], lantern: [598, 770, 815], planter: [768, 772, 816], birdbath: [560, 850, 902], owl: [640, 900, 952], lights: [650, 606, 799], flag: [530, 780, 838], bell: [776, 676, 799] };
@@ -62,7 +62,7 @@ class Town extends Phaser.Scene {
     this.fade?.stop(); if (quick || still()) return set(1); this.fade = this.tweens.addCounter({ from: 0, to: 1, duration: 1800, onUpdate: t => set(t.getValue()), onComplete: () => set(1) });
   }
   type(size) { const cs = getComputedStyle(document.documentElement), on = getComputedStyle($('#nav')); return { fontFamily: cs.getPropertyValue('--font').trim() + ', sans-serif', fontStyle: '600', fontSize: size * ({ normal: 1, large: 1.12, xl: 1.24, xxl: 1.36 }[st.set.text]) + 'px', color: on.color, backgroundColor: on.backgroundColor }; }
-  style() { [...this.labels, ...Object.values(this.people).map(p => p.tag)].forEach((l, i) => l.setStyle(this.type(i < this.labels.length ? 21 : 17))); this.you.setStyle(this.type(19)).setText(st.name || 'You'); this.zoomed(); this.sails.setAngle(0); }
+  style() { [...this.labels, ...Object.values(this.people).map(p => p.tag)].forEach((l, i) => l.setStyle(this.type(i < this.labels.length ? 21 : 17))); this.you.setStyle(this.type(19)).setText(st.name || 'You'); this.flagTag.setStyle(this.type(16)); this.zoomed(); this.sails.setAngle(0); }
   swingAs(stay) { this.swings.setTexture(stay ? 'swing-space' : 'swing').setDisplaySize(184, 150); }
   park(at) { const on = at && st.look.aid !== 'none' && !!st.look.aid; this.aid.setVisible(!!on); if (on) this.aid.setTexture('me-aid').setDisplaySize(72, 117).setPosition(...at).setDepth(at[1]); } // what waits beside the seat
   body(key, x, y) { const b = { key, x, y, path: [], speed: 105, step: 0, face: 'front', pose: 0, wait: 0 }; b.pic = this.add.image(x, y, key + '-front0').setOrigin(.5, .945).setDisplaySize(72, 117); return b; }
@@ -112,7 +112,7 @@ class Town extends Phaser.Scene {
     }
     if (this.shine > 0 && !calm() && st.set.effects === 'on') for (const f of this.flies) { const [x, y, i] = f.home; f.setPosition(x + Math.sin(t / 1900 + i) * 22, y + Math.cos(t / 1500 + i * 2) * 14); f.setAlpha(this.shine * (.45 + .45 * Math.sin(t / 900 + i * 1.7))); }
     if (!still() && st.set.effects === 'on') this.sails.angle += dt * (calm() ? .006 : .015);
-    this.you.setVisible(this.far).setPosition(me.x, me.y - 138); if ((this.check = (this.check || 0) + dt) > 200) { this.check = 0; nearby(this.near()); }
+    this.you.setVisible(this.far).setPosition(me.x, me.y - 138); if ((this.check = (this.check || 0) + dt) > 200) { this.check = 0; nearby(this.near()); flagLabel(this); }
     if (this.roam) return; const c = this.cameras.main, k = still() || st.set.cam !== 'smooth' ? 1 : Math.min(1, dt * .006), [bx, by] = this.bound(me.x, me.y - 30 + (me.sit && this.z ? restTall / 2 / this.z : 0)), tx = bx - c.width / 2, ty = by - c.height / 2; if (st.set.cam === 'page' && Math.abs(tx - c.scrollX) < c.width / c.zoom * .32 && Math.abs(ty - c.scrollY) < c.height / c.zoom * .26) return; c.scrollX += (tx - c.scrollX) * k; c.scrollY += (ty - c.scrollY) * k;
   }
   tap(px, py) {
@@ -121,6 +121,7 @@ class Town extends Phaser.Scene {
     const pin = this.pinPics.find(i => Math.abs(x - i.x) < i.displayWidth * .6 && y > i.y - i.displayHeight && y < i.y + 8); if (pin && !this.whole) return pinCard(pin.pin); if (pin) { this.jump(...nearest(pin.pin.x, pin.pin.y + 14)); setZoom(2); return; }
     if (this.whole) { const place = Object.entries(PLACE_AT).find(([, r]) => inn(r)), to = place ? PLACES[place[0]].spot : nearest(x, y); this.jump(...to); setZoom(2); return; }
     for (const id in this.people) { const b = this.people[id]; if (!b.inn && !(ghostly() && isGuide(id)) && Math.abs(x - b.x) < 34 && y > b.y - 118 && y < b.y + 10) return this.meet(id); }
+    const fl = flagHit(this, x, y); if (fl) return this.go(fl.mid5[0], fl.mid5[1] + 126, () => openFlag(fl));
     const pet = animalAt(this, x, y); if (pet) return this.go(...ANIMALS[pet].by, () => sayHi(pet)); if (shelfAt(x, y)) return this.go(...SHELFSPOT, () => ACTIONS.pantry());
     if (inn([706, 296, 120, 74])) return this.go(766, 384, () => sit('bench')); if (inn([524, 296, 176, 150])) return this.go(612, 460, () => sit('swing')); if (inn([655, 1630, 150, 96])) return this.go(730, 1744, () => sit('picnic')); if (inn([242, 2100, 100, 140])) return this.go(...ATMSPOT, () => ACTIONS.atm()); if (inn([85, 2100, 130, 140])) return this.go(...BOARDSPOT, () => ACTIONS.board()); if (inn([746, 832, 136, 136])) return this.go(730, 900, garden);
     for (const [k, r] of Object.entries(PLACE_AT)) if (inn(r)) return this.go(...PLACES[k].spot, () => visit(k));
@@ -129,7 +130,7 @@ class Town extends Phaser.Scene {
   near() { // what's within reach, for people walking with the joystick or keys
     const m = this.me; if (m.sit || m.path.length || this.whole || placing) return null; const d = p => Math.hypot(p[0] - m.x, p[1] - m.y); let best = null, bd = 74; for (const p of st.pins) if (!p.done && d([p.x, p.y]) < 34) return { say: 'Read your pin', full: 'Read your pin: ' + p.text, run: () => pinCard(p) };
     for (const id in this.people) { const b = this.people[id]; if (walksWith(id) || (ghostly() && isGuide(id))) continue; if (!b.inn && d([b.x, b.y]) < bd) { bd = d([b.x, b.y]); best = { say: `Talk to ${b.tag.text}`, run: () => talk(id) }; } }
-    for (const [s, p, run, full] of [['Open the farm plots', PLACES.farm.spot, () => visit('farm')], ['Go inside', PLACES.mill.spot, () => visit('mill'), 'Go into the small mill'], ['Go inside', PLACES.bakery.spot, () => visit('bakery'), 'Go into the bakery'], ['Go inside', PLACES.market.spot, () => visit('market'), 'Go into the small market'], ['Your front step', PLACES.home.spot, home], ['Your garden', [730, 900], () => ACTIONS.garden()], ['Go inside', PLACES.cafe.spot, () => visit('cafe'), 'Go into the corner café'], ['Go inside', PLACES.bank.spot, () => visit('bank'), 'Go into the small bank'], ['Use the ATM', ATMSPOT, () => ACTIONS.atm()], ['Notice board', BOARDSPOT, () => ACTIONS.board(), 'Read the notice board'], ['Sit at the table', [730, 1744], () => sit('picnic')], ['Sit on the bench', [766, 384], () => sit('bench')], ['Use the swing', [612, 460], () => sit('swing')], ...animalSpots()]) if (d(p) < bd) { bd = d(p); best = { say: s, full, run }; } return best;
+    for (const [s, p, run, full] of [['Open the farm plots', PLACES.farm.spot, () => visit('farm')], ['Go inside', PLACES.mill.spot, () => visit('mill'), 'Go into the small mill'], ['Go inside', PLACES.bakery.spot, () => visit('bakery'), 'Go into the bakery'], ['Go inside', PLACES.market.spot, () => visit('market'), 'Go into the small market'], ['Your front step', PLACES.home.spot, home], ['Your garden', [730, 900], () => ACTIONS.garden()], ['Go inside', PLACES.cafe.spot, () => visit('cafe'), 'Go into the corner café'], ['Go inside', PLACES.bank.spot, () => visit('bank'), 'Go into the small bank'], ['Use the ATM', ATMSPOT, () => ACTIONS.atm()], ['Notice board', BOARDSPOT, () => ACTIONS.board(), 'Read the notice board'], ['Sit at the table', [730, 1744], () => sit('picnic')], ['Sit on the bench', [766, 384], () => sit('bench')], ['Use the swing', [612, 460], () => sit('swing')], ...animalSpots(), ...postSpots()]) if (d(p) < bd) { bd = d(p); best = { say: s, full, run }; } return best;
   }
 }
 // Where each front door meets the ground. Every one has a ramp.
@@ -165,7 +166,7 @@ async function startTown() {
 }
 let painting = Promise.resolve(); // redraw after a change of colors, clothes or front step
 const repaint = only => painting = painting.then(async () => { if (!town) return; const set = {}; if (only === 'me') await figure(set, 'me', st.look); else if (guideOf(only)) await figure(set, only, guideOf(only).look); else if (only === 'street') await streetPics(async (k, s, w, h) => { set[k] = await raster(s, w, h, 2); }); else if (only === 'flag') set['decor-flag'] = await raster(decor('flag', st.flag), 100, 100, 1.5); else Object.assign(set, await pictures());
-  if (only === 'street') { town.trims.forEach(i => i.destroy()); town.trims = []; load(set); trimStreet(town); }
+  if (only === 'street') { town.trims.forEach(i => i.destroy()); town.trims = []; town.posts.forEach(i => i.destroy()); town.posts = []; load(set); trimStreet(town); }
   else if (only) { const wasP = town.me, b = only === 'me' ? wasP : town.people[only]; if (only !== 'flag') { if (!b) return; b.pic.setVisible(false); load(set); b.tex = null; b.pic.setTexture(b.key + '-front0').setVisible(true); if (b.tag) b.tag.setText(nameOf(only)); } else { const f = town.decor.flag; load(set); f.setTexture('decor-flag'); } }
   else { game.scene.stop('town'); load(set); game.scene.start('town'); } }).catch(e => console.error(e));
 const rest = on => { if (!game?.loop) return; if (on) game.loop.sleep(); else if (!document.hidden) game.loop.wake(); };

@@ -1,6 +1,21 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.16': [
+    ['prideon', 'On your front step, tap <b>Street colors</b>, then turn on <b>Pride flags on every building</b>.', 'There’s a flag post by your home, the farm shed, mill, bakery, market, café and bank, and each flag is different.'],
+    ['flagtap', 'Tap a flag on a post, then one on a tree.', 'You walk over, and it shows what the colors mean, who made it and when.'],
+    ['flagname', 'Walk past a flag.', 'Its name shows, small and quiet.'],
+    ['flagnameoff', 'In <b>Street colors</b>, turn off <b>Show a flag’s name as I walk past</b>.', 'The names are gone, and the flags stay.'],
+    ['flagpick', 'Tap <b>Choose the flags</b>. Change one, and choose <b>No flag here</b> for another.', 'The street matches what you picked.'],
+    ['flagreset', 'Tap <b>Let the game choose them all</b>.', 'Every building has a different flag again.'],
+    ['oneflag', 'Under Which colors, choose just one flag.', 'The trees and the buildings all show that one. Choose <b>All the flags</b> to bring back the mix.'],
+    ['norepeat', 'Walk the whole street with <b>All the flags</b> chosen.', 'You never see the same flag side by side.'],
+    ['alltwelve', 'Open <b>All the flags</b>, then use the Next flag button to see all thirteen.', 'Each one has its colors, its story and, for some, what isn’t certain.'],
+    ['pridestory', 'Tap <b>The history of Pride Month</b>, then the letter A.', 'It’s read aloud, and the words are calm and clear.'],
+    ['newflagwear', 'In Your look, give your top one of the new flags. Try progress and intersex.', 'It shows on you. Progress has an arrow of five colors, and intersex is a purple circle on yellow.'],
+    ['prideoff', 'Turn <b>Pride flags on every building</b> off, then on again.', 'The flags you picked are still there.'],
+    ['flagprivate', 'On <b>Street colors</b>, open Feedback and look at the picture of the screen.', 'The flags and your choices are covered.']
+  ],
   '0.9.15': [
     ['tryfirst', 'In the living room, tap <b>Decorate this room</b>, then <b>Seats</b>. Tap <b>See it here</b> on a piece.', 'It shows in the picture, and you still have all your coins.'],
     ['buyseat', 'Tap <b>Buy it</b>, then return the piece.', 'It’s yours, and your coins come back when you return it. A free sofa takes its place.'],

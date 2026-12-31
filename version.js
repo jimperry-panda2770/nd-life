@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.15',
+  version: '0.9.16',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -16,8 +16,16 @@ self.APP = {
   contextLabel: 'Include where I was in the game',
   // More pieces that read aloud reads as one
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
-  thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
+  thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar and is used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.9.16', date: 'December 31, 2026', main: 'Pride flags on every building, if you’d like them, and the story behind each flag.', items: [
+      'In Street colors, one switch puts a flag post by every building. It stays on until you turn it off.',
+      'There are thirteen flags now. Progress, intersex, agender, genderfluid and genderqueer are new, for clothes, bags and your home, too.',
+      'Tap any flag to see what its colors mean, who made it and when.',
+      'A flag’s name shows as you walk past. You can turn that off.',
+      'Read the history of Pride Month beside the switch, or have it read aloud.',
+      'Choose a flag for each building, or none. Flags that are the same no longer hang side by side.'
+    ] },
     { version: '0.9.15', date: 'December 31, 2026', main: 'Furniture for every room, kitchen appliances, and a seat for everyone who visits.', items: [
       'Choose a sofa, a corner sofa, a small sofa with an armchair, or two recliners. Add a coffee table, lamp, bookshelf and TV.',
       'Your kitchen has a fridge, stove and sink, all free. You can buy other ones, and a dishwasher, kettle, toaster, microwave and mixer.',

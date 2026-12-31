@@ -5,11 +5,16 @@ const HAIR = { black: '#2a2428', brown: '#5a3a28', chestnut: '#8a4f2c', auburn: 
 const CLOTH = { leaf: '#4f9a68', sky: '#5d9fd6', berry: '#b8506f', sun: '#eab541', plum: '#7d5a9e', clay: '#c96f4a', navy: '#38507a', cream: '#f0e6d0', slate: '#66727c', black: '#33343c', rose: '#e79bb0', teal: '#3a9c98', mint: '#8fcdb0', peach: '#f0a97f', wine: '#7d2f45', cocoa: '#7a5438' };
 const PRIDE = {
   rainbow: ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'], trans: ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa'],
+  progress: ['#000000', '#613915', '#74d7ee', '#ffafc8', '#ffffff', '#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'],
   nonbinary: ['#fcf434', '#ffffff', '#9c59d1', '#2c2c2c'], bi: ['#d60270', '#d60270', '#9b4f96', '#0038a8', '#0038a8'], lesbian: ['#d52d00', '#ff9a56', '#ffffff', '#d362a4', '#a30262'],
   ace: ['#000000', '#a3a3a3', '#ffffff', '#800080'], aro: ['#3da542', '#a7d379', '#ffffff', '#a9a9a9', '#000000'], pan: ['#ff218c', '#ffd800', '#21b1ff'],
+  intersex: ['#ffd800', '#7902aa', '#ffd800', '#7902aa', '#ffd800'], agender: ['#000000', '#b9b9b9', '#ffffff', '#b8f483', '#ffffff', '#b9b9b9', '#000000'], fluid: ['#ff75a2', '#ffffff', '#be18d6', '#000000', '#333ebd'], queer: ['#b57edc', '#ffffff', '#4a8123'],
   mine: ['#5d9fd6', '#ffffff', '#e79bb0'] // the player's own colors
 };
-const stripes = (id, name) => { const c = PRIDE[name], n = c.length; return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((v, i) => `<stop offset="${i / n}" stop-color="${v}"/><stop offset="${(i + 1) / n}" stop-color="${v}"/>`).join('')}</linearGradient>`; };
+const ring5 = '<rect x="-300" y="-300" width="660" height="640" fill="#ffd800"/><circle cx="30" cy="20" r="10.500" fill="none" stroke="#7902aa" stroke-width="4"/>'; // the intersex flag is a purple ring on yellow
+// The Progress Pride flag, designed by Daniel Quasar (CC BY-NC-SA 4.0): an arrow of five colors over the six stripes
+const arrow5 = ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'].map((c, i) => `<rect y="${(i * 40 / 6).toFixed(2)}" width="60" height="6.800" fill="${c}"/>`).join('') + [['#000000', 31], ['#613915', 26.200], ['#74d7ee', 21.400], ['#ffafc8', 16.600], ['#ffffff', 11.800]].map(([c, h]) => `<path d="M0 ${(20 - h).toFixed(1)}L${h} 20L0 ${(20 + h).toFixed(1)}z" fill="${c}"/>`).join('');
+const stripes = (id, name) => { if (name === 'progress') return `<pattern id="${id}" width="1" height="1" viewBox="0 0 60 40" preserveAspectRatio="none">${arrow5}</pattern>`; if (name === 'intersex') return `<pattern id="${id}" width="1" height="1" viewBox="0 0 60 40" preserveAspectRatio="xMidYMid meet">${ring5}</pattern>`; const c = PRIDE[name], n = c.length; return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((v, i) => `<stop offset="${i / n}" stop-color="${v}"/><stop offset="${(i + 1) / n}" stop-color="${v}"/>`).join('')}</linearGradient>`; };
 const shade = (hex, by) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 + by)))).toString(16).padStart(2, '0')).join('');
 const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${extra}>${body}</svg>`;
 
