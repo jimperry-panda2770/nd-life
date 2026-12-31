@@ -1,6 +1,23 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.4': [
+    ['beachwalk', 'Walk to the end of the street, past the Community center.', 'There’s a boardwalk, sand and the sea.'],
+    ['beachmap', 'Open the Map and tap <b>Beach</b>. Then tap the end of the boardwalk.', 'You go there, and the beach opens.'],
+    ['shells', 'Tap <b>Look for shells</b>. Keep one, and leave one.', 'The one you kept is on <b>My keepsake shelf</b>.'],
+    ['shellhome', 'At home, in the living room, open <b>My keepsake shelf</b>.', 'Your shells are there. You can take one back.'],
+    ['sandbuild', 'Tap <b>Build in the sand</b>. Add pieces by tapping the sand, and with the button.', 'Both work. It’s still there after you close the game.'],
+    ['sandsmooth', 'Tap <b>Smooth it all out</b>, then <b>Put it all back</b>.', 'It comes back just as it was.'],
+    ['toes', 'Tap <b>Dip your toes</b>, and go as far as you can.', 'It stops at your knees.'],
+    ['beachwaves', 'Tap <b>Watch the waves</b>. Then set <b>Waves move</b> to <b>Not at all</b>.', 'The waves in the picture stay still.'],
+    ['beachpicnic', 'Have some food at home, then tap <b>Have a picnic</b>.', 'You can eat it by the sea.'],
+    ['tidepool', 'Look in the tide pool.', 'Each animal has one true thing about it.'],
+    ['beachcomfort', 'Open <b>Sand, sun and sound</b> and change things.', 'The picture changes to match.'],
+    ['beachsound', 'With sound on, try <b>Sound of the waves</b> and <b>Gulls</b>.', 'Each has its own switch. The gulls start off, and they’re soft and rare.'],
+    ['beachchair', 'Turn on <b>Beach wheelchair</b>.', 'It has big yellow wheels, and rolls over the sand.'],
+    ['shadyhut', 'Go into <b>The shady hut</b>.', 'It’s quiet, and the door is closed.'],
+    ['beachfriend', 'Ask someone along, and keep a photo.', 'You’re both in it, with the sea behind you.']
+  ],
   '0.10.3': [
     ['choreroom', 'At home, tap <b>Chores</b> in any room.', 'It lists what you can do there, and says nothing needs doing.'],
     ['chorehouse', 'On your front step, tap <b>Around the house</b>.', 'You can reach the chores for every room.'],
