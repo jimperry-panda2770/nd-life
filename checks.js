@@ -1,6 +1,22 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.17': [
+    ['findpark', 'Open the Map and tap <b>Play park</b>. Then walk back up the street.', 'You’re at the end of the street, past the bank. Everything else is where it was.'],
+    ['slidealone', 'Tap <b>The slide</b>, then <b>Go on my own</b>.', 'You go up the ramp, then down. You can go again, or stop.'],
+    ['slidefriend', 'Go down the slide with a friend.', 'They come when you ask, and slide beside you. If they say maybe later, you can ask someone else.'],
+    ['slidechair', 'With a wheelchair in Your look, try the slide both ways.', 'You can move onto the slide, and your wheelchair is waiting at the bottom. Or you stay in it, and take the ramp down.'],
+    ['slidebea', 'Ask Bea to go on the slide with you.', 'She stays in her wheelchair, and rolls down the ramp to meet you.'],
+    ['playcatch', 'Tap <b>Play catch</b> and play with someone for a while.', 'The ball goes back and forth. There’s no score. Now and then it rolls past, and comes back.'],
+    ['kickball', 'Tap <b>Kick a ball</b>, then <b>Play on my own</b>.', 'A soft wall sends it back.'],
+    ['playfriendpage', 'On a friend’s page, tap <b>Do something together</b>, then <b>Play catch</b>.', 'They answer, and you go to the Play park together.'],
+    ['parkrest', 'Tap the restroom. Use the toilet, <b>Flush</b>, and wash your hands.', 'It works like the bathroom at home. The door stays closed.'],
+    ['parklights', 'Make it evening, and look at both parks.', 'Pink, blue and yellow lights glow softly. They never blink.'],
+    ['parklightsoff', 'Turn off <b>Soft lights in both parks</b>.', 'The lights are gone from both parks.'],
+    ['playphoto', 'Keep a photo on the slide, and one while playing ball. Open <b>My Photos</b>.', 'Both are there, with everyone who was playing.'],
+    ['playstill', 'Set movement to still, then use the slide.', 'You see the same pictures, and nothing moves.'],
+    ['flag21', 'Open <b>All the flags</b> and tap <b>Progress 2021</b>.', 'It has a yellow triangle with a purple circle, and its own story.']
+  ],
   '0.9.16': [
     ['prideon', 'On your front step, tap <b>Street colors</b>, then turn on <b>Pride flags on every building</b>.', 'There’s a flag post by your home, the farm shed, mill, bakery, market, café and bank, and each flag is different.'],
     ['flagtap', 'Tap a flag on a post, then one on a tree.', 'You walk over, and it shows what the colors mean, who made it and when.'],
@@ -10,7 +26,7 @@ APP.tests = {
     ['flagreset', 'Tap <b>Let the game choose them all</b>.', 'Every building has a different flag again.'],
     ['oneflag', 'Under Which colors, choose just one flag.', 'The trees and the buildings all show that one. Choose <b>All the flags</b> to bring back the mix.'],
     ['norepeat', 'Walk the whole street with <b>All the flags</b> chosen.', 'You never see the same flag side by side.'],
-    ['alltwelve', 'Open <b>All the flags</b>, then use the Next flag button to see all thirteen.', 'Each one has its colors, its story and, for some, what isn’t certain.'],
+    ['alltwelve', 'Open <b>All the flags</b>, then use the Next flag button to see all fourteen.', 'Each one has its colors, its story and, for some, what isn’t certain.'],
     ['pridestory', 'Tap <b>The history of Pride Month</b>, then the letter A.', 'It’s read aloud, and the words are calm and clear.'],
     ['newflagwear', 'In Your look, give your top one of the new flags. Try progress and intersex.', 'It shows on you. Progress has an arrow of five colors, and intersex is a purple circle on yellow.'],
     ['prideoff', 'Turn <b>Pride flags on every building</b> off, then on again.', 'The flags you picked are still there.'],

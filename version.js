@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.16',
+  version: '0.9.17',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -16,8 +16,16 @@ self.APP = {
   contextLabel: 'Include where I was in the game',
   // More pieces that read aloud reads as one
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
-  thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar and is used under a Creative Commons license (CC BY-NC-SA 4.0).',
+  thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.9.17', date: 'December 31, 2026', main: 'A Play park with a slide, ball games, a restroom and soft lights.', items: [
+      'The street is longer. The Play park is at the end, past the bank, and on the Map.',
+      'Go down the slide, alone or with a friend. A long, gentle ramp goes to the top.',
+      'Play catch or kick a ball back and forth. There’s no score, and the ball always comes back.',
+      'The park restroom is for anyone, with a wide door, grab bars and a sink to roll under.',
+      'Pink, blue and yellow lights glow in both parks in the evening. They never blink, and you can turn them off.',
+      'The 2021 Progress flag is here, with the intersex circle. That makes fourteen flags.'
+    ] },
     { version: '0.9.16', date: 'December 31, 2026', main: 'Pride flags on every building, if you’d like them, and the story behind each flag.', items: [
       'In Street colors, one switch puts a flag post by every building. It stays on until you turn it off.',
       'There are thirteen flags now. Progress, intersex, agender, genderfluid and genderqueer are new, for clothes, bags and your home, too.',
