@@ -10,8 +10,8 @@ const cleanList = L => (Array.isArray(L) ? L : []).filter(x => x && typeof x.t =
 /* ---------- What reaches the player right now: their settings, the place they're in, and what they're wearing ---------- */
 let nowAt = null; const hereCalm = () => nowAt && st.calm[nowAt] || {};
 const lightNow = () => { const L = ['bright', 'soft', 'dim']; let i = L.indexOf(st.set.light); if (hereCalm().light || hereCalm().quiet) i = Math.max(i, 1); if (st.set.soften === 'on' && st.look.glasses === 'sun') i++; return L[Math.min(2, i)]; };
-const soundNow = k => { let v = (st.set[k] / 100) ** 1.5; if (st.set.soften === 'on' && st.look.phones && k !== 'taps') v *= .4; if (k !== 'taps' && hereCalm().hush) v *= .3; if (hereCalm().quiet && (k === 'music' || k === 'town')) v = 0; return v; };
-function sense() { document.documentElement.dataset.light = lightNow(); if (ac && out && st.set.sound) for (const k in out) out[k].gain.setTargetAtTime(soundNow(k), ac.currentTime, .2); }
+const soundNow = k => { const own = roomVoice(k); if (own !== null) return own; let v = (st.set[k] / 100) ** 1.5; if (st.set.soften === 'on' && st.look.phones && k !== 'taps') v *= .4; if (k !== 'taps' && hereCalm().hush) v *= .3; if (hereCalm().quiet && (k === 'music' || k === 'town')) v = 0; return v; };
+function sense() { document.documentElement.dataset.light = lightNow(); if (ac && out && st.set.sound) for (const k in out) out[k].gain.setTargetAtTime(soundNow(k), ac.currentTime, .2); roomAudio(); }
 const inPlace = id => { nowAt = CALMAT.includes(id) ? id : null; sense(); };
 const calmLine = id => { const c = st.calm[id]; if (!c) return ''; const w = [(c.light || c.quiet) && 'softer light', (c.hush || c.quiet) && 'quieter sound'].filter(Boolean); return `<p class="soft small">${c.quiet ? 'It’s your quiet shopping time. No music, and just you.' : `Kept the way you like it: ${listOf(w)}.`}</p>`; };
 // Added to Make it calmer when it's opened inside a place. The place remembers.

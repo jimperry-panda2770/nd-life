@@ -23,6 +23,12 @@ const SEATWORDS = {
   recliner: ['Sit next to it', 'You stay in your wheelchair, beside the recliner', 'You sit in the recliner, and your wheelchair waits beside it'],
   rocker: ['Sit next to it', 'You stay in your wheelchair, beside the rocking chair', 'You sit in the rocking chair, and your wheelchair waits beside it'],
   slide: ['Stay in my wheelchair', 'You go up the wide ramp, and back down it', 'You move onto the slide, and your wheelchair waits at the bottom'],
+  bike: ['Stay in my wheelchair', 'You roll up to a bike made for it', 'You sit on the bike’s seat, and your wheelchair waits beside it'],
+  mat: ['Stay in my wheelchair', 'You use the padded table, at just the right height', 'You sit on the mat, and your wheelchair waits beside it'],
+  soft: ['Stay in my wheelchair', 'You pick your spot, and everything’s in reach', 'You sink into the soft seat, and your wheelchair waits beside it'],
+  pod: ['Stay in my wheelchair', 'This swing is a platform you roll onto', 'You sit inside the pod, and your wheelchair waits beside it'],
+  crash: ['Stay in my wheelchair', 'You pull up beside it, and lean in', 'You flop onto the pad, and your wheelchair waits beside it'],
+  ball6: ['Stay in my wheelchair', 'You press on the ball, or hold a small one', 'You sit on the ball, and your wheelchair waits beside it'],
   sofa: ['Sit next to it', 'You stay in your wheelchair, beside the sofa', 'You sit on the sofa, and your wheelchair waits beside it'],
   chair: ['Stay in my wheelchair', 'You pull up to the table', 'You sit in the chair, and your wheelchair waits beside it']
 };

@@ -8,7 +8,8 @@ const PLACES = {
   market: { name: 'Small market', who: 'teo', spot: [710, 1318], about: 'Sell what you’ve made, or find something nice.' },
   cafe: { name: 'Corner café', who: 'marisol', spot: [190, 1788], about: 'Something warm, something sweet, or a quiet corner.' },
   bank: { name: 'Small bank', who: 'hollis', spot: [710, 2284], about: 'Keep some coins safe here, if you’d like to. You don’t have to.' },
-  play: { name: 'Play park', who: 'ellis', spot: [470, 2700], about: 'A slide with a ramp, a lawn for playing ball, and a restroom for anyone.' }
+  play: { name: 'Play park', who: 'ellis', spot: [470, 2700], about: 'A slide with a ramp, a lawn for playing ball, and a restroom for anyone.' },
+  center: { name: 'Community center', who: 'sol', spot: [700, 3296], about: 'A front hall, a gym, a Sensory Room and a restroom. All free, and always open.' }
 };
 const PEOPLE = {
   odell: { name: 'Odell', job: 'Farmer', look: { skin: 'f', hair: 'short', hairColor: 'gray', shape: 'round', top: 'overalls', topColor: 'clay', legs: 'trousers', legColor: 'navy', beard: 'beard', hat: 'sunhat' } },
@@ -20,7 +21,8 @@ const PEOPLE = {
   kofi: { name: 'Kofi', job: 'Musician. Talks with a tablet.', look: { skin: 'g', hair: 'locs', hairColor: 'brown', shape: 'broad', height: 'tall', top: 'jacket', topColor: 'wine', legs: 'wide', legColor: 'slate', beard: 'stubble' } },
   bea: { name: 'Bea', job: 'Retired bus driver', look: { skin: 'a', hair: 'pixie', hairColor: 'white', shape: 'round', top: 'cardigan', topColor: 'sky', legs: 'long', legColor: 'navy', glasses: 'clear', aid: 'chair', hear: true } },
   ellis: { name: 'Ellis', job: 'Paints things', look: { skin: 'c', hair: 'mohawk', hairColor: 'pink', shape: 'slim', top: 'vest', topColor: 'mint', legs: 'shorts', legColor: 'cocoa', neck: 'chew', glasses: 'none' } },
-  hollis: { name: 'Hollis', job: 'Looks after the bank', look: { skin: 'g', hair: 'fade', hairColor: 'black', shape: 'slim', height: 'tall', top: 'vest', topColor: 'plum', legs: 'trousers', legColor: 'slate', glasses: 'clear', aid: 'cane', neck: 'bow' } }
+  hollis: { name: 'Hollis', job: 'Looks after the bank', look: { skin: 'g', hair: 'fade', hairColor: 'black', shape: 'slim', height: 'tall', top: 'vest', topColor: 'plum', legs: 'trousers', legColor: 'slate', glasses: 'clear', aid: 'cane', neck: 'bow' } },
+  sol: { name: 'Sol', job: 'Looks after the community center', look: { skin: 'e', hair: 'tousled', hairColor: 'black', shape: 'broad', top: 'hoodie', topColor: 'clay', legs: 'long', legColor: 'slate', aid: 'crutches', freckles: true } }
 };
 const HELPER = { skin: 'e', hair: 'bun', hairColor: 'black', shape: 'medium', top: 'hoodie', topColor: 'sky', legs: 'trousers', legColor: 'slate' };
 // {n} becomes ", Name" when the player has chosen a name, or nothing at all.
@@ -109,6 +111,18 @@ const HINTS = {
   'The menu': 'Tap everything you’d like, then tap Order. You can take things off again.',
   'My favorites': 'Type a food or drink you like, then pick the closest picture.',
   'Street colors': 'Pick how much color you’d like. Plain is fine too. The switch at the top puts a flag by every building.',
+  'Community center': 'Pick a room, or sit in the hall. You can leave whenever you like.',
+  'The gym': 'Pick anything. There’s no right amount.',
+  'A gentle stretch': 'Copy the picture as much or as little as you like. Skip any you don’t want.',
+  'The Sensory Room': 'Tap one of the four rooms to change it all at once, or change one thing at a time.',
+  'Lights': 'Try one at a time. You can always put it back.',
+  'Sound': 'Silence is always there. So are the headphones.',
+  'Touch and pressure': 'Turn anything on or off, or tap something to touch.',
+  'Moving': 'Each one is slow, and stops when you do.',
+  'Scent and air': 'None is a good choice for scent.',
+  'Bubble board': 'Tap a bubble to pop it. There’s no pattern to find.',
+  'Sand tray': 'Draw with a finger, or tap a pattern for the rake to draw.',
+  'The center restroom': 'The door closes behind you. Tap whichever you need.',
   'Play park': 'Pick anything, or just look around. You can stop whenever you like.',
   'The slide': 'Tap the big button for the next part. The ramp works for everyone.',
   'Play catch': 'Tap to throw, then tap to catch. You can’t get it wrong.',
@@ -196,6 +210,9 @@ const HOW = [
   ['Sound, light and crowds', ['Settings has four kinds of music, and separate sliders for music, nature, town sounds and taps. You can also have nobody outside, choose how the view moves, and turn effects off.', 'Inside a shop, Ask for it calmer can soften the light or sound just there, and the place remembers. The small market has a quiet shopping time.', 'Headphones and sunglasses in Your look make sound quieter and light softer while you wear them. Settings can turn that off.']],
   ['My list and reminders', ['My list, in the Menu, is for anything you’d like to remember. Nothing on it is ever late.', 'In Settings, under Comfort and reminders, you can ask for a soft message about breaks, or about your list. Jobs can show their steps as a checklist.']],
   ['Street colors', ['Tap your front step, then Street colors, to choose how much color is on the street: plain, some or lots. You can have all the flags, one flag, or your own colors. The same flag never hangs side by side, unless you choose just one.', 'It’s in Settings too, under Light, movement and people.']],
+  ['The Community center', ['It’s at the end of the street, past the Play park. It’s free, always open, and the doors open by themselves. Sol looks after it.', 'In the gym there’s a treadmill, two bikes, stretchy bands and a mat. All of them work from a wheelchair. Nothing is counted, timed or scored.', 'Ask someone along from the gym or the Sensory Room, or from their page under Do something together.', 'The gym is quiet until you turn its music on.', 'There’s a restroom, chairs in the hall, and nothing you have to do.']],
+  ['The Sensory Room', ['It’s in the community center. Tap Calm, Cozy or Wake me up, or change anything yourself. Your own changes are kept as My room.', 'Lights has a dimmer, curtains, a bubble tube, fiber optics and a projector. Nothing ever blinks or flashes.', 'Sound has rain, waves, a low hum, music or silence. Headphones turn off every sound in the game while you’re in there.', 'Touch and pressure has a weighted blanket, a body sock, a wall to press, a bubble board, a sand tray and fidgets.', 'Moving has a pod swing, a crash pad, a therapy ball, a balance path and a low climbing wall. You can move onto them or stay in your wheelchair.', 'If your movement setting is still, everything in the room keeps still, too.']],
+  ['A gentle stretch', ['This one’s for you, not your character. It’s in the gym, and it’s always optional.', 'There are five easy moves. You can do them sitting down, and skip any of them.', 'Do only what feels comfortable, and stop if anything hurts. If you’ve been told not to move a certain way, skip that one.']],
   ['The Play park', ['It’s at the end of the street, past the bank. Tap the slide, the basket of balls or the restroom, or use the Map.', 'The slide has a long, gentle ramp to the top. Go alone or with a friend. If you use a wheelchair, you can move onto the slide and find your wheelchair at the bottom, or go back down the ramp.', 'Play catch or kick a ball with someone, or against the soft wall on your own. There’s no score, and a missed ball always comes back.', 'You can ask from a person’s page, too, under Do something together. They may say maybe later. That’s fine for both of you.', 'The restroom is for anyone. It has a wide door, grab bars, room to turn and a sink to roll under, and no loud dryer.', 'Soft pink, blue and yellow lights glow in both parks in the evening. They never blink. Turn them off on the Play park screen, or in Settings, under Light, movement and people.']],
   ['Pride flags', ['In Street colors, turn on Pride flags on every building. They stay up until you turn them off, so all year is fine. The switch is in Settings, too.', 'Tap Choose the flags to pick one for each building, or none.', 'Tap any flag on the street, or open All the flags, to see what its colors mean, who made it and when. The flag’s name shows as you walk past, and you can turn that off.', 'The history of Pride Month is in Street colors, beside the switch.', 'Which flags you choose is never sent anywhere.']],
   ['Sitting down and getting around', ['Every building has a ramp and a wide door. If you use a wheelchair, you can move onto a seat or stay in your wheelchair. The game asks once, then remembers.', 'You can switch while you’re sitting down, or in Settings, under Comfort and reminders. Canes, crutches and walkers wait beside your seat.']],
