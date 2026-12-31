@@ -22,6 +22,7 @@ const SEATWORDS = {
   swing: ['Stay in my wheelchair', 'This swing has a space for it', 'This swing has a high back, and your wheelchair waits beside it'],
   recliner: ['Sit next to it', 'You stay in your wheelchair, beside the recliner', 'You sit in the recliner, and your wheelchair waits beside it'],
   rocker: ['Sit next to it', 'You stay in your wheelchair, beside the rocking chair', 'You sit in the rocking chair, and your wheelchair waits beside it'],
+  slide: ['Stay in my wheelchair', 'You go up the wide ramp, and back down it', 'You move onto the slide, and your wheelchair waits at the bottom'],
   sofa: ['Sit next to it', 'You stay in your wheelchair, beside the sofa', 'You sit on the sofa, and your wheelchair waits beside it'],
   chair: ['Stay in my wheelchair', 'You pull up to the table', 'You sit in the chair, and your wheelchair waits beside it']
 };

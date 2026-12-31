@@ -1,7 +1,7 @@
 // Color on the street, the line of customers at the market, and food for home.
 const COLOR = { off: 'Plain', some: 'Some color', lots: 'Lots of color' }, LINE = { on: 'In a line', off: 'One at a time' }, STREET0 = { color: 'some', flags: 'mix', line: 'on' };
 const cleanStreet = (s, is) => ({ color: is(s.color, COLOR, 'some'), flags: s.flags === 'mix' ? 'mix' : is(s.flags, PRIDE, 'mix'), line: is(s.line, LINE, 'on') });
-const MIX = ['rainbow', 'trans', 'progress', 'bi', 'lesbian', 'nonbinary', 'pan', 'ace', 'aro', 'intersex', 'agender', 'fluid', 'queer'], flagsNow = () => st.set.flags === 'mix' ? MIX : [st.set.flags];
+const MIX = ['rainbow', 'trans', 'progress', 'bi', 'lesbian', 'nonbinary', 'pan', 'ace', 'aro', 'intersex', 'agender', 'fluid', 'queer', 'progress21'], flagsNow = () => st.set.flags === 'mix' ? MIX : [st.set.flags];
 
 /* ---------- Drawing it. Every piece takes the name of a flag, so any of them can be the player's own colors ---------- */
 const TRIM = {

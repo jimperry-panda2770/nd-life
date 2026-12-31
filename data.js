@@ -7,7 +7,8 @@ const PLACES = {
   bakery: { name: 'Bakery', who: 'roz', spot: [190, 1318], about: 'Turns flour into bread.' },
   market: { name: 'Small market', who: 'teo', spot: [710, 1318], about: 'Sell what you’ve made, or find something nice.' },
   cafe: { name: 'Corner café', who: 'marisol', spot: [190, 1788], about: 'Something warm, something sweet, or a quiet corner.' },
-  bank: { name: 'Small bank', who: 'hollis', spot: [710, 2284], about: 'Keep some coins safe here, if you’d like to. You don’t have to.' }
+  bank: { name: 'Small bank', who: 'hollis', spot: [710, 2284], about: 'Keep some coins safe here, if you’d like to. You don’t have to.' },
+  play: { name: 'Play park', who: 'ellis', spot: [470, 2700], about: 'A slide with a ramp, a lawn for playing ball, and a restroom for anyone.' }
 };
 const PEOPLE = {
   odell: { name: 'Odell', job: 'Farmer', look: { skin: 'f', hair: 'short', hairColor: 'gray', shape: 'round', top: 'overalls', topColor: 'clay', legs: 'trousers', legColor: 'navy', beard: 'beard', hat: 'sunhat' } },
@@ -102,6 +103,11 @@ const HINTS = {
   'The menu': 'Tap everything you’d like, then tap Order. You can take things off again.',
   'My favorites': 'Type a food or drink you like, then pick the closest picture.',
   'Street colors': 'Pick how much color you’d like. Plain is fine too. The switch at the top puts a flag by every building.',
+  'Play park': 'Pick anything, or just look around. You can stop whenever you like.',
+  'The slide': 'Tap the big button for the next part. The ramp works for everyone.',
+  'Play catch': 'Tap to throw, then tap to catch. You can’t get it wrong.',
+  'Kick a ball': 'Tap to send it, then tap to stop it. You can’t get it wrong.',
+  'The park restroom': 'The door closes behind you. Tap whichever you need.',
   'All the flags': 'Tap a flag to read about it. There’s nothing to learn or remember.',
   'About this flag': 'Read as much as you like. The letter A reads it aloud.',
   'Flags on the buildings': 'Tap a building to change its flag. You can have none, too.',
@@ -183,6 +189,7 @@ const HOW = [
   ['Sound, light and crowds', ['Settings has four kinds of music, and separate sliders for music, nature, town sounds and taps. You can also have nobody outside, choose how the view moves, and turn effects off.', 'Inside a shop, Ask for it calmer can soften the light or sound just there, and the place remembers. The small market has a quiet shopping time.', 'Headphones and sunglasses in Your look make sound quieter and light softer while you wear them. Settings can turn that off.']],
   ['My list and reminders', ['My list, in the Menu, is for anything you’d like to remember. Nothing on it is ever late.', 'In Settings, under Comfort and reminders, you can ask for a soft message about breaks, or about your list. Jobs can show their steps as a checklist.']],
   ['Street colors', ['Tap your front step, then Street colors, to choose how much color is on the street: plain, some or lots. You can have all the flags, one flag, or your own colors. The same flag never hangs side by side, unless you choose just one.', 'It’s in Settings too, under Light, movement and people.']],
+  ['The Play park', ['It’s at the end of the street, past the bank. Tap the slide, the basket of balls or the restroom, or use the Map.', 'The slide has a long, gentle ramp to the top. Go alone or with a friend. If you use a wheelchair, you can move onto the slide and find your wheelchair at the bottom, or go back down the ramp.', 'Play catch or kick a ball with someone, or against the soft wall on your own. There’s no score, and a missed ball always comes back.', 'You can ask from a person’s page, too, under Do something together. They may say maybe later. That’s fine for both of you.', 'The restroom is for anyone. It has a wide door, grab bars, room to turn and a sink to roll under, and no loud dryer.', 'Soft pink, blue and yellow lights glow in both parks in the evening. They never blink. Turn them off on the Play park screen, or in Settings, under Light, movement and people.']],
   ['Pride flags', ['In Street colors, turn on Pride flags on every building. They stay up until you turn them off, so all year is fine. The switch is in Settings, too.', 'Tap Choose the flags to pick one for each building, or none.', 'Tap any flag on the street, or open All the flags, to see what its colors mean, who made it and when. The flag’s name shows as you walk past, and you can turn that off.', 'The history of Pride Month is in Street colors, beside the switch.', 'Which flags you choose is never sent anywhere.']],
   ['Sitting down and getting around', ['Every building has a ramp and a wide door. If you use a wheelchair, you can move onto a seat or stay in your wheelchair. The game asks once, then remembers.', 'You can switch while you’re sitting down, or in Settings, under Comfort and reminders. Canes, crutches and walkers wait beside your seat.']],
   ['Helpers and guides', ['In Settings, under Your helper, choose Beside me, See-through or No helper.', 'See-through helpers are pale and never get in the way of a tap. Talk to them from the Map or the Help button.', 'With No helper, the Help button still gives hints and can do a step for you. Everyone is saved, and Help has a button to bring them back.']],
