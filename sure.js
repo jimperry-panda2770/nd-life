@@ -7,6 +7,8 @@ const SURE = {
   buy: b => st.own[b.dataset.k] ? null : buying(price(b.dataset.k), `the ${lowName((ALLWEAR[b.dataset.k] || DECOR[b.dataset.k])[0])}`),
   place: b => { const f = FURN[b.dataset.k]; return !f || st.own[b.dataset.k] ? null : buying(f[1], `the ${lowName(f[0])}`); },
   buyfood: b => (st.pantry[b.dataset.k] || 0) >= 9 ? null : buying(FOOD[b.dataset.k][1], lowName(FOOD[b.dataset.k][0])),
+  buyfeed: b => (st.feed[b.dataset.k] || 0) + BAG4 > FEEDMAX ? null : buying(FEED[b.dataset.k][1], 'a bag of ' + lowName(FEED[b.dataset.k][0])),
+  pantrygive: b => { const n = +b.dataset.n, id = b.dataset.k; return n > 0 && n <= giveHas(id) ? { gone: true, yes: 'Leave it', words: `Leave ${giveWords(id, n)} at the food pantry?` } : null; },
   buybike: () => { const g = goalFor('bike'), rest = Math.max(0, BIKECOST - (g ? g.have : 0)); return st.bike || (rest && !canPay(rest)) ? null : { c: BIKECOST, yes: 'Buy it', words: `Buy the ${bikeWord((eyeing || { k: 'two' }).k)} for ${coins(BIKECOST)}?` }; },
   goaluse: b => { const g = st.goals.find(x => x.id === b.dataset.id); return !g || g.have < g.cost || ['own', 'bike'].includes(g.k) || st.own[g.k] ? null : { c: g.cost, yes: 'Buy it', words: `Use the ${coins(g.cost)} you saved to buy the ${lowName(untag(goalName(g)))}?` }; },
   chow: () => buying(costOf(tray), untag(orderWords(tray)), 'Order'), cusual: () => { const u = usualNow(); return u && buying(costOf(u.k), untag(orderWords(u.k)), 'Order'); },
@@ -19,7 +21,7 @@ const SURE = {
 const asksFor = q => q && (st.set.asks === 'always' || (st.set.asks === 'big' && (q.gone || q.c > BIGCOINS)));
 const sureBox = document.createElement('dialog'); sureBox.id = 'sure'; sureBox.setAttribute('aria-labelledby', 'sureT'); document.body.append(sureBox); let sureThen = null;
 function askSure(q, then) {
-  sureThen = then; sureBox.innerHTML = `<div class="bar"><h2 id="sureT" tabindex="-1">${esc(q.words)}</h2><button class="round" type="button" data-do="read" aria-label="Read aloud">${icon('aloud')}</button></div><div class="body"><p>${q.gone ? 'It’s theirs to keep after this.' : q.yes === 'Sell' ? 'Nothing is sold unless you say so.' : q.yes === 'Order' ? 'Nothing is ordered unless you say so.' : 'If you change your mind later, you can take it back for a full refund.'}</p><div class="two"><button class="btn main" type="button" data-do="sureyes">${q.yes}</button><button class="btn" type="button" data-do="sureno">Not now</button></div><p class="soft small">To be asked more or less often, open Settings, then Comfort and reminders.</p></div>`;
+  sureThen = then; sureBox.innerHTML = `<div class="bar"><h2 id="sureT" tabindex="-1">${esc(q.words)}</h2><button class="round" type="button" data-do="read" aria-label="Read aloud">${icon('aloud')}</button></div><div class="body"><p>${q.gone ? q.yes === 'Leave it' ? 'Someone who needs it will take it home.' : 'It’s theirs to keep after this.' : q.yes === 'Sell' ? 'Nothing is sold unless you say so.' : q.yes === 'Order' ? 'Nothing is ordered unless you say so.' : 'If you change your mind later, you can take it back for a full refund.'}</p><div class="two"><button class="btn main" type="button" data-do="sureyes">${q.yes}</button><button class="btn" type="button" data-do="sureno">Not now</button></div><p class="soft small">To be asked more or less often, open Settings, then Comfort and reminders.</p></div>`;
   sureBox.showModal(); $('#sureT').focus({ preventScroll: true });
 }
 sureBox.addEventListener('close', () => { sureThen = null; hush(); });

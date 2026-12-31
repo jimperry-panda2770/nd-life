@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.11',
+  version: '0.9.12',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,15 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game.',
   notes: [
+    { version: '0.9.12', date: 'December 30, 2026', main: 'Say hello to a dog, a deer, ducks and birds, and share food at the food pantry.', items: [
+      'A dog visits the park, a deer stays by the farm, and ducks and birds live by the pond. Give them food that’s safe for them, only if you’d like to.',
+      'Buy dog kibble, deer pellets and birdseed at the small market, under Food.',
+      'The food pantry is a shelf across from the market. Leave any amount of crops, flour, bread or cooked food.',
+      'The Map has a new part, Being kind, to find all of them.',
+      'You can turn the animals off in Settings, under Light, movement and people.',
+      'Burned bread now goes to Odell’s compost, because bread isn’t good for birds.',
+      'Fixed: names on the Map were cut off at the largest text sizes.'
+    ] },
     { version: '0.9.11', date: 'December 30, 2026', main: 'Knead the dough, carry your bread to market, and cook what you grow at home.', items: [
       'Baking has two new steps: knead the dough, and carry the bread to market. If you chose Fewer steps or One tap, it’s as short as before.',
       'In your kitchen, tap Cook something. Make cereal from rolled oats, salad from your vegetables, or cornbread from cornmeal.',

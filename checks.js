@@ -1,6 +1,18 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.12': [
+    ['dog', 'In the park, tap the dog. Give it carrot or kibble.', 'It comes over and eats, with moving pictures.'],
+    ['deer', 'Find the deer at the top of the farm, beside the shed. Give it oats, lettuce, carrot or pellets.', 'It comes over and eats.'],
+    ['ducks', 'Tap the ducks on the pond, then the birds beside it. Feed them.', 'Each only offers food that’s safe for them.'],
+    ['buyfeed', 'At the shop, under Food, buy <b>Dog kibble</b>, <b>Deer pellets</b> and <b>Birdseed</b>.', 'They’re in your Bag, and you can return a full bag.'],
+    ['nobread', 'With some bread, tap <b>Can I give bread?</b>', 'It says kindly why not, and you keep your bread.'],
+    ['pantry', 'Across from the market, tap the shelf and leave some food at the <b>Food pantry</b>.', 'You choose how much, and it thanks you.'],
+    ['mapkind', 'Open the Map and find <b>Being kind</b>.', 'Each button takes you straight there.'],
+    ['mapnames', 'Set text to the largest size, then open the Map and look at Find someone.', 'Every name fits.'],
+    ['animalsoff', 'In Settings, under Light, movement and people, turn off <b>Animals on the street</b>.', 'The animals and their food are gone. Turn it on and they’re back.'],
+    ['animalstill', 'Set movement to still, then feed one of them.', 'You see the same pictures, and nothing moves.']
+  ],
   '0.9.11': [
     ['knead', 'At the bakery, bake some bread with all the steps.', 'After mixing, you knead the dough, and the picture moves as you do.'],
     ['carry', 'Cool the bread, then tap <b>Go</b> until you get there.', 'You carry a basket of bread to the market, then you can choose <b>Go in and sell it</b>.'],
