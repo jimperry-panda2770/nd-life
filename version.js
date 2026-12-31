@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.5',
+  version: '0.10.6',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,12 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.6', date: 'December 31, 2026', main: 'Basketball, frisbee, soccer and pickleball, and six more gifts.', items: [
+      'Four new games at the Play park. Tap Play a game, or ask from a friend’s page. Catch and kicking a ball are there, too.',
+      'There’s no score, no timer and no way to lose. Play with a friend, or on your own.',
+      'Every game works from a wheelchair, and the basketball hoop can be low or high.',
+      'Six more gifts: a seashell, seeds, an unscented candle, a framed picture, a puzzle and a soft toy. You can bring them to birthday parties, too.'
+    ] },
     { version: '0.10.5', date: 'December 31, 2026', main: 'Outdoor chores, and helping a neighbor.', items: [
       'Clear the leaves, mow the lawn, clear the snow, water the garden and wash the windows. Look under Around the house, then Outside.',
       'The lawn mower and the leaf blower are electric and quiet. They’re silent to begin with, or you can choose a soft whir.',

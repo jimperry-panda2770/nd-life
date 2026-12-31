@@ -1,6 +1,21 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.6': [
+    ['gamelist', 'At the Play park, tap <b>Play a game</b>.', 'There are six games, and closing it takes you back to the park.'],
+    ['hoops', 'Play <b>Basketball</b> with a friend. Tap <b>Shoot</b>, then the button for their turn.', 'The ball goes to the hoop, then your friend shoots. A miss is fine.'],
+    ['hoopheight', 'In basketball, change <b>Hoop</b> to <b>High</b>, then <b>Low</b>.', 'The hoop moves, and the game remembers.'],
+    ['frisbee', 'Play <b>Frisbee</b> with a friend, then on your own.', 'A friend throws it back. On your own, it lands in the ring and you go and get it.'],
+    ['soccer', 'Play <b>Soccer</b>. Try <b>Pass it</b>, and <b>Shoot at the goal</b>.', 'The ball goes to your friend, or into the net, and always comes back.'],
+    ['pickleball', 'Play <b>Pickleball</b> with a friend, then on your own.', 'The ball goes over the net and comes back. With sound on, it’s a soft, low tap.'],
+    ['noscore', 'Play any game for a while.', 'You never see a score or a timer, and you can stop at any time.'],
+    ['gamefriend', 'Open a friend’s page, tap <b>Do something together</b>, then <b>Play a game</b>.', 'You can ask them to play any of the six. They may say maybe later.'],
+    ['gamechair', 'Use a wheelchair in your look, then play each game.', 'You stay in your wheelchair, and the words fit.'],
+    ['gamestill', 'Set <b>Movement</b> to <b>Still</b> in Settings, then play a game.', 'The ball changes places without moving across.'],
+    ['gamephoto', 'Tap <b>Keep a photo</b> during a game, then look in My Photos.', 'The photo has the right ball or paddle in it.'],
+    ['moregifts', 'Open a friend’s page and tap <b>Give a small gift</b>.', 'There are twelve, under <b>Free</b> and <b>From the shop</b>.'],
+    ['partygifts', 'Go to a birthday party and choose a present to give.', 'The new gifts are there, too.']
+  ],
   '0.10.5': [
     ['outlist', 'On your front step, tap <b>Around the house</b>.', 'There’s an <b>Outside</b> part, with five chores.'],
     ['rakefinger', 'Clear the leaves with <b>A rake</b> and your finger.', 'The leaves go as you pass, and the pile grows.'],

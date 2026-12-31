@@ -56,7 +56,8 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `rooms.js`: the bathroom, hobby room, laundry room, porch and guest room, hand washing, and reminders for the player
 - `furniture.js`: seats, tables, appliances and other pieces for each room, and things to do with them: shows, short books, toast, soup and pancakes
 - `pride.js`: the Pride switch, a flag post for each building, what each flag means and who made it, and the history of Pride Month
-- `park.js`: the Play park: the slide, playing ball, the restroom, and soft lights in both parks
+- `games.js`: basketball, frisbee, soccer and pickleball, and the list of games
+- `park.js`: the Play park: the slide, catch and kicking a ball, the restroom, and soft lights in both parks
 - `center.js`: the Community center: its hall, the gym and a gentle stretch
 - `sensory.js`: the Sensory Room
 - `beach.js`: the beach, with shells, sand, a tide pool and a quiet hut
