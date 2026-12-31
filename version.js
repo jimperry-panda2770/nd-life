@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.9.17',
+  version: '0.9.18',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.9.18', date: 'December 31, 2026', main: 'Workers can do any job, do several jobs, and take turns.', items: [
+      'Odell, Wren, Roz and Teo can each do any job, and one person can do more than one.',
+      'The work takes the same time and costs the same, whoever does it.',
+      'Taking turns moves people on to the next job every day or every week. It’s off until you turn it on.',
+      'See who does what for the next few turns, swap two people, or move everyone now.',
+      'People stand where they’re working on the street.'
+    ] },
     { version: '0.9.17', date: 'December 31, 2026', main: 'A Play park with a slide, ball games, a restroom and soft lights.', items: [
       'The street is longer. The Play park is at the end, past the bank, and on the Map.',
       'Go down the slide, alone or with a friend. A long, gentle ramp goes to the top.',

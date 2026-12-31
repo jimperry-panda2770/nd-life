@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.18': [
+    ['anyone', 'Open <b>Who does each job</b>, tap the bakery, and pick someone other than Roz. Do the job once yourself first, if it asks.', 'The bakery shows their name.'],
+    ['two', 'Give one person two jobs.', 'The screen says both, such as Roz: Bakery and Market.'],
+    ['samework', 'Leave the game for an hour, then come back.', 'Welcome back says who made what, with the right names.'],
+    ['swaptwo', 'Tap <b>Swap two people</b>, then two faces.', 'They have each other’s jobs.'],
+    ['turnson', 'Tap <b>Taking turns</b>, then <b>Every day</b>.', 'Nobody moves yet. You see who does what for the next three days.'],
+    ['moveall', 'Tap <b>Move everyone now</b>.', 'Everyone moves on by one job. Jobs set to Me or Paused stay.'],
+    ['nextday', 'Open the game the next day.', 'People have moved on as the plan said, and one line says who is where.'],
+    ['turnquiet', 'Under <b>Tell me when they’ve moved</b>, tap Off.', 'They still move, without the line.'],
+    ['teampick', 'Under <b>Who takes turns</b>, leave someone out.', 'They keep their job while the others move.'],
+    ['standat', 'Go to the place someone new is working.', 'They’re there, or just out for a walk. Their page says where they’re working.'],
+    ['turnoff', 'Set Taking turns to Off.', 'Everyone stays where they are now.']
+  ],
   '0.9.17': [
     ['findpark', 'Open the Map and tap <b>Play park</b>. Then walk back up the street.', 'You’re at the end of the street, past the bank. Everything else is where it was.'],
     ['slidealone', 'Tap <b>The slide</b>, then <b>Go on my own</b>.', 'You go up the ramp, then down. You can go again, or stop.'],
