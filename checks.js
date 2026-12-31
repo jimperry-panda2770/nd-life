@@ -1,6 +1,22 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.2': [
+    ['sharpclass', 'In the teaching kitchen, make vegetable soup.', 'At the chopping step, your character says “Moving sharp,” and Marisol says “Heard.”'],
+    ['sharphome', 'At home, open Cook something and make a salad.', 'Your character says “Moving sharp” at the chopping step.'],
+    ['sharptool', 'In a class, choose a tool under <b>What you’ll use</b>, then make soup.', 'The picture shows a press, not a knife, so nobody calls out sharp.'],
+    ['ovencall', 'Make a pizza in class, all the way to baking.', 'Roz says “Behind you,” then “Oven open.” You answer.'],
+    ['callway', 'In Settings, change how you talk to a card. Then use a knife.', 'Your card says it.'],
+    ['callquiet', 'Tap Less talking in a cooking class.', 'You still make your own calls, and nobody answers.'],
+    ['callmeanings', 'Tap <b>Kitchen call-outs</b>.', 'It says what each one means.'],
+    ['cakecut', 'Have a party, and cut the cake.', 'Whoever is cutting says “Moving sharp.”'],
+    ['roomparty', 'In the Community center, open <b>The party room</b> and have a party.', 'It’s free. The quiet spot is the Sensory Room.'],
+    ['roomphoto', 'Keep a photo at that party.', 'The party room is behind everyone.'],
+    ['meetamara', 'Find Amara, and chat for a while.', 'Her words show as signing.'],
+    ['meetdez', 'Find Dez, and chat for a while.', 'He has a cane and dark glasses, and lots to say.'],
+    ['meetnell', 'Find Nell, and chat for a while.', 'She walks the whole street, and has lots to say.'],
+    ['newtogether', 'Do something together with one of them.', 'It works just like it does with everyone else.']
+  ],
   '0.10.1': [
     ['paintclass', 'In the Community center, open <b>The art studio</b>, then <b>Paint a picture</b>. Paint with your finger.', 'The paint goes where your finger goes.'],
     ['paintbuttons', 'Under <b>Paint it for me</b>, make a picture with only the buttons.', 'You can make a whole picture without drawing.'],

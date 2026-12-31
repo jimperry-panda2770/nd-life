@@ -1,6 +1,6 @@
 // Conversations: choosing what to talk about, what they say back, and what they remember. The words are in chats.js.
 let conv = null; const lineAt = {}, askedToday = {};
-const smart = t => t.replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’'), said4 = (id, t) => id === 'kofi' ? `(tap, tap) “${t}”` : t;
+const smart = t => t.replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’'), said4 = (id, t) => id === 'kofi' ? `(tap, tap) “${t}”` : id === 'amara' ? `(signing) “${t}”` : t;
 const linesOf = {}; for (const [id, all] of Object.entries({ ...SAYS, ...GSAYS })) { linesOf[id] = {}; for (const l of all.split('\n')) { const [k, ...L] = l.split('|'); linesOf[id][k] = L.map(smart); } }
 const topicName = k => TOPICS[k][0], anyOf = L => L[Math.floor(Math.random() * L.length)];
 const words4 = (id, t) => esc(said4(id, smart(t).replace('{who}', person4(id).name)));
