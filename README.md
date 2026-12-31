@@ -57,6 +57,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `furniture.js`: seats, tables, appliances and other pieces for each room, and things to do with them: shows, short books, toast, soup and pancakes
 - `pride.js`: the Pride switch, a flag post for each building, what each flag means and who made it, and the history of Pride Month
 - `park.js`: the Play park: the slide, playing ball, the restroom, and soft lights in both parks
+- `workers.js`: who does each job, swapping, and taking turns
 - `sure.js`: asks before the player buys, sells or gives something big
 - `art.js`: all the pictures, drawn in code
 - `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.1. Never changed here
