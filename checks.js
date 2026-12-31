@@ -1,6 +1,22 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.13': [
+    ['keepphoto', 'Feed an animal, then tap <b>Keep a photo</b>. Open My Journal, then <b>My Photos</b>.', 'It’s there, with the date.'],
+    ['groupphoto', 'Have people over, and keep a photo.', 'Everyone who came is in it, looking the way they did.'],
+    ['swingphoto', 'Swing next to someone, and keep a photo.', 'You’re both in it.'],
+    ['photowords', 'Open a photo, add a few words and save. Then tap <b>Write about it in My Journal</b>.', 'The words stay with it, and the entry shows the photo.'],
+    ['hangphoto', 'Open a photo and tap <b>Hang it at home</b>.', 'It’s in a frame in your living room. With a journal PIN on, it asks first.'],
+    ['photopin', 'Set a journal PIN, leave the journal, then open <b>My Photos</b>.', 'It asks for your PIN first.'],
+    ['photobackup', 'Save a backup with <b>Include My Journal, My Photos and My days</b> ticked, erase a photo, then bring the backup back.', 'The photo is back.'],
+    ['ownparty', 'Open Friends, then <b>Have a party</b>. Try one at home, in the park and at the café.', 'You choose who comes, the cake and how lively it is.'],
+    ['candles', 'Try <b>Sing it</b>, <b>Hum it</b> and <b>No song</b>. Blow the candles out, or wave them out.', 'Each one works, and nothing is sudden.'],
+    ['soloparty', 'Have a party with nobody invited.', 'It’s just you and a cake, and it still feels kind.'],
+    ['partypresents', 'At your own party, choose <b>Open later, at home</b>. Then go to your living room.', 'Your presents are waiting there.'],
+    ['partyquiet', 'At a party, tap <b>Go to the quiet spot</b>, then leave early.', 'Nobody minds.'],
+    ['beaparty', 'Get to know Bea a little, then start a new day. Read her invitation in Friends.', 'It says who, where, how it feels and what will happen.'],
+    ['mybday', 'In <b>Have a party</b>, set <b>My birthday</b>, then remove it.', 'It asks for a month and day only.']
+  ],
   '0.9.12': [
     ['dog', 'In the park, tap the dog. Give it carrot or kibble.', 'It comes over and eats, with moving pictures.'],
     ['deer', 'Find the deer at the top of the farm, beside the shed. Give it oats, lettuce, carrot or pellets.', 'It comes over and eats.'],
@@ -242,7 +258,7 @@ APP.tests = {
     ['erase', 'Tap <b>Erase it</b> twice on a day.', 'That day is gone. The others are still there.'],
     ['off', 'Set <b>Keep a record of my days</b> to <b>Off</b>, then do something else.', 'Nothing new is added.'],
     ['pin', 'If your journal has a PIN, close the game and open <b>My days</b> again.', 'It asks for your PIN first.'],
-    ['backup', 'Open <b>Backup</b> and <b>Save a backup</b> with <b>Include My Journal and My days</b> on. You’ll need that file next.', 'A file is saved.'],
+    ['backup', 'Open <b>Backup</b> and <b>Save a backup</b> with <b>Include My Journal, My Photos and My days</b> on. You’ll need that file next.', 'A file is saved.'],
     ['new', 'In <b>Backup</b>, tap <b>Start a new game</b>. Keep everything on the list.', 'You have 100 coins and an empty farm, and you still look like you.'],
     ['undo', 'Go back to <b>Backup</b> and put your old game back.', 'Your coins, farm and home are just as they were.'],
     ['file', 'Bring back the file you saved.', 'Everything is there, with your journal and days.']

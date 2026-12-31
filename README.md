@@ -51,6 +51,8 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `harvest.js`: the crops besides wheat, what's being planted, milling oats and corn, and selling them
 - `cook.js`: kneading and carrying bread, and cooking cereal, salad and cornbread at home
 - `animals.js`: the dog, deer, ducks and birds, animal food, and the food pantry shelf
+- `photos.js`: My Photos, drawing a group, and a photo in a frame at home
+- `party.js`: birthday parties and get-togethers, invitations to them, and presents
 - `sure.js`: asks before the player buys, sells or gives something big
 - `art.js`: all the pictures, drawn in code
 - `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.1. Never changed here
