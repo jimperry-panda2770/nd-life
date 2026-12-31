@@ -1,6 +1,23 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.1': [
+    ['paintclass', 'In the Community center, open <b>The art studio</b>, then <b>Paint a picture</b>. Paint with your finger.', 'The paint goes where your finger goes.'],
+    ['paintbuttons', 'Under <b>Paint it for me</b>, make a picture with only the buttons.', 'You can make a whole picture without drawing.'],
+    ['paintkeep', 'Tap <b>It’s finished</b>, then <b>Keep it</b>. At home, tap <b>Decorate this room</b>, then Picture.', 'My canvas is there, and looks like yours.'],
+    ['clayclass', 'Make a clay pot, and keep it.', 'It’s under Something special in your living room, bedroom or kitchen.'],
+    ['collageclass', 'Make a paper collage. Drag a piece, then use the buttons to move and turn it.', 'Both ways work.'],
+    ['giveart', 'Finish something, and tap <b>Give it to a friend</b>.', 'They’re glad to have it.'],
+    ['classleave', 'Leave a class partway through, then go back.', 'It says Carry on, and everything is where you left it.'],
+    ['soupclass', 'In <b>The teaching kitchen</b>, make vegetable soup. Leave something out.', 'It isn’t in the picture, or in the list of what’s in yours.'],
+    ['pizzaclass', 'Make a pizza with a gluten-free base and dairy-free cheese.', 'It says there’s no wheat or milk in this one.'],
+    ['fruitclass', 'Make fruit cups, then look in your kitchen cupboard at home.', 'They’re there.'],
+    ['cookafter', 'After a class, open Cook something at home.', 'The dish you learned is on the list.'],
+    ['classwho', 'Try <b>With a friend</b> and <b>A small class</b>.', 'The right people are in the picture, and they talk now and then.'],
+    ['classhush', 'Tap <b>Less talking</b> in a class.', 'The talking stops, and everything else works.'],
+    ['classtouch', 'Pick <b>Gloves</b>, then a tool.', 'The words change to match, and nobody says anything about it.'],
+    ['classphoto', 'Keep a photo at the end of a class. Open <b>My Photos</b>.', 'What you made is in the photo.']
+  ],
   '0.10.0': [
     ['findcenter', 'Open the Map and tap <b>Community center</b>. Then walk back up the street.', 'It’s past the Play park. Everything else is where it was.'],
     ['meetsol', 'Tap <b>Talk to Sol</b>, and chat for a while.', 'Sol talks about lots of things, like everyone else on the street.'],
