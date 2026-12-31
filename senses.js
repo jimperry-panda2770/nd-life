@@ -1,8 +1,8 @@
 // Senses: music, town sounds, places that remember, softer light and sound from what the player wears, a list, and gentle reminders.
 const TUNES = { gentle: 'Gentle notes', box: 'Music box', slow: 'Slow and deep', beat: 'Steady beat' }, CAMS = { smooth: 'Glides with me', lock: 'Stays right on me', page: 'Moves at the edges' };
-const REMIND = { off: 'Off', m20: 'Every 20 minutes', m40: 'Every 40 minutes' }, HOWSTEPS = { bar: 'A bar', list: 'A checklist' }, ONOFF = { on: 'On', off: 'Off' };
-const SENSE0 = { tune: 'gentle', town: 20, cam: 'smooth', effects: 'on', soften: 'on', remind: 'off', remindlist: 'off', stepsas: 'bar' };
-const cleanSenses = (s, is, num) => ({ tune: is(s.tune, TUNES, 'gentle'), town: num(s.town, 0, 100, 20), cam: is(s.cam, CAMS, 'smooth'), effects: is(s.effects, ONOFF, 'on'), soften: is(s.soften, ONOFF, 'on'), remind: is(s.remind, REMIND, 'off'), remindlist: is(s.remindlist, ONOFF, 'off'), stepsas: is(s.stepsas, HOWSTEPS, 'bar') });
+const REMIND = { off: 'Off', m20: 'Every 20 minutes', m40: 'Every 40 minutes', m60: 'Every hour' }, HOWSTEPS = { bar: 'A bar', list: 'A checklist' }, ONOFF = { on: 'On', off: 'Off' };
+const SENSE0 = { tune: 'gentle', town: 20, cam: 'smooth', effects: 'on', soften: 'on', remind: 'm60', wash: 'on', remindlist: 'off', stepsas: 'bar' };
+const cleanSenses = (s, is, num) => ({ tune: is(s.tune, TUNES, 'gentle'), town: num(s.town, 0, 100, 20), cam: is(s.cam, CAMS, 'smooth'), effects: is(s.effects, ONOFF, 'on'), soften: is(s.soften, ONOFF, 'on'), remind: is(s.remind, REMIND, 'off'), wash: is(s.wash, ONOFF, 'on'), remindlist: is(s.remindlist, ONOFF, 'off'), stepsas: is(s.stepsas, HOWSTEPS, 'bar') });
 const CALMAT = ['mill', 'bakery', 'market', 'cafe', 'bank'];
 const cleanCalm = o => { const f = {}; for (const k of CALMAT) { const c = o?.[k], v = {}; for (const x of ['light', 'hush', 'quiet']) if (c?.[x] === true && (x !== 'quiet' || k === 'market')) v[x] = true; if (Object.keys(v).length) f[k] = v; } return f; };
 const cleanList = L => (Array.isArray(L) ? L : []).filter(x => x && typeof x.t === 'string' && x.t.trim()).slice(0, 30).map(x => ({ id: String(x.id || newId()).slice(0, 60), t: x.t.trim().slice(0, 100), done: !!x.done }));
@@ -40,5 +40,5 @@ sheet.addEventListener('change', e => { const id = e.target.dataset?.todo; if (!
 
 /* ---------- Reminders: one soft message, never a sound, never in the middle of something ---------- */
 let played = 0, due = false;
-function remindTick(gap) { const every = { m20: 20, m40: 40 }[st.set.remind]; if (!every) { played = 0; due = false; return; } played += gap; if (played >= every * 60e3) { played = 0; due = true; } if (due && !sheet.open && !$('#ask').open && !town?.me?.sit) { due = false; toast(`You’ve been here about ${every} minutes. There’s a bench if you’d like a break.`); } }
+function remindTick(gap) { const every = { m20: 20, m40: 40, m60: 60 }[st.set.remind]; if (!every) { played = 0; due = false; return; } played += gap; if (played >= every * 60e3) { played = 0; due = true; } if (due && !sheet.open && !$('#ask').open && !town?.me?.sit) { due = false; toast(`${alone() ? '' : `${buddy().name}: `}You’ve been here about ${every === 60 ? 'an hour' : `${every} minutes`}. There’s a bench if you’d like a break.`); } }
 const remindList = () => { const n = st.list.filter(x => !x.done).length; if (st.set.remindlist === 'on' && n) setTimeout(() => { if (!sheet.open) toast(`${n} ${n === 1 ? 'thing' : 'things'} on your list, only if you feel like it.`); }, 2500); };

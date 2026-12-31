@@ -1,6 +1,21 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.14': [
+    ['plan', 'Go inside your home and tap each room on the plan.', 'All eight rooms open, and the plan shows which one you’re in.'],
+    ['toilet', 'In the bathroom, tap <b>Use the toilet</b>, then <b>Flush</b>.', 'The door is closed the whole time, and you’re offered hand washing.'],
+    ['wash', 'Tap <b>Wash your hands</b>.', 'Three easy steps, or one if you chose Fewer steps or One tap.'],
+    ['showerbath', 'Try <b>Brush your teeth</b>, <b>Take a shower</b> and <b>Take a bath</b>.', 'The door stays closed for the shower and the bath. Nobody is shown undressed.'],
+    ['washoffer', 'Eat something at home, then look for <b>Wash your hands</b>. Wash, then open <b>Cook something</b>.', 'It’s offered after eating, and not again once your hands are washed.'],
+    ['washoff', 'In Settings, under Comfort and reminders, turn off <b>Offer hand washing</b>.', 'It isn’t offered any more. The bathroom still has it.'],
+    ['hobbies', 'In the hobby room, try painting, the puzzle, music and the model train.', 'Each one works, and nothing can go wrong.'],
+    ['laundry', 'In the laundry room, tap <b>Do some laundry</b>.', 'You wash, dry and fold, with moving pictures.'],
+    ['porch', 'On the porch, tap <b>Sit outside</b>, then <b>Have a drink outside</b>.', 'You can sit alone, or ask someone to join you.'],
+    ['staynight', 'In the guest room, invite a friend for the night.', 'You say goodnight, sleep and have breakfast. You can change your mind at any time.'],
+    ['careset', 'Open the Menu, then <b>Reminders for you</b>. Choose <b>Drink some water</b> and <b>Every 30 minutes</b>, and keep playing.', 'One soft message comes, without a sound.'],
+    ['breaks60', 'In <b>Reminders for you</b>, set <b>Suggest a break</b> to <b>Every hour</b>.', 'Your helper suggests a break after about an hour.'],
+    ['chairhome', 'With a wheelchair in Your look, visit every room.', 'You’re in your wheelchair in each one, with room around you.']
+  ],
   '0.9.13': [
     ['keepphoto', 'Feed an animal, then tap <b>Keep a photo</b>. Open My Journal, then <b>My Photos</b>.', 'It’s there, with the date.'],
     ['groupphoto', 'Have people over, and keep a photo.', 'Everyone who came is in it, looking the way they did.'],

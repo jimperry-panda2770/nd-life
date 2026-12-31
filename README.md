@@ -53,6 +53,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `animals.js`: the dog, deer, ducks and birds, animal food, and the food pantry shelf
 - `photos.js`: My Photos, drawing a group, and a photo in a frame at home
 - `party.js`: birthday parties and get-togethers, invitations to them, and presents
+- `rooms.js`: the bathroom, hobby room, laundry room, porch and guest room, hand washing, and reminders for the player
 - `sure.js`: asks before the player buys, sells or gives something big
 - `art.js`: all the pictures, drawn in code
 - `kit.js`, `kit.css`, `working.js`, `working.css`, `beta.js`, `back.js`, `back.css`, `vote.js`, `vote.css`, `snapshot.js`: the shared kit from PWA-Template, version 2.2.1. Never changed here
