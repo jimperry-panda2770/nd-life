@@ -1,6 +1,22 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.3': [
+    ['choreroom', 'At home, tap <b>Chores</b> in any room.', 'It lists what you can do there, and says nothing needs doing.'],
+    ['chorehouse', 'On your front step, tap <b>Around the house</b>.', 'You can reach the chores for every room.'],
+    ['vacfinger', 'Vacuum a room with your finger.', 'The vacuum stays above your finger, and the crumbs go as it passes.'],
+    ['vacbuttons', 'Vacuum a room with only the buttons.', 'You can clear all of it without dragging.'],
+    ['vachum', 'With sound on, choose <b>A soft hum</b> under <b>The vacuum</b>.', 'It hums quietly while you vacuum, and stops when you leave.'],
+    ['tidydrag', 'Tap <b>Tidy up</b>. Drag one thing to its place, and move another by tapping.', 'Both ways work, and anywhere you choose is fine.'],
+    ['dustit', 'Dust a room. Then change <b>What you’ll use</b> and dust again.', 'The cloth, glove or long handle in the picture changes.'],
+    ['trashout', 'In the kitchen, take out the trash with a helper around.', 'You say “Behind you” on the way out.'],
+    ['recycle', 'Sort the recycling, and use <b>Not sure</b> for something.', 'That’s fine.'],
+    ['waterplants', 'Put a plant in a room with <b>Decorate this room</b>, then water it from <b>Chores</b>.', 'It has a drink. It never wilts if you don’t.'],
+    ['dishracks', 'Run the dishwasher. Scrape the plates, then fill the racks.', 'Your character says “Moving sharp” when the knife goes in.'],
+    ['laundrysort', 'Do some laundry and sort it. Next time, tap <b>Skip sorting: wash it all together</b>.', 'Both ways end with warm, clean clothes.'],
+    ['chorehelp', 'Under <b>Who’s helping</b>, choose someone. In a chore, ask them to do the rest.', 'They finish it for you.'],
+    ['chorestop', 'Stop a chore partway.', 'It says what you did still counts, and there’s nothing left to clean up.']
+  ],
   '0.10.2': [
     ['sharpclass', 'In the teaching kitchen, make vegetable soup.', 'At the chopping step, your character says “Moving sharp,” and Marisol says “Heard.”'],
     ['sharphome', 'At home, open Cook something and make a salad.', 'Your character says “Moving sharp” at the chopping step.'],
