@@ -1,6 +1,23 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.9.15': [
+    ['tryfirst', 'In the living room, tap <b>Decorate this room</b>, then <b>Seats</b>. Tap <b>See it here</b> on a piece.', 'It shows in the picture, and you still have all your coins.'],
+    ['buyseat', 'Tap <b>Buy it</b>, then return the piece.', 'It’s yours, and your coins come back when you return it. A free sofa takes its place.'],
+    ['trynot', 'Tap <b>See it here</b>, then <b>Not now</b>.', 'The room looks just as it did before.'],
+    ['recliner', 'Buy <b>Two recliners</b>, sit in one, and tap <b>Put your feet up</b>.', 'The footrest comes up, with a blanket.'],
+    ['livingbits', 'Add a coffee table, a lamp, a bookshelf and a TV.', 'Each one has its own spot, and nothing blocks the way.'],
+    ['tvshow', 'With a TV, tap <b>Watch a show</b>.', 'It’s quiet, and the words are always on the screen.'],
+    ['readbook', 'Tap <b>Read a book</b> and turn the pages.', 'Each book has three short pages, and you can stop anywhere.'],
+    ['kitchenfit', 'In the kitchen, tap <b>Decorate this room</b>, then <b>Appliances</b>. Add a few.', 'They stand on the counter. The dishwasher goes under it.'],
+    ['putaway', 'Tap <b>Put away</b> on an appliance, then <b>Use this</b>.', 'It goes and comes back, and it’s still yours.'],
+    ['usekitchen', 'Use <b>Make toast</b>, <b>Make pancakes</b>, <b>Warm some soup</b> and <b>Run the dishwasher</b>.', 'Each has a few easy steps, or one if you chose Fewer steps or One tap.'],
+    ['fridgelook', 'Tap <b>Look in the fridge</b>.', 'It shows the food you have, and you can eat some.'],
+    ['fourseats', 'Have four people over for a meal, then to just be together.', 'Everyone has a seat. Bea stays in her wheelchair, with space for it.'],
+    ['rockporch', 'On the porch, add the rocking chair, then tap <b>Rock for a while</b>.', 'It rocks gently, or stays still if you chose that.'],
+    ['oldthings', 'Look around each room after the update.', 'The colors, rugs, pictures and plants you chose are still there.'],
+    ['chairfurn', 'With a wheelchair in Your look, sit in a recliner and in the rocking chair.', 'You choose to move onto it, or sit next to it. Your wheelchair waits beside you.']
+  ],
   '0.9.14': [
     ['plan', 'Go inside your home and tap each room on the plan.', 'All eight rooms open, and the plan shows which one you’re in.'],
     ['toilet', 'In the bathroom, tap <b>Use the toilet</b>, then <b>Flush</b>.', 'The door is closed the whole time, and you’re offered hand washing.'],
