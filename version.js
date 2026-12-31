@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.4',
+  version: '0.10.5',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.5', date: 'December 31, 2026', main: 'Outdoor chores, and helping a neighbor.', items: [
+      'Clear the leaves, mow the lawn, clear the snow, water the garden and wash the windows. Look under Around the house, then Outside.',
+      'The lawn mower and the leaf blower are electric and quiet. They’re silent to begin with, or you can choose a soft whir.',
+      'Leaves and lawn clippings can go in the garden compost bin, or in paper lawn bags. You can also leave a pile for the hedgehogs, or jump in. With snow, you can build a snow person.',
+      'Offer to help a neighbor from their own page. They can say not today, and nobody pays or keeps count.',
+      'Everything works from a wheelchair. Nothing ever needs doing, and stopping partway counts.'
+    ] },
     { version: '0.10.4', date: 'December 31, 2026', main: 'A beach at the end of the street.', items: [
       'Look for shells, build in the sand, dip your toes, watch the waves, have a picnic, or look in the tide pool. It’s all free.',
       'Lie on a towel under an umbrella, by yourself or next to a friend.',

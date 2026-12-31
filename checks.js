@@ -1,6 +1,23 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.5': [
+    ['outlist', 'On your front step, tap <b>Around the house</b>.', 'There’s an <b>Outside</b> part, with five chores.'],
+    ['rakefinger', 'Clear the leaves with <b>A rake</b> and your finger.', 'The leaves go as you pass, and the pile grows.'],
+    ['blower', 'Change to <b>A leaf blower</b>.', 'It’s electric, and it’s silent until you choose a sound.'],
+    ['leafend', 'Finish the leaves, and try what you can do with the pile.', 'You can compost it, use a paper lawn bag, leave it for the hedgehogs, or jump in.'],
+    ['clippings', 'Finish mowing, and try what you can do with the clippings.', 'You can compost them, use a paper lawn bag, or leave them on the lawn.'],
+    ['mowstripes', 'Mow the lawn.', 'You leave light stripes, and the flowers stay.'],
+    ['mowwhir', 'With sound on, choose <b>A soft whir</b> under <b>The mower</b>.', 'It’s soft and steady, and stops when you leave.'],
+    ['snowclear', 'Clear the snow. Change what you’ll wear.', 'The path shows underneath. The picture at the end shows your clothes.'],
+    ['snowperson', 'After the snow, tap <b>Build a snow person</b>.', 'There’s a snow person in the picture.'],
+    ['gardenwater', 'Water the garden with the can, then with <b>A gentle hose</b>.', 'Both work.'],
+    ['windowwash', 'Wash the windows with <b>A long handle</b>.', 'The picture changes, and the soap wipes away.'],
+    ['outbuttons', 'Do any outdoor chore with only the buttons.', 'You can finish it without dragging.'],
+    ['outchair', 'Use a wheelchair in your look, then mow or clear snow.', 'It says how it works from your wheelchair.'],
+    ['outsun', 'Start one in the morning or afternoon. Tap <b>Put them on</b>.', 'You have a hat and long sleeves in the picture at the end.'],
+    ['offerhelp', 'Open a friend’s page and tap <b>Offer to help</b>.', 'They answer. If they say yes, you do it together, and they thank you.']
+  ],
   '0.10.4': [
     ['beachwalk', 'Walk to the end of the street, past the Community center.', 'There’s a boardwalk, sand and the sea.'],
     ['beachmap', 'Open the Map and tap <b>Beach</b>. Then tap the end of the boardwalk.', 'You go there, and the beach opens.'],
