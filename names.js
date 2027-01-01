@@ -48,16 +48,34 @@ let closer = null;
 const kitClosed = Kit.whenClosed; Kit.whenClosed = then => { onClose = then; }; // the tester checklist uses it too
 Object.defineProperty(self, 'onClose', { get: () => closer, set(then) { closer = then; kitClosed(then && (() => { closer = null; return then(); })); } });
 
-// A message lies above open screens. With stay, it turns until the job is finished and the next message comes.
-const toastBox = $('#ktoast'), lift = () => { try { if (toastBox.matches(':popover-open')) toastBox.hidePopover(); toastBox.showPopover(); } catch { /* older browser */ } }, lower = () => { try { toastBox.hidePopover(); } catch { /* already gone */ } };
-let toastT = 0;
+// Short messages are the kit's own. Here they also lie above an open screen, where they can be tapped and read aloud:
+// while one shows, its box moves into the window in front, because the browser ignores taps outside that window.
+const toastBox = $('#ktoast'), toastHome = toastBox.parentElement;
+APP.above = '#ksheet[open] .foot, #kfeed[open] .foot, #ask[open] .foot, #sure[open] .foot, body:not(:has(dialog[open])) :is(#nav, #stick, #near, #tip, #rest, #place)';
+let waitWord = ''; // the message that stays until a job is finished
+const frontBox = () => document.activeElement?.closest?.('dialog[open]:not(.working)') || [...document.querySelectorAll('dialog[open]:not(.working)')].pop() || toastHome;
+const placeToast = () => {
+  if ($('dialog.working[open]')) return; // that window covers everything until it closes
+  if (waitWord && !toastBox.classList.contains('on')) toastBox.className = 'on busy';
+  const on = toastBox.classList.contains('on'), to = on ? frontBox() : toastHome, held = toastBox.contains(document.activeElement);
+  if (toastBox.parentElement !== to) { to.append(toastBox); if (held) $('h2[tabindex]', sheet.open ? sheet : document)?.focus({ preventScroll: true }); }
+  try { const up = toastBox.matches(':popover-open'); if (on && !up) { toastBox.showPopover(); Kit.lift(toastBox); } else if (!on && up) toastBox.hidePopover(); } catch { /* older browser */ }
+};
+// With stay, the message turns until the job is finished and the next message comes.
 const toast = (t, stay) => {
   if (Working.on) { Working.done(t); return; }
-  toastBox.textContent = t; if (stay) toastBox.insertAdjacentHTML('afterbegin', '<i class="spin"></i>'); toastBox.className = stay ? 'on busy' : 'on'; lift();
-  clearTimeout(toastT); if (!stay) toastT = setTimeout(() => { toastBox.className = ''; }, 5000);
+  waitWord = ''; $('.spin', toastBox)?.remove(); placeToast(); Kit.toast(t);
+  if (stay) { waitWord = t; toastBox.insertAdjacentHTML('afterbegin', '<i class="spin" aria-hidden="true"></i>'); toastBox.className = 'on busy'; }
+  placeToast();
 };
-// The kit's own messages, such as Copied, are lifted above open screens too
-new MutationObserver(() => { const on = toastBox.classList.contains('on'), up = toastBox.matches(':popover-open'); if (on && !up) lift(); else if (!on && up) lower(); }).observe(toastBox, { attributes: true, attributeFilter: ['class'] });
+const toastWords = () => (toastBox.classList.contains('on') ? $('p', toastBox).textContent : '');
+const quietToast = () => { waitWord = ''; toastBox.className = ''; };
+// The kit's own messages, such as Copied, do the same. So does one that is showing when a screen opens, changes or closes.
+new MutationObserver(list => {
+  if (waitWord && $('p', toastBox).textContent !== waitWord) { waitWord = ''; $('.spin', toastBox)?.remove(); toastBox.classList.remove('busy'); }
+  if (list.some(m => m.target === toastBox || m.attributeName === 'open' || m.type === 'childList')) placeToast();
+}).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+new MutationObserver(placeToast).observe(toastBox, { attributes: true, attributeFilter: ['class'] });
 
 // Read aloud follows the speed chosen in Settings
 if (self.SpeechSynthesisUtterance) self.SpeechSynthesisUtterance = class extends SpeechSynthesisUtterance { constructor(words) { super(words); this.rate = APP.rate || 1; } };

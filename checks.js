@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.9': [
+    ['walknew', 'Open the <b>Menu</b> and tap <b>Walkthrough</b>. Go through it with <b>Next</b> and <b>Back</b>.', 'There are five steps. The buttons stay in the same place, and the title is on one line.'],
+    ['walkhelp', 'In the walkthrough, tap the letter A, then the speech bubble.', 'The step is read aloud. Feedback opens on top, and closing it brings you back to the same step.'],
+    ['walkclose', 'Tap the X partway, and open the walkthrough again.', 'It closes right away, and starts at the first step next time.'],
+    ['walktext', 'In <b>Settings</b>, choose the largest text, and open the walkthrough.', 'Nothing is cut off. A long step scrolls, and the buttons stay put.'],
+    ['toasttap', 'Tap the joystick button on the street, then tap the message that appears.', 'The message closes, and you don’t walk anywhere.'],
+    ['toastread', 'Make a message appear again, and tap its letter A.', 'It’s read aloud, and stays until it has finished.'],
+    ['toastover', 'Do something that shows a message while a screen is open, such as adding to <b>My list</b>.', 'You can read it, and the button at the bottom of the screen isn’t covered.'],
+    ['toastwait', 'Change your <b>Colors</b> in <b>Settings</b>.', 'The message stays with a turning circle until it’s finished, then says so.'],
+    ['toastback', 'On the street, press your phone’s Back button once.', 'It says to press again to leave. The message doesn’t cover the buttons.'],
+    ['snapcolors', 'In <b>Settings</b>, open <b>Feedback</b> and look at the picture before you send it.', 'The colors and checkboxes look the same as on your screen.'],
+    ['snapname', 'Open <b>Feedback</b> from a screen that shows your helper’s name, and look at the picture.', 'Any name you typed is covered by a gray box.']
+  ],
   '0.10.8': [
     ['bakelist', 'In your kitchen, tap <b>Cook something</b>.', 'There’s a <b>Bake</b> part with four things, and each says what it uses.'],
     ['bakefruit', 'If you need fruit, tap <b>Buy fruit and other food</b>.', 'The shop opens at Food. Apples and berries are there.'],
@@ -610,7 +623,7 @@ APP.tests = {
     ['sound', 'Turn the sound on with the music note at the top. Try the sliders in <b>Settings</b>, under <b>Sound</b>.', 'Music, nature sounds and taps each change separately.'],
     ['read', 'Tap the letter A with sound waves on any screen.', 'The whole screen is read aloud. Tapping again stops it.'],
     ['search', 'Tap <b>Help</b> in the menu and search for a word, like “bread”.', 'Only matching topics are left.'],
-    ['tour', 'Tap <b>Walkthrough</b> in the menu.', 'Five short screens, and you can skip at any time.'],
+    ['tour', 'Tap <b>Walkthrough</b> in the menu.', 'Five short steps, and the X closes it at any time.'],
     ['backup', 'Tap <b>Backup</b>, then <b>Save a backup</b>. Then bring the same file back.', 'Your game is just as it was.'],
     ['offline', 'Turn on airplane mode and open the game.', 'It opens and plays as usual.'],
     ['install', 'Open the game from its icon on your Home Screen.', 'It fills the screen, like any other app.']
