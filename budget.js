@@ -13,7 +13,7 @@ const goalSum = () => st.goals.reduce((n, g) => n + g.have, 0), total4 = () => s
 function share4(c, pct) { const P = [...J4.map(k => [k, pct[k]]), ['', 100 - jarsum(pct)]].map(([k, p]) => ({ k, n: Math.floor(c * p / 100), f: c * p % 100 })); let left = c - P.reduce((n, x) => n + x.n, 0); for (const x of [...P].sort((a, b) => b.f - a.f)) if (left > 0 && x.f) { x.n++; left--; } return Object.fromEntries(P.filter(x => x.k).map(x => [x.k, x.n])); }
 function jarIn(c, only) { if (!st.plan.on || !(c > 0)) return; if (only) { st.plan.jar[only] += c; return; } const s = share4(c, st.plan.pct); for (const k of J4) st.plan.jar[k] += s[k]; }
 const jarOut = (c, k = 'fun') => { if (st.plan.on) st.plan.jar[k] -= c; };
-const jarNote = k => { if (!st.plan.on || !JARS[k]) return ''; const n = st.plan.jar[k]; return `<p class="soft small jarnote" data-private>${JARS[k][0]} jar: ${n < 0 ? `${coins(-n)} over. That’s only to know. You can still buy things.` : coins(n)}</p>`; };
+const jarNote = k => { if (!st.plan.on || !JARS[k]) return ''; const n = st.plan.jar[k]; return `<p class="soft small jarnote">${JARS[k][0]} jar: ${n < 0 ? `${coins(-n)} over. That’s only to know. You can still buy things.` : coins(n)}</p>`; };
 const num4 = n => n < 0 ? '−' + (-n).toLocaleString('en-US') : n.toLocaleString('en-US');
 
 /* ---------- The jars ---------- */

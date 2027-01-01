@@ -1,6 +1,25 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.7': [
+    ['helptop', 'On the street, tap the question mark at the top.', '<b>Help</b> opens, with the version at the top.'],
+    ['assist', 'Tap <b>Assist</b> at the bottom.', 'Your helper’s choices open, just like before.'],
+    ['mealhome', 'In your kitchen, tap <b>Have a meal</b>. Choose a meal, invite a friend, and choose the food.', 'Your food is on the table, and your friend is there.'],
+    ['mealcafe', 'In the café, tap <b>Have a meal</b>, invite someone, and order.', 'You sit down together after you order.'],
+    ['mealpicnic', 'Have a meal in the quiet park, then at the beach.', 'The picture shows where you are.'],
+    ['mealalone', 'Have a meal on your own.', 'It works the same, and nobody interrupts.'],
+    ['mealfriend', 'Open a friend’s page, tap <b>Do something together</b>, then <b>Have a meal together</b>.', 'They’re already chosen.'],
+    ['mealsit', 'Tap <b>Not hungry. Just sit down</b>.', 'You can sit there without eating, and nothing is said about it.'],
+    ['mealdays', 'After a meal, open My Journal, then <b>My days</b>.', 'It says which meal, where, and who with.'],
+    ['cafemenu', 'In the café, tap <b>Order something</b>, then each part of the menu.', 'One part shows at a time, and your order stays.'],
+    ['bakedgoods', 'Order something from <b>Baked goods</b>.', 'There are pies, cakes, bagels, muffins and cookies.'],
+    ['laundryhow', 'Start sorting the laundry.', 'The first time, it explains why and how. After that, tap <b>How and why</b> to see it again.'],
+    ['laundrybins', 'Sort the laundry.', 'Each pile has a name, a picture and a few words.'],
+    ['recyclebins', 'Sort the recycling.', 'Each bin has a name, a picture and a few words. Tapping something says what it’s made of.'],
+    ['sortassist', 'While you’re sorting, tap the hand, then <b>What’s this screen for?</b>', 'It explains how to sort.'],
+    ['feedpicture', 'On a sorting screen, tap the speech bubble. Tap the small picture.', 'You can read the screen. Your name is covered if it’s there.'],
+    ['feedprivate', 'Open <b>My Journal</b>, then tap the speech bubble.', 'No picture is offered.']
+  ],
   '0.10.6': [
     ['gamelist', 'At the Play park, tap <b>Play a game</b>.', 'There are six games, and closing it takes you back to the park.'],
     ['hoops', 'Play <b>Basketball</b> with a friend. Tap <b>Shoot</b>, then the button for their turn.', 'The ball goes to the hoop, then your friend shoots. A miss is fine.'],
@@ -248,7 +267,7 @@ APP.tests = {
     ['askbig', 'Buy something for more than 50 coins, or share a loaf of your bread.', 'The game asks first. <b>Not now</b> changes nothing.'],
     ['askset', 'In Settings, under Comfort and reminders, try each choice for <b>Ask before I buy, sell or give</b>.', 'Never doesn’t ask, and Always asks every time.'],
     ['eatoff', 'In Settings, turn off <b>Show people eating</b>, then sit at the café with food.', 'The food is on the table, and nobody is shown eating.'],
-    ['search', 'Open <b>How the game works</b> and search for a word, such as corn.', 'Only parts with that word come up.']
+    ['search', 'Open <b>Help</b> and search for a word, such as corn.', 'Only parts with that word come up.']
   ],
   '0.9.9': [
     ['swing', 'Sit on a swing in the quiet park and tap <b>Ask someone to swing with me</b>. Choose someone.', 'They take the other swing and say something. If they say maybe later, you can ask someone else.'],
@@ -570,7 +589,7 @@ APP.tests = {
     ['colors', 'In <b>Settings</b>, try every color theme, each text size, and high contrast.', 'Everything is easy to read, and nothing is cut off.'],
     ['sound', 'Turn the sound on with the music note at the top. Try the sliders in <b>Settings</b>, under <b>Sound</b>.', 'Music, nature sounds and taps each change separately.'],
     ['read', 'Tap the letter A with sound waves on any screen.', 'The whole screen is read aloud. Tapping again stops it.'],
-    ['search', 'Tap <b>How the game works</b> in the menu and search for a word, like “bread”.', 'Only matching topics are left.'],
+    ['search', 'Tap <b>Help</b> in the menu and search for a word, like “bread”.', 'Only matching topics are left.'],
     ['tour', 'Tap <b>Walkthrough</b> in the menu.', 'Five short screens, and you can skip at any time.'],
     ['backup', 'Tap <b>Backup</b>, then <b>Save a backup</b>. Then bring the same file back.', 'Your game is just as it was.'],
     ['offline', 'Turn on airplane mode and open the game.', 'It opens and plays as usual.'],

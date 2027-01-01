@@ -61,6 +61,7 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `center.js`: the Community center: its hall, the gym and a gentle stretch
 - `sensory.js`: the Sensory Room
 - `beach.js`: the beach, with shells, sand, a tide pool and a quiet hut
+- `meals.js`: breakfast, lunch and dinner, at home, at the café or as a picnic
 - `outdoor.js`: leaves, mowing, snow, the garden and windows, and helping a neighbor
 - `chores.js`: vacuuming, tidying, dusting and the rest, only for people who like them
 - `callouts.js`: what people call out in a kitchen, such as “Moving sharp”

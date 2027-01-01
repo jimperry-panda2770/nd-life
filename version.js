@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.6',
+  version: '0.10.7',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.7', date: 'December 31, 2026', main: 'Meals, a bigger café menu, a Help button at the top, and clearer sorting.', items: [
+      'Have breakfast, lunch or dinner at any time. Eat at home, at the café or as a picnic, alone or with up to four others.',
+      'The café has pies, cakes, bagels, muffins, cookies and more. The menu opens one part at a time.',
+      'The question mark at the top opens Help. The hand button, which brings your helper, is now called Assist.',
+      'When you sort laundry, recycling or dishes, every bin has a name, a picture or a few words saying what goes in it. Laundry and recycling start with how and why.',
+      'The picture you can add to feedback now shows the screen. It only covers your name and other things you typed.'
+    ] },
     { version: '0.10.6', date: 'December 31, 2026', main: 'Basketball, frisbee, soccer and pickleball, and six more gifts.', items: [
       'Four new games at the Play park. Tap Play a game, or ask from a friend’s page. Catch and kicking a ball are there, too.',
       'There’s no score, no timer and no way to lose. Play with a friend, or on your own.',
