@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.7',
+  version: '0.10.8',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,12 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.8', date: 'December 31, 2026', main: 'Bake muffins, cookies, cupcakes and apple pie at home.', items: [
+      'In your kitchen, tap Cook something. Bake with flour and oats from the mill, and fruit from the small market.',
+      'Choose the frosting and topping for your cupcakes, and the top for your pie.',
+      'How and why explains each step, and how to stay safe with ovens, knives and raw dough.',
+      'Share something you baked from a friend’s page, or take it to a meal or a picnic.'
+    ] },
     { version: '0.10.7', date: 'December 31, 2026', main: 'Meals, a bigger café menu, a Help button at the top, and how and why for every chore.', items: [
       'Have breakfast, lunch or dinner at any time. Eat at home, at the café or as a picnic, alone or with up to four others.',
       'The café has pies, cakes, bagels, muffins, cookies and more. The menu opens one part at a time.',

@@ -1,6 +1,19 @@
 // What testers should try in each version. Every version in version.js needs a list here.
 // Each line: a short id that never changes, what to do, and what should happen. Words in <b> are names on the screen, exactly as shown.
 APP.tests = {
+  '0.10.8': [
+    ['bakelist', 'In your kitchen, tap <b>Cook something</b>.', 'There’s a <b>Bake</b> part with four things, and each says what it uses.'],
+    ['bakefruit', 'If you need fruit, tap <b>Buy fruit and other food</b>.', 'The shop opens at Food. Apples and berries are there.'],
+    ['bakemuffin', 'Bake <b>Blueberry muffins</b>.', 'How and why opens the first time. Then each step has its own picture.'],
+    ['bakecookie', 'Bake <b>Oatmeal cookies</b>.', 'It uses flour and rolled oats, and makes four.'],
+    ['bakecupcake', 'Bake <b>Cupcakes</b>, and change the <b>Frosting</b> and <b>On top</b>.', 'The picture changes as you choose, and the finished ones match.'],
+    ['bakepie', 'Bake an <b>Apple pie</b>, and change <b>The top</b>.', 'The pie in the picture changes. You say “Moving sharp” when you cut the apples.'],
+    ['bakeoven', 'Watch for the call-outs when you bake.', 'It says “Oven open” at the oven, and “Hot, coming through” when it comes out.'],
+    ['bakehow', 'While you’re baking, tap <b>How and why</b>, then <b>Back to it</b>.', 'You’re on the same step.'],
+    ['bakeleave', 'Tap <b>Leave it for now</b> partway.', 'Nothing was used up.'],
+    ['bakeshare', 'Open a friend’s page and tap <b>Share something you baked</b>.', 'They thank you in their own words, and you can have some together.'],
+    ['bakemeal', 'Bake something, then tap <b>Have a meal</b> and choose the food.', 'What you baked is under <b>From your cupboard</b>.']
+  ],
   '0.10.7': [
     ['helptop', 'On the street, tap the question mark at the top.', '<b>Help</b> opens, with the version at the top.'],
     ['assist', 'Tap <b>Assist</b> at the bottom.', 'Your helper’s choices open, just like before.'],

@@ -17,7 +17,8 @@ const SURE = {
   fillorder: () => { const o = st.order; return o && selling(o.q * priced(24), amount('loaf', o.q)); },
   givegift: b => { const x = GIFTS[b.dataset.k], n = PEOPLE[b.dataset.who].name; return gaveToday(b.dataset.who) || !canPay(x[1]) ? null : giving('gift', `Give ${n} ${lowName(x[0])}${x[1] ? ` for ${coins(x[1])}` : ''}?`); },
   partygift: b => { const x = GIFTS[b.dataset.k]; return !pt || !x || !canPay(x[1]) ? null : giving('gift', `Give ${hostName()} ${lowName(x[0])}${x[1] ? ` for ${coins(x[1])}` : ''}?`); },
-  sharebread: b => loaves() ? giving('bread', `Give ${PEOPLE[b.dataset.who].name} a loaf of your bread?`) : null
+  sharebread: b => loaves() ? giving('bread', `Give ${PEOPLE[b.dataset.who].name} a loaf of your bread?`) : null,
+  give9: b => isBake(b.dataset.k) && st.pantry[b.dataset.k] > 0 ? giving('bake', `Give ${PEOPLE[b.dataset.who].name} ${UNIT9[b.dataset.k][1]}?`) : null
 };
 const asksFor = q => q && (st.set.asks === 'always' || (st.set.asks === 'big' && (q.gone || q.c > BIGCOINS)));
 const sureBox = document.createElement('dialog'); sureBox.id = 'sure'; sureBox.setAttribute('aria-labelledby', 'sureT'); document.body.append(sureBox); let sureThen = null;
