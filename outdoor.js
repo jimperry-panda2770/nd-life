@@ -54,7 +54,7 @@ const outPick = k => (k === 'leaf' ? pick('ch-leaf', LEAF9, st.chore.leaf, 'What
 function drawOut() {
   const d = ch8, k = d.k, n = d.L.length, [bg, bits, tool] = SCENE9[k](d);
   open(OUTSIDE[k].title, `<svg id="cv8" class="cv7 ch8" viewBox="0 0 300 210" role="img" aria-label="${{ leaf: 'A lawn with leaves', mow: 'A lawn, with flowers in the middle', snow: 'A path with snow', garden: 'Four garden beds', window: 'Two windows with soap' }[k]}${n ? ' still to do' : ', all done'}">${bg}<g>${bits}</g><g id="tool8" transform="translate(${d.x} ${d.y})">${tool}</g></svg>
-    <p role="status">${n === 0 ? LEFT9[k][0] : d.did ? LEFT9[k][1] : `${TOOL9[k]()} ${inChair() ? CHAIR9[k] + ' ' : ''}Move it with your finger, or use the buttons.`}</p>${say8()}${go8(arrows8())}${outPick(k)}${sunLine()}`, 'That’s enough for now'); at('vac'); finger8(k === 'window' && st.chore.hand !== 'long' ? 16 : 44);
+    <p role="status">${n === 0 ? LEFT9[k][0] : d.did ? LEFT9[k][1] : `${TOOL9[k]()} ${inChair() ? CHAIR9[k] + ' ' : ''}Move it with your finger, or use the buttons.`}</p>${say8()}${howRow8()}${go8(arrows8())}${outPick(k)}${sunLine()}`, 'That’s enough for now'); at('vac'); finger8(k === 'window' && st.chore.hand !== 'long' ? 16 : 44);
 }
 const startOut = (k, id = '') => { near9 = FOLK.includes(id) ? id : ''; startChore(k, near9 || 'yard'); };
 ACTIONS.outdo = b => { const k = b.dataset.k; if (!isOut(k)) return; from8 = 'house'; startOut(k); };
@@ -71,7 +71,7 @@ function drawEnd() {
   onClose = null; const n = near9 && PEOPLE[near9].name; open('All done', `${afterPic(k, extra)}<p role="status">${got ? got[1] : DONE9[k]}</p>${n && !e.pick ? bubble(`${esc(n)}: ${words4(near9, THANKS9[near9])}`) : ''}${!e.pick && Object.keys(S).length ? `<h3>${k === 'leaf' ? 'And the pile?' : k === 'mow' ? 'And the clippings?' : 'And the rest of the snow?'}</h3>${Object.entries(S).map(([x, v]) => `<button class="choice" type="button" data-do="outend" data-k="${x}"><b>${v[0]}</b></button>`).join('')}` : ''}${near9 ? snapRow(() => ({ ...shotOf('street', [near9], `Helping ${n}`), looks: [outLook(k === 'snow'), PEOPLE[near9].look] })) : ''}${washRow(drawEnd)}`, 'Back'); at('chore'); sense(); onClose = () => { end9 = null; back8(); };
 }
 ACTIONS.outend = b => { const e = end9, x = b.dataset.k; if (!e || typeof x !== 'string' || !Object.hasOwn(endSet(e.k), x)) return; e.pick = x; sfx('good'); keepSpot(drawEnd); $('.body', sheet).scrollTop = 0; };
-const outRows = () => Object.entries(OUTSIDE).map(([k, o]) => row(o.ico, o.t, `outdo" data-k="${k}`)).join('');
+const outRows = () => Object.entries(OUTSIDE).map(([k, o]) => tickRow(k, '', o.t, row(o.ico, o.t, `outdo" data-k="${k}`))).join('');
 
 /* ---------- Offering to help a neighbor. They can say not today, and nobody pays or keeps count ---------- */
 const HELPYES = { odell: 'I wouldn’t say no. Thank you.', wren: 'Yes. I’ll do the edges. I like edges.', roz: 'YES! Come on, I’ll do it with you!', teo: 'You’re very kind. Yes, please.', june: 'Okay. If we don’t have to talk much.', marisol: 'Oh, yes! I’ll put the kettle on.', kofi: 'Yes. I’ll hum. Quietly.', bea: 'Would you? Lovely. I’ll come and do a bit, too.', ellis: 'Yes, please! I always start, and then I look at a bug.', hollis: 'Yes, please. One bit at a time.', sol: 'Yes! Many hands. Well, four.', amara: 'Yes, thank you. I’ll show you where the bulbs are.', dez: 'Yes, please. Tell me where I’ve missed.', nell: 'Yes! Quick, before I have to run off with the mail!' };

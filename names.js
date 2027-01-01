@@ -63,8 +63,6 @@ new MutationObserver(() => { const on = toastBox.classList.contains('on'), up = 
 if (self.SpeechSynthesisUtterance) self.SpeechSynthesisUtterance = class extends SpeechSynthesisUtterance { constructor(words) { super(words); this.rate = APP.rate || 1; } };
 const hasVoice = () => document.documentElement.dataset.voice === 'yes';
 
-// Covers one part of an open screen in the picture for feedback, such as a line with a name or the player's coins
-const hide = html => html.replace(/^\s*<([a-z]+)/, '<$1 data-private');
 
 // One line in a menu. Some lines carry more than a name in act, so the game keeps its own.
 const row = (ico, text, act, now = '') => `<button class="line" type="button" data-do="${act}">${icon(ico)}<span>${text}</span>${now ? `<small>${now}</small>` : ''}</button>`;

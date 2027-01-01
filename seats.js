@@ -84,7 +84,7 @@ ACTIONS.swingtogether = b => { const id = b.dataset.who, a = swingReply(id); if 
 ACTIONS.swinggo = b => { const id = b.dataset.who; swingWith(id, `${PEOPLE[id].name} takes the swing next to yours. Back and forth, side by side.`); };
 
 /* ---------- My helper on the street: beside me, see-through, or nobody ---------- */
-const besidePick = () => pick('beside', BESIDE, st.set.beside, 'My helper on the street') + `<p class="soft small">${{ beside: 'They look and move like everyone else.', ghost: 'They’re pale, stay near you, and never get in the way of a tap. Talk to them from the Map or the Help button.', none: 'Nobody helps you unless you change this. The Help button still gives hints and can do a step for you. Everyone is saved, just as they were.' }[st.set.beside]}</p>`;
+const besidePick = () => pick('beside', BESIDE, st.set.beside, 'My helper on the street') + `<p class="soft small">${{ beside: 'They look and move like everyone else.', ghost: 'They’re pale, stay near you, and never get in the way of a tap. Talk to them from the Map or the Assist button.', none: 'Nobody helps you unless you change this. The Assist button still gives hints and can do a step for you. Everyone is saved, just as they were.' }[st.set.beside]}</p>`;
 const besideNow = () => { if (alone()) { st.company = false; if (isGuide(swinger)) { offSwing(); swingBtn(); } } askWho = 'helper'; save(); bar(); paleGuides(); };
 let outlined = false; // in high contrast, see-through people get a clear outline, so their pictures are drawn again
 const paleGuides = () => { const want = ghostly() && st.set.hc; if (want === outlined) return; outlined = want; for (const g of myGuides()) repaint(g); };
