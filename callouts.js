@@ -21,12 +21,12 @@ const callFrom = (id, k) => `<div class="call8"><p>${icon('call-' + k)}<b>${PEOP
 ACTIONS.callwords = () => { const from = sheet.dataset.at; onClose = null; open('What the words mean', `<p>People in a kitchen say these so that nobody gets hurt. They’re short on purpose.</p><dl class="expect words4">${Object.values(CALLS8).map(([w, t]) => `<div><dt><b>${w}</b></dt><dd>${t}</dd></div>`).join('')}</dl><p class="soft small">Real kitchens use these, too. Yours may have its own words. If someone can’t hear you, catch their eye or tap their shoulder first.</p>${row('talk', 'How you say things', 'talkset', WAYS[st.chat.way])}`, 'Go back'); at('words4'); $('.body', sheet).tabIndex = 0; onClose = () => setTimeout(() => from === 'class' ? classRoom('kitchen') : ACTIONS.cook()); };
 // Which calls belong to which step
 const HOMECALL8 = { greens: { 1: 'sharp' }, cornbread: { 2: 'oven' }, soup: { 0: 'sharp', 1: 'heavy', 2: 'hot' }, pizza: { 2: 'oven' }, fruitcup: { 1: 'sharp' } };
-const usesKnife = (k, i) => HOMECALL8[k]?.[i] === 'sharp' && !(Object.hasOwn(LEARN7, k) && st.craft.touch === 'tool'); // a press or a scoop isn't sharp
+const usesKnife = (k, i) => HOMECALL8[k]?.[i] === 'sharp' && !((Object.hasOwn(LEARN7, k) || k === 'hpie') && st.craft.touch === 'tool'); // a press or a scoop isn't sharp
 const homeCall = (k, i) => { const c = HOMECALL8[k]?.[i]; return !c || (c === 'sharp' && !usesKnife(k, i)) ? '' : callOut(c, st.company ? buddy().id : ''); };
 const CLASSCALL8 = { soup: { 1: ['marisol', 'heavy'], 2: ['marisol', 'hot'] }, pizza: { 1: ['roz', 'behind'], 2: ['roz', 'oven'] }, fruitcup: { 0: ['hollis', 'corner'] } };
 const classCall = (k, i) => usesKnife(k, i) ? callOut('sharp', CLASS7[k].who) : CLASSCALL8[k]?.[i] ? callFrom(...CLASSCALL8[k][i]) : '';
 const bakeCall = s => doing !== 'bakery' ? '' : s === 'Bake' ? callOut('oven', isIn('bakery') ? hostOf('bakery') : '') : s === 'Let them cool' ? callOut('hot', isIn('bakery') ? hostOf('bakery') : '') : '';
 // Fewer steps can skip the cutting picture, so the call moves to the step before
 const classCalls = (k, i) => { const how = st.set.pace.steps, cut = [0, 1, 2].find(n => usesKnife(k, n)), who = CLASS7[k].who; if (i < 0) return how === 'one' && cut !== undefined ? callOut('sharp', who) : ''; return how === 'few' && cut === 1 && i === 0 ? callOut('sharp', who) : classCall(k, i); };
-const homeCalls = (k, i) => { if (st.set.pace.steps !== 'one') return homeCall(k, i); const cut = [0, 1, 2].find(n => usesKnife(k, n)); return cut === undefined ? homeCall(k, 2) : homeCall(k, cut); };
+const homeCalls = (k, i) => { if (st.set.pace.steps !== 'one') return homeCall(k, i); const cut = [0, 1, 2].find(n => usesKnife(k, n)); return cut === undefined ? homeCall(k, k === 'hpie' ? 3 : 2) : homeCall(k, cut); };
 const cakeCall = () => pt.L.length && !mine4() ? callFrom(pt.host, 'sharp') : callOut('sharp', pt.L[0] || '');

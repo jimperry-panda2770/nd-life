@@ -196,7 +196,7 @@ let howGo = null, howTold = '';
 const howFirst = (k, r, go, off = back8) => { const h = howKey(k, r), W = st.set.howshow; if (howTold === h) { howTold = ''; return false; } if (W === 'ask' || (W !== 'always' && st.seen['how' + h])) return false; howSort(h, () => { howTold = h; go(); }, off); return true; };
 const howRow8 = () => row('help', 'How and why', 'how8');
 // Going back to a chore that's been started puts everything back just as it was
-const howNow = () => ch8 && HOW8[howKey(ch8.k, ch8.r)] ? [howKey(ch8.k, ch8.r), draw8] : sheet.dataset.at === 'scrape' ? ['dishes', scrape8] : little4?.k === 'trash' ? ['trash', drawSmall] : null;
+const howNow = () => ch8 && HOW8[howKey(ch8.k, ch8.r)] ? [howKey(ch8.k, ch8.r), draw8] : sheet.dataset.at === 'scrape' ? ['dishes', scrape8] : cooking && isBake(cooking.k) ? [cooking.k, drawCook] : little4?.k === 'trash' ? ['trash', drawSmall] : null;
 function howSort(h, go, off) {
   const H = HOW8[h], on = !off; st.seen['how' + h] = true; save(); onClose = null; howGo = go;
   open(H[0], `<h3>Why</h3><p>${H[1]}</p><h3>How</h3><ol class="how8">${H[2].map(x => `<li>${x}</li>`).join('')}</ol>${SORT8[h] ? `<div class="signs8">${SORT8[h][0].map(p => `<div>${svg(100, 60, `<g transform="translate(50 12)">${PUT8[p][2]}</g>`, 'aria-hidden="true"')}<b>${PUT8[p][0]}</b><small>${FOR8[p]}</small></div>`).join('')}</div>` : ''}<h3>Good to know in real life</h3><p>${H[3]}</p><p class="soft">Here in the game, you can’t do it wrong, and you can stop partway.</p><button class="btn main big" type="button" data-do="howgo8">${on ? 'Back to it' : 'Start'}</button>`, on ? 'Back' : 'Not now'); at('how'); onClose = on ? () => { howGo = null; setTimeout(go); } : () => { howGo = null; off(); };
