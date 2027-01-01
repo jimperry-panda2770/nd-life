@@ -77,8 +77,6 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 - `sw.js`, `manifest.webmanifest`, `icon-` files: installing, updates and playing without a signal
 - `phaser.min.js`: Phaser 4.3.0
 
-## Credits
-
 ## Checks
 
 GitHub checks every pull request: the code, the offline files, the shared kit, our standards, and the essentials in a real browser. To run them on a computer with Node 22 or newer:
@@ -87,5 +85,7 @@ GitHub checks every pull request: the code, the offline files, the shared kit, o
 - `npm run checks` for the quick ones, and `npm test` for all of them
 
 None of it is downloaded by people who play. `CLAUDE.md` has the rules for changes, and `CHANGELOG.md` the history for developers.
+
+## Credits
 
 Made by Jim Perry and Claude, an AI made by Anthropic. Phaser by Phaser Studio, MIT License (`phaser-license.txt`). Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts, SIL Open Font License (`fonts-license.txt`). Read aloud icon from Fluent System Icons by Microsoft, MIT License.
