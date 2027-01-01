@@ -18,11 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
-    { version: '0.10.7', date: 'December 31, 2026', main: 'Meals, a bigger café menu, a Help button at the top, and clearer sorting.', items: [
+    { version: '0.10.7', date: 'December 31, 2026', main: 'Meals, a bigger café menu, a Help button at the top, and how and why for every chore.', items: [
       'Have breakfast, lunch or dinner at any time. Eat at home, at the café or as a picnic, alone or with up to four others.',
       'The café has pies, cakes, bagels, muffins, cookies and more. The menu opens one part at a time.',
       'The question mark at the top opens Help. The hand button, which brings your helper, is now called Assist.',
-      'When you sort laundry, recycling or dishes, every bin has a name, a picture or a few words saying what goes in it. Laundry and recycling start with how and why.',
+      'Every chore has How and why: what to do, why people do it, and what’s good to know in real life. It opens the first time, every time, or only when you ask.',
+      'Check off chores as you finish them, and do any of them again. The checks clear each new day. You can hide the boxes.',
+      'When you sort laundry, recycling or dishes, every bin has a name, a picture or a few words saying what goes in it.',
       'The picture you can add to feedback now shows the screen. It only covers your name and other things you typed.'
     ] },
     { version: '0.10.6', date: 'December 31, 2026', main: 'Basketball, frisbee, soccer and pickleball, and six more gifts.', items: [
