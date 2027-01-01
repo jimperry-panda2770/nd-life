@@ -79,4 +79,13 @@ Raise `version` and add a note at the top of the list in `version.js`, and uploa
 
 ## Credits
 
+## Checks
+
+GitHub checks every pull request: the code, the offline files, the shared kit, our standards, and the essentials in a real browser. To run them on a computer with Node 22 or newer:
+
+- `npm ci`, once, and `npx playwright install chromium`
+- `npm run checks` for the quick ones, and `npm test` for all of them
+
+None of it is downloaded by people who play. `CLAUDE.md` has the rules for changes, and `CHANGELOG.md` the history for developers.
+
 Made by Jim Perry and Claude, an AI made by Anthropic. Phaser by Phaser Studio, MIT License (`phaser-license.txt`). Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts, SIL Open Font License (`fonts-license.txt`). Read aloud icon from Fluent System Icons by Microsoft, MIT License.
