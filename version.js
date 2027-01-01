@@ -2,7 +2,7 @@
 self.APP = {
   id: 'nd-life',
   name: 'ND Life',
-  version: '0.10.8',
+  version: '0.10.9',
   // Still being tested: shows the tester checklist. Take this line out when Jim says the game is ready.
   testing: true,
   url: 'https://jimperry-panda2770.github.io/nd-life/',
@@ -18,6 +18,13 @@ self.APP = {
   readParts: '.askbox button,.goods .good,.cafe button,.choice,.map button,.tiles > div,.stm',
   thanks: 'With thanks to Phaser Studio for Phaser, the free game framework (MIT License), the makers of the Fredoka, Figtree, Lexend and Atkinson Hyperlegible fonts (SIL Open Font License), and Microsoft for the read aloud icon from Fluent System Icons (MIT License). All the pictures and music were made for this game. The flag histories were checked with the National Park Service, the Library of Congress, OutRight International, the GLBT Historical Society, and guides from the University of British Columbia and other universities. The Progress Pride flag was designed by Daniel Quasar, and the 2021 version by Valentino Vecchietti. Both are used under a Creative Commons license (CC BY-NC-SA 4.0).',
   notes: [
+    { version: '0.10.9', date: 'January 1, 2027', main: 'A clearer walkthrough, and short messages you can close or hear read aloud.', items: [
+      'Show me around has a new look. Back and Next stay in the same place, and the X closes it at any time.',
+      'Tap a short message to close it, or tap its letter A to hear it. It works over an open screen, too.',
+      'Short messages stay clear of the buttons and the joystick.',
+      'Pictures you add to feedback show the theme colors and checkboxes the way you see them.',
+      'Fixed: a name you typed could show in a feedback picture when a message with a name was on the screen.'
+    ] },
     { version: '0.10.8', date: 'December 31, 2026', main: 'Bake muffins, cookies, cupcakes and apple pie at home.', items: [
       'In your kitchen, tap Cook something. Bake with flour and oats from the mill, and fruit from the small market.',
       'Choose the frosting and topping for your cupcakes, and the top for your pie.',
