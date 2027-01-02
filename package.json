@@ -1,0 +1,27 @@
+{
+  "name": "nd-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testing tools for this app. Nothing in here is downloaded by people who use the app.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "check:syntax": "node scripts/check-syntax.js",
+    "lint": "eslint .",
+    "check:pwa": "node scripts/check-pwa.js",
+    "check:kit": "node scripts/check-kit.js",
+    "check:standards": "node scripts/check-standards.js",
+    "check:production": "node scripts/check-production.js",
+    "check:setup": "node scripts/check-setup.js",
+    "test:browser": "playwright test",
+    "checks": "npm run check:syntax && npm run lint && npm run check:pwa && npm run check:kit && npm run check:standards && npm run check:production",
+    "test": "npm run checks && npm run test:browser"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0"
+  }
+}
